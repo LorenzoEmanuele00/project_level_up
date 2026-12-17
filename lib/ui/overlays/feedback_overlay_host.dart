@@ -7,13 +7,14 @@ import 'package:levelup/state/completion_controller.dart';
 import 'package:levelup/ui/overlays/exp_overlay.dart';
 import 'package:levelup/ui/overlays/level_up_overlay.dart';
 
-/// Puts the celebration of the last completion above the whole app.
+/// Puts the celebration of the latest completion above the whole app.
 ///
 /// It goes in `MaterialApp.router(builder:)`, so the overlay covers the
 /// current page and any sheet on top of it. The state lives in
-/// [completionControllerProvider]: there is at most one overlay, and a level
-/// up replaces the EXP overlay (the controller never holds both). While it is
-/// open the page below is hidden from screen readers.
+/// [completionControllerProvider]: there is one overlay at a time, and the
+/// completions that arrive meanwhile are queued there and appear one after the
+/// other as each is closed. While it is open the page below is hidden from
+/// screen readers.
 class FeedbackOverlayHost extends ConsumerWidget {
   const FeedbackOverlayHost({required this.child, super.key});
 

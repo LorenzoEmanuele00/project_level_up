@@ -155,7 +155,7 @@ void main() {
       expect((await h.currentHero()).exp, 40);
     });
 
-    test('keeps the first celebration while it is on screen', () async {
+    test('keeps the first celebration on screen while another waits', () async {
       final h = await _harness();
       final first = await h.addHabit('Uno');
       final second = await h.addHabit('Due');
@@ -167,38 +167,83 @@ void main() {
       expect((await h.currentHero()).exp, 80);
     });
 
-    test('a level up replaces the EXP overlay still on screen', () async {
+    test('shows the queued celebration when the first is dismissed', () async {
+      final h = await _harness();
+      final first = await h.addHabit('Uno');
+      final second = await h.addHabit('Due');
+      await h.controller.complete(first.id);
+      await h.controller.complete(second.id);
+
+      h.controller.dismiss();
+
+      expect(h.shown!.habit.id, second.id);
+      expect(h.shown!.hero.exp, 80);
+    });
+
+    test('shows queued celebrations in order, then nothing', () async {
+      final h = await _harness();
+      final habits = [
+        for (final name in ['Uno', 'Due', 'Tre']) await h.addHabit(name),
+      ];
+      for (final habit in habits) {
+        await h.controller.complete(habit.id);
+      }
+      final order = <String>[];
+
+      while (h.shown != null) {
+        order.add(h.shown!.habit.id);
+        h.controller.dismiss();
+      }
+
+      expect(order, [for (final habit in habits) habit.id]);
+    });
+
+    test('dismiss with an empty queue clears the screen', () async {
+      final h = await _harness();
+      final habit = await h.addHabit('Uno');
+      await h.controller.complete(habit.id);
+
+      h.controller.dismiss();
+      h.controller.dismiss();
+
+      expect(h.shown, isNull);
+    });
+
+    test('a level up does not replace the EXP overlay: it waits', () async {
       final h = await _harness();
       final first = await h.addHabit('Uno');
       final second = await h.addHabit('Due');
       final third = await h.addHabit('Tre');
       await h.controller.complete(first.id);
       await h.controller.complete(second.id);
-      expect(h.shown!.feedback, isA<ExpGained>());
-
       await h.controller.complete(third.id);
+      expect(h.shown!.feedback, isA<ExpGained>());
+      expect(h.shown!.habit.id, first.id);
+
+      h.controller.dismiss();
+      expect(h.shown!.habit.id, second.id);
+      h.controller.dismiss();
 
       expect(h.shown!.feedback, isA<LevelledUp>());
       expect(h.shown!.habit.id, third.id);
     });
 
-    test('an EXP gain does not replace a level up on screen', () async {
+    test('a failed completion in a burst does not drop the others', () async {
       final h = await _harness();
-      final habits = [
-        for (final name in ['Uno', 'Due', 'Tre', 'Quattro'])
-          await h.addHabit(name),
-      ];
-      await h.controller.complete(habits[0].id);
-      h.controller.dismiss();
-      await h.controller.complete(habits[1].id);
-      h.controller.dismiss();
-      await h.controller.complete(habits[2].id);
-      expect(h.shown!.feedback, isA<LevelledUp>());
+      final first = await h.addHabit('Uno');
+      final second = await h.addHabit('Due');
+      final reported = <FlutterErrorDetails>[];
+      final previous = FlutterError.onError;
+      FlutterError.onError = reported.add;
+      addTearDown(() => FlutterError.onError = previous);
+      await h.controller.complete(first.id);
+      h.repo.completeError = StateError('disk full');
+      await h.controller.complete(second.id);
 
-      await h.controller.complete(habits[3].id);
+      h.controller.dismiss();
 
-      expect(h.shown!.feedback, isA<LevelledUp>());
-      expect(h.shown!.habit.id, habits[2].id);
+      expect(reported, hasLength(1));
+      expect(h.shown, isNull);
     });
 
     test('reports a failure, shows nothing and allows a retry', () async {

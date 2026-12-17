@@ -148,6 +148,23 @@ void main() {
     expect(s.container.read(completionControllerProvider), isNull);
   });
 
+  testWidgets('"Continua" shows the next queued celebration', (tester) async {
+    final s = _Setup(tester);
+    await s.start();
+    await s.complete(0);
+    await s.complete(1);
+    expect(find.text('Uno'), findsOneWidget);
+    expect(find.text('Due'), findsNothing);
+
+    await tester.tap(find.text('Continua'));
+    await tester.pumpAndSettle();
+
+    expect(find.byType(ExpOverlay), findsOneWidget);
+    expect(find.text('Due'), findsOneWidget);
+    expect(find.text('+40 EXP'), findsOneWidget);
+    expect(find.text('Livello 1 · 80/100 EXP'), findsOneWidget);
+  });
+
   testWidgets('shows the level up overlay when a level is gained', (
     tester,
   ) async {
