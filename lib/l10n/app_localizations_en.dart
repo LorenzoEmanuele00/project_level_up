@@ -119,4 +119,59 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get comingSoonHabits => 'All habits';
+
+  @override
+  String get overlayExpTitle => 'Habit completed';
+
+  @override
+  String overlayExpProgress(int level, int exp, int total) {
+    final intl.NumberFormat expNumberFormat = intl.NumberFormat.decimalPattern(
+      localeName,
+    );
+    final String expString = expNumberFormat.format(exp);
+    final intl.NumberFormat totalNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String totalString = totalNumberFormat.format(total);
+
+    return 'Level $level · $expString/$totalString EXP';
+  }
+
+  @override
+  String get overlayContinue => 'Continue';
+
+  @override
+  String get overlayDismiss => 'Close';
+
+  @override
+  String get overlayLevelUpOverline => 'Level Up';
+
+  @override
+  String get overlayLevelLabel => 'Level';
+
+  @override
+  String get overlayLevelUpTitle => 'You levelled up!';
+
+  @override
+  String overlayLevelUpPoints(int points) {
+    final intl.NumberFormat pointsNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String pointsString = pointsNumberFormat.format(points);
+
+    return '+$pointsString Reward Points';
+  }
+
+  @override
+  String overlayLevelUpBalance(int points) {
+    final intl.NumberFormat pointsNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String pointsString = pointsNumberFormat.format(points);
+
+    return 'You now have $pointsString points. Spend them to unlock the rewards you earned.';
+  }
+
+  @override
+  String get overlayGoToRewards => 'Go to the Reward Shop';
+
+  @override
+  String get overlayLater => 'Continue later';
 }

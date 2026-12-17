@@ -156,5 +156,74 @@
   "comingSoonHabits": "All habits",
   "@comingSoonHabits": {
     "description": "Name of the habit list placeholder screen."
+  },
+  "overlayExpTitle": "Habit completed",
+  "@overlayExpTitle": {
+    "description": "Overline of the overlay shown after completing a habit."
+  },
+  "overlayExpProgress": "Level {level} · {exp}/{total} EXP",
+  "@overlayExpProgress": {
+    "description": "Line under the bar of the EXP overlay: hero level and EXP towards the next one.",
+    "placeholders": {
+      "level": {
+        "type": "int"
+      },
+      "exp": {
+        "type": "int",
+        "format": "decimalPattern"
+      },
+      "total": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "overlayContinue": "Continue",
+  "@overlayContinue": {
+    "description": "Button that closes the EXP overlay."
+  },
+  "overlayDismiss": "Close",
+  "@overlayDismiss": {
+    "description": "Accessibility label of the tappable backdrop that closes an overlay."
+  },
+  "overlayLevelUpOverline": "Level Up",
+  "@overlayLevelUpOverline": {
+    "description": "Overline of the level up overlay."
+  },
+  "overlayLevelLabel": "Level",
+  "@overlayLevelLabel": {
+    "description": "Label above the number in the medallion of the level up overlay (rendered in upper case)."
+  },
+  "overlayLevelUpTitle": "You levelled up!",
+  "@overlayLevelUpTitle": {
+    "description": "Title of the level up overlay."
+  },
+  "overlayLevelUpPoints": "+{points} Reward Points",
+  "@overlayLevelUpPoints": {
+    "description": "Badge with the reward points earned by levelling up.",
+    "placeholders": {
+      "points": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "overlayLevelUpBalance": "You now have {points} points. Spend them to unlock the rewards you earned.",
+  "@overlayLevelUpBalance": {
+    "description": "Text under the badge of the level up overlay, with the reward points total.",
+    "placeholders": {
+      "points": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "overlayGoToRewards": "Go to the Reward Shop",
+  "@overlayGoToRewards": {
+    "description": "Main button of the level up overlay: opens the Reward Shop."
+  },
+  "overlayLater": "Continue later",
+  "@overlayLater": {
+    "description": "Secondary action of the level up overlay: closes without opening the Reward Shop."
   }
 }

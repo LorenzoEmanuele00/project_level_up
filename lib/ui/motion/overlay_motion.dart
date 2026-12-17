@@ -1,0 +1,171 @@
+import 'dart:math' as math;
+
+import 'package:flutter/widgets.dart';
+import 'package:levelup/theme/tokens.dart';
+
+/// The two pop entrances of the overlays.
+enum PopKind {
+  /// `popIn`: scale .86 to 1.03 (at 60%) to 1, fading in; 450 ms.
+  popIn(duration: Motion.popShort, from: .86, peak: 1.03, peakAt: .6),
+
+  /// `pop2`: scale 0 to 1.22 (at 70%) to 1 with a turn of -20 to 6 to 0
+  /// degrees; 600 ms.
+  pop2(
+    duration: Motion.popLong,
+    from: 0,
+    peak: 1.22,
+    peakAt: .7,
+    turnFrom: -20,
+    turnPeak: 6,
+  );
+
+  const PopKind({
+    required this.duration,
+    required this.from,
+    required this.peak,
+    required this.peakAt,
+    this.turnFrom = 0,
+    this.turnPeak = 0,
+  });
+
+  final Duration duration;
+  final double from;
+  final double peak;
+  final double peakAt;
+  final double turnFrom;
+  final double turnPeak;
+}
+
+/// Plays a [PopKind] entrance once when first built. With reduced motion only
+/// a 150 ms fade remains (no scale, no turn).
+class PopIn extends StatefulWidget {
+  const PopIn({required this.kind, required this.child, super.key});
+
+  final PopKind kind;
+  final Widget child;
+
+  @override
+  State<PopIn> createState() => _PopInState();
+}
+
+class _PopInState extends State<PopIn> with SingleTickerProviderStateMixin {
+  late final AnimationController _controller = AnimationController(vsync: this);
+  bool _started = false;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    _controller.duration = Motion.duration(context, widget.kind.duration);
+    if (_started) return;
+    _started = true;
+    _controller.forward();
+  }
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  /// Eased up to the peak, then eased down to rest.
+  double _blend(double t, double from, double peak, double rest) {
+    final peakAt = widget.kind.peakAt;
+    if (t < peakAt) {
+      return from + (peak - from) * Curves.easeOut.transform(t / peakAt);
+    }
+    final settle = Curves.easeInOut.transform((t - peakAt) / (1 - peakAt));
+    return peak + (rest - peak) * settle;
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final reduced = Motion.reduced(context);
+    final kind = widget.kind;
+    return AnimatedBuilder(
+      animation: _controller,
+      child: widget.child,
+      builder: (context, child) {
+        final t = _controller.value;
+        if (reduced) return Opacity(opacity: t, child: child);
+        final scale = _blend(t, kind.from, kind.peak, 1);
+        final turn = _blend(t, kind.turnFrom, kind.turnPeak, 0);
+        return Opacity(
+          opacity: math.min(1, t / kind.peakAt),
+          child: Transform(
+            alignment: Alignment.center,
+            transform: Matrix4.identity()
+              ..rotateZ(turn * math.pi / 180)
+              ..scaleByDouble(scale, scale, 1, 1),
+            child: child,
+          ),
+        );
+      },
+    );
+  }
+}
+
+/// `floatUp`: fades in while rising 14 px, 500 ms, after [delay]. With
+/// reduced motion it is a 150 ms fade with no delay and no offset.
+class FloatUp extends StatefulWidget {
+  const FloatUp({required this.child, this.delay = Duration.zero, super.key});
+
+  final Widget child;
+  final Duration delay;
+
+  @override
+  State<FloatUp> createState() => _FloatUpState();
+}
+
+class _FloatUpState extends State<FloatUp> with SingleTickerProviderStateMixin {
+  static const _duration = Duration(milliseconds: 500);
+  static const _offset = 14.0;
+
+  late final AnimationController _controller = AnimationController(vsync: this);
+  bool _started = false;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (_started) return;
+    _started = true;
+    _controller.duration = Motion.reduced(context)
+        ? Motion.reducedFade
+        : widget.delay + _duration;
+    _controller.forward();
+  }
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final reduced = Motion.reduced(context);
+    final delayShare = reduced
+        ? 0.0
+        : widget.delay.inMicroseconds /
+              (widget.delay + _duration).inMicroseconds;
+    return AnimatedBuilder(
+      animation: _controller,
+      child: widget.child,
+      builder: (context, child) {
+        final raw = ((_controller.value - delayShare) / (1 - delayShare)).clamp(
+          0.0,
+          1.0,
+        );
+        final t = Curves.easeOut.transform(raw);
+        return Opacity(
+          opacity: t,
+          child: reduced
+              ? child
+              : Transform.translate(
+                  offset: Offset(0, _offset * (1 - t)),
+                  child: child,
+                ),
+        );
+      },
+    );
+  }
+}

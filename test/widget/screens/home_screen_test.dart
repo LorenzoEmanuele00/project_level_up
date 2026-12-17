@@ -13,6 +13,8 @@ import 'package:levelup/ui/molecules/empty_state.dart';
 import 'package:levelup/ui/molecules/habit_tile.dart';
 import 'package:levelup/ui/molecules/stat_tile.dart';
 import 'package:levelup/ui/motion/entrance.dart';
+import 'package:levelup/ui/overlays/exp_overlay.dart';
+import 'package:levelup/ui/overlays/level_up_overlay.dart';
 import 'package:levelup/ui/screens/coming_soon_sheet.dart';
 import 'package:levelup/ui/screens/home_screen.dart';
 
@@ -200,27 +202,166 @@ void main() {
     expect(rects[1].right, 390 - 16);
   });
 
-  testWidgets('tapping a check or a tile does not complete the habit yet', (
-    tester,
-  ) async {
-    final f = _fixture(tester);
-    await f.seedHero();
-    final habit = await f.addHabit('Leggere');
-    await f.pump();
-
-    await tester.tap(find.byType(HabitCheck));
-    await tester.tap(find.text('Leggere'));
-    await tester.pumpAndSettle();
-
-    expect(find.byType(HomeScreen), findsOneWidget);
-    final done = await tester.runAsync(
-      () => f.repo.completionsBetween(
-        habit.id,
-        DateTime(2026, 10, 29),
-        DateTime(2026, 10, 30),
-      ),
+  group('completing a habit', () {
+    Finder checkOf(String name) => find.descendant(
+      of: find.widgetWithText(HabitTile, name),
+      matching: find.byType(HabitCheck),
     );
-    expect(done, isEmpty);
+
+    Future<List<Completion>> completionsOf(_Fixture f, Habit habit) async =>
+        (await f.tester.runAsync(
+          () => f.repo.completionsBetween(
+            habit.id,
+            DateTime(2026, 10, 29),
+            DateTime(2026, 10, 30),
+          ),
+        ))!;
+
+    testWidgets('tapping the check completes it and shows the EXP overlay', (
+      tester,
+    ) async {
+      final f = _fixture(tester);
+      await f.seedHero();
+      final habit = await f.addHabit('Leggere');
+      await f.pump();
+
+      await tester.tap(find.byType(HabitCheck));
+      await tester.pumpAndSettle();
+
+      expect(find.byType(ExpOverlay), findsOneWidget);
+      expect(
+        find.descendant(
+          of: find.byType(ExpOverlay),
+          matching: find.text('+20 EXP'),
+        ),
+        findsOneWidget,
+      );
+      expect(find.text('Livello 1 · 20/100 EXP'), findsOneWidget);
+      expect(await completionsOf(f, habit), hasLength(1));
+      final tile = tester.widget<HabitTile>(find.byType(HabitTile));
+      expect(tile.done, isTrue);
+    });
+
+    testWidgets('"Continua" closes the overlay and shows the updated home', (
+      tester,
+    ) async {
+      final f = _fixture(tester);
+      await f.seedHero();
+      await f.addHabit('Leggere');
+      await f.pump();
+      await tester.tap(find.byType(HabitCheck));
+      await tester.pumpAndSettle();
+
+      await tester.tap(find.text('Continua'));
+      await tester.pumpAndSettle();
+
+      expect(find.byType(ExpOverlay), findsNothing);
+      expect(find.byType(HomeScreen), findsOneWidget);
+      expect(find.byType(EmptyState), findsOneWidget);
+    });
+
+    testWidgets('a double tap on the check pays the EXP once', (tester) async {
+      final f = _fixture(tester);
+      await f.seedHero();
+      final habit = await f.addHabit('Leggere');
+      await f.pump();
+
+      await tester.tap(find.byType(HabitCheck));
+      await tester.tap(find.byType(HabitCheck), warnIfMissed: false);
+      await tester.pumpAndSettle();
+
+      expect(await completionsOf(f, habit), hasLength(1));
+      expect(find.byType(ExpOverlay), findsOneWidget);
+    });
+
+    testWidgets('tapping the tile itself does not complete the habit', (
+      tester,
+    ) async {
+      final f = _fixture(tester);
+      await f.seedHero();
+      final habit = await f.addHabit('Leggere');
+      await f.pump();
+
+      await tester.tap(find.text('Leggere'));
+      await tester.pumpAndSettle();
+
+      expect(find.byType(ExpOverlay), findsNothing);
+      expect(await completionsOf(f, habit), isEmpty);
+    });
+
+    testWidgets('a level up shows the level up overlay, not the EXP one', (
+      tester,
+    ) async {
+      final f = _fixture(tester);
+      await f.seedHero();
+      for (final name in ['Uno', 'Due', 'Tre']) {
+        await f.addHabit(name, difficulty: Difficulty.hard);
+      }
+      await f.pump();
+      for (final name in ['Uno', 'Due']) {
+        await tester.tap(checkOf(name));
+        await tester.pumpAndSettle();
+        await tester.tap(find.text('Continua'));
+        await tester.pumpAndSettle();
+      }
+
+      await tester.tap(checkOf('Tre'));
+      await tester.pumpAndSettle();
+
+      expect(find.byType(LevelUpOverlay), findsOneWidget);
+      expect(find.byType(ExpOverlay), findsNothing);
+      expect(find.text('Sei salito di livello!'), findsOneWidget);
+      expect(find.text('+5 Reward Points'), findsOneWidget);
+    });
+
+    testWidgets('the level up leads to the reward shop placeholder', (
+      tester,
+    ) async {
+      final f = _fixture(tester);
+      await f.seedHero();
+      for (final name in ['Uno', 'Due', 'Tre']) {
+        await f.addHabit(name, difficulty: Difficulty.hard);
+      }
+      await f.pump();
+      for (final name in ['Uno', 'Due']) {
+        await tester.tap(checkOf(name));
+        await tester.pumpAndSettle();
+        await tester.tap(find.text('Continua'));
+        await tester.pumpAndSettle();
+      }
+      await tester.tap(checkOf('Tre'));
+      await tester.pumpAndSettle();
+
+      await tester.tap(find.text('Vai al Reward Shop'));
+      await tester.pumpAndSettle();
+
+      expect(find.byType(LevelUpOverlay), findsNothing);
+      expect(find.byType(ComingSoonSheet), findsOneWidget);
+    });
+
+    testWidgets('"Continua più tardi" goes back to the home', (tester) async {
+      final f = _fixture(tester);
+      await f.seedHero();
+      for (final name in ['Uno', 'Due', 'Tre']) {
+        await f.addHabit(name, difficulty: Difficulty.hard);
+      }
+      await f.pump();
+      for (final name in ['Uno', 'Due']) {
+        await tester.tap(checkOf(name));
+        await tester.pumpAndSettle();
+        await tester.tap(find.text('Continua'));
+        await tester.pumpAndSettle();
+      }
+      await tester.tap(checkOf('Tre'));
+      await tester.pumpAndSettle();
+
+      await tester.tap(find.text('Continua più tardi'));
+      await tester.pumpAndSettle();
+
+      expect(find.byType(LevelUpOverlay), findsNothing);
+      expect(find.byType(ComingSoonSheet), findsNothing);
+      expect(find.byType(HomeScreen), findsOneWidget);
+    });
   });
 
   group('navigation to placeholder sheets', () {
