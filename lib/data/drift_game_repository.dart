@@ -174,6 +174,29 @@ class DriftGameRepository implements GameRepository {
   }
 
   @override
+  Future<void> unarchiveHabit(String habitId, DateTime now) async {
+    final updated =
+        await (_db.update(
+          _db.habits,
+        )..where((h) => h.id.equals(habitId) & h.archived.equals(true))).write(
+          HabitsCompanion(
+            archived: const Value(false),
+            updatedAt: Value(normalizeInstant(now)),
+          ),
+        );
+    if (updated > 0) {
+      // Archived habits are skipped by `refreshStreaks`: a streak that expired
+      // while it was archived is reset now.
+      await refreshStreaks(now);
+      return;
+    }
+    final exists = await (_db.select(
+      _db.habits,
+    )..where((h) => h.id.equals(habitId))).getSingleOrNull();
+    if (exists == null) throw EntityNotFoundException('habit', habitId);
+  }
+
+  @override
   Future<void> refreshStreaks(DateTime now) => _db.transaction(() async {
     final at = normalizeInstant(now);
     final rows =

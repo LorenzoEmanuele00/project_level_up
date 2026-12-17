@@ -161,6 +161,67 @@ void runGameRepositoryContract(Future<GameRepository> Function() create) {
         throwsA(isA<EntityNotFoundException>()),
       );
     });
+
+    test('unarchiveHabit brings the habit back with its history', () async {
+      final hero = await newHero();
+      final habit = await newHabit(hero);
+      final done = await complete(habit, _monday);
+      await repo.archiveHabit(habit.id, _monday);
+
+      await repo.unarchiveHabit(habit.id, _monday);
+
+      final active = await repo.watchHabits().first;
+      expect(active.map((h) => h.id), [habit.id]);
+      expect(active.single.archived, isFalse);
+      expect(active.single.totalCompletions, done.habit.totalCompletions);
+      expect(await repo.watchCompletionsOn(_monday).first, hasLength(1));
+    });
+
+    test('a restored habit can be completed again', () async {
+      final hero = await newHero();
+      final habit = await newHabit(hero);
+      await repo.archiveHabit(habit.id, _monday);
+      await repo.unarchiveHabit(habit.id, _monday);
+
+      final result = await repo.completeHabit(habit.id, _monday);
+
+      expect(result, isA<Completed>());
+    });
+
+    test(
+      'a restored habit does not keep a streak that expired meanwhile',
+      () async {
+        final hero = await newHero();
+        final habit = await newHabit(hero);
+        await complete(habit, _monday);
+        await repo.archiveHabit(habit.id, _monday);
+
+        await repo.unarchiveHabit(
+          habit.id,
+          _monday.add(const Duration(days: 5)),
+        );
+
+        final restored = (await repo.watchHabits().first).single;
+        expect(restored.streak, 0);
+        expect(restored.totalCompletions, 1);
+      },
+    );
+
+    test('unarchiveHabit on an active habit changes nothing', () async {
+      final hero = await newHero();
+      final habit = await newHabit(hero);
+
+      await repo.unarchiveHabit(habit.id, _monday);
+
+      expect(await repo.watchHabits().first, [habit]);
+    });
+
+    test('unarchiveHabit fails for an unknown habit', () async {
+      await expectLater(
+        repo.unarchiveHabit('nope', _monday),
+        throwsA(isA<EntityNotFoundException>()),
+      );
+    });
   });
 
   group('completeHabit', () {

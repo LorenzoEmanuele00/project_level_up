@@ -204,6 +204,17 @@ class InMemoryGameRepository implements GameRepository {
     _notify();
   }
 
+  @override
+  Future<void> unarchiveHabit(String habitId, DateTime now) async {
+    final stored = _requireHabit(habitId);
+    if (!stored.habit.archived) return;
+    _replaceHabit(stored.habit.copyWith(archived: false), stored.heroId);
+    // Archived habits are skipped by `refreshStreaks`: a streak that expired
+    // while it was archived is reset now.
+    await refreshStreaks(now);
+    _notify();
+  }
+
   void _replaceHabit(Habit habit, String heroId) {
     _habits = [
       for (final stored in _habits)

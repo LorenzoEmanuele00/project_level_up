@@ -97,6 +97,13 @@ abstract interface class GameRepository {
   /// unknown habit.
   Future<void> archiveHabit(String habitId, DateTime now);
 
+  /// Brings an archived habit back among the active ones, with its history
+  /// untouched. Its streak is refreshed as of [now] (see [refreshStreaks]), so
+  /// one that expired while it was archived does not come back. A habit that
+  /// is not archived stays as it is. Throws [EntityNotFoundException] for an
+  /// unknown habit.
+  Future<void> unarchiveHabit(String habitId, DateTime now);
+
   /// Completes a habit with the game rules and saves hero, habit and
   /// completion together. The rules see the habit's completions from the
   /// start of the previous week to the end of the local day of [now], so a
