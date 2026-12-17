@@ -106,7 +106,7 @@ class AppLocalizationsIt extends AppLocalizations {
   String get comingSoonBody => 'Questa sezione arriva presto.';
 
   @override
-  String get comingSoonClose => 'Chiudi';
+  String get sheetClose => 'Chiudi';
 
   @override
   String get comingSoonProfile => 'Profilo';
@@ -116,9 +116,6 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get comingSoonMission => 'Missione di oggi';
-
-  @override
-  String get comingSoonHabits => 'Tutte le habit';
 
   @override
   String get overlayExpTitle => 'Habit completata';
@@ -174,4 +171,78 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get overlayLater => 'Continua più tardi';
+
+  @override
+  String get habitFrequencyDaily => 'Ogni giorno';
+
+  @override
+  String get habitFrequencyX5 => '5x/sett';
+
+  @override
+  String get habitFrequencyX3 => '3x/sett';
+
+  @override
+  String get habitFrequencyX2 => '2x/sett';
+
+  @override
+  String get habitDifficultyEasy => 'Facile';
+
+  @override
+  String get habitDifficultyMedium => 'Media';
+
+  @override
+  String get habitDifficultyHard => 'Difficile';
+
+  @override
+  String habitDetailSubtitle(String frequency, String difficulty) {
+    return '$frequency · $difficulty';
+  }
+
+  @override
+  String get habitDetailStatExp => 'EXP per volta';
+
+  @override
+  String get habitDetailStatStreak => 'Streak';
+
+  @override
+  String get habitDetailStatTotal => 'Totali';
+
+  @override
+  String get habitDetailComplete => 'Completa ora';
+
+  @override
+  String get habitDetailCompleted => 'Già completata oggi';
+
+  @override
+  String get habitDetailEdit => 'Modifica';
+
+  @override
+  String get habitDetailArchive => 'Archivia';
+
+  @override
+  String get habitRestore => 'Ripristina';
+
+  @override
+  String get allHabitsTitle => 'Tutte le habit';
+
+  @override
+  String get allHabitsAdd => 'Nuova habit';
+
+  @override
+  String get allHabitsShowArchived => 'Mostra archiviate';
+
+  @override
+  String get allHabitsEmpty => 'Nessuna habit';
+
+  @override
+  String get allHabitsArchivedTag => 'Archiviata';
+
+  @override
+  String get allHabitsLoadError => 'Impossibile caricare le habit';
+
+  @override
+  String get comingSoonNewHabit => 'Nuova habit';
+
+  @override
+  String get comingSoonEditHabit => 'Modifica habit';
 }

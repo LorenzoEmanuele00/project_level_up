@@ -100,6 +100,10 @@ abstract final class Motion {
 
   static const riseDuration = Duration(milliseconds: 380);
 
+  /// `rise` of a bottom sheet over a screen (habit detail); a full-height
+  /// sheet uses [riseDuration].
+  static const sheetDuration = Duration(milliseconds: 300);
+
   /// Entrance of a whole block: fade, 48 px rise and scale .965 to 1.
   static const blockUpDuration = Duration(milliseconds: 600);
   static const blockUpOffset = 48.0;

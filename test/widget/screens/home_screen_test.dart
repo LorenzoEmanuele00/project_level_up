@@ -15,6 +15,7 @@ import 'package:levelup/ui/molecules/stat_tile.dart';
 import 'package:levelup/ui/motion/entrance.dart';
 import 'package:levelup/ui/overlays/exp_overlay.dart';
 import 'package:levelup/ui/overlays/level_up_overlay.dart';
+import 'package:levelup/ui/screens/all_habits_sheet.dart';
 import 'package:levelup/ui/screens/coming_soon_sheet.dart';
 import 'package:levelup/ui/screens/home_screen.dart';
 
@@ -405,7 +406,10 @@ void main() {
       final f = _fixture(tester);
       await f.seedHero();
       await f.pump();
-      await openAndExpect(tester, find.text('Vedi tutte'), 'Tutte le habit');
+      await tester.tap(find.text('Vedi tutte'));
+      await tester.pumpAndSettle();
+      expect(find.byType(AllHabitsSheet), findsOneWidget);
+      expect(find.text('Tutte le habit'), findsOneWidget);
     });
 
     testWidgets('a double tap opens the sheet only once', (tester) async {

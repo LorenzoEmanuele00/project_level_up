@@ -47,9 +47,10 @@ void main() {
     expect(it.comingSoonProfile, 'Profilo');
     expect(en.comingSoonRewards, 'Reward shop');
     expect(it.comingSoonMission, 'Missione di oggi');
-    expect(en.comingSoonHabits, 'All habits');
+    expect(en.comingSoonNewHabit, 'New habit');
+    expect(it.comingSoonEditHabit, 'Modifica habit');
     expect(it.comingSoonTitle, 'Prossimamente');
-    expect(en.comingSoonClose, 'Close');
+    expect(en.sheetClose, 'Close');
   });
 
   test('accessibility labels name their target', () {

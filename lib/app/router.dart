@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:levelup/app/rise_page.dart';
 import 'package:levelup/ui/l10n/l10n.dart';
+import 'package:levelup/ui/screens/all_habits_sheet.dart';
 import 'package:levelup/ui/screens/coming_soon_sheet.dart';
 import 'package:levelup/ui/screens/home_screen.dart';
 
@@ -13,6 +14,14 @@ abstract final class AppRoutes {
   static const rewards = '/rewards';
   static const mission = '/mission';
   static const habits = '/habits';
+  static const habitNew = '/habits/new';
+
+  /// Path of the form that edits the habit [id].
+  static String habitEdit(String id) =>
+      '/habits/${Uri.encodeComponent(id)}/edit';
+
+  /// Pattern of the edit route, with the habit id as parameter.
+  static const habitEditPattern = '/habits/:id/edit';
 }
 
 typedef _SectionName = String Function(BuildContext context);
@@ -32,7 +41,8 @@ GoRoute _comingSoon(String path, _SectionName section) => GoRoute(
   ),
 );
 
-/// App router: the Home on `/` and the placeholder sheets it opens.
+/// App router: the Home on `/`, the all-habits sheet and the placeholder
+/// sheets it opens.
 final routerProvider = Provider<GoRouter>((ref) {
   final router = GoRouter(
     routes: [
@@ -43,7 +53,18 @@ final routerProvider = Provider<GoRouter>((ref) {
       _comingSoon(AppRoutes.profile, (c) => c.l10n.comingSoonProfile),
       _comingSoon(AppRoutes.rewards, (c) => c.l10n.comingSoonRewards),
       _comingSoon(AppRoutes.mission, (c) => c.l10n.comingSoonMission),
-      _comingSoon(AppRoutes.habits, (c) => c.l10n.comingSoonHabits),
+      GoRoute(
+        path: AppRoutes.habits,
+        pageBuilder: (context, state) => risePage(
+          key: state.pageKey,
+          child: AllHabitsSheet(onClose: () => _close(context)),
+        ),
+      ),
+      _comingSoon(AppRoutes.habitNew, (c) => c.l10n.comingSoonNewHabit),
+      _comingSoon(
+        AppRoutes.habitEditPattern,
+        (c) => c.l10n.comingSoonEditHabit,
+      ),
     ],
   );
   ref.onDispose(router.dispose);

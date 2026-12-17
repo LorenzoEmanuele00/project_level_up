@@ -18,6 +18,7 @@ import 'package:levelup/ui/molecules/habit_tile.dart';
 import 'package:levelup/ui/molecules/section_header.dart';
 import 'package:levelup/ui/motion/entrance.dart';
 import 'package:levelup/ui/organisms/hero_block.dart';
+import 'package:levelup/ui/screens/habit_detail_sheet.dart';
 
 const _heroBlockIndex = 0;
 const _headerBlockIndex = 1;
@@ -28,8 +29,7 @@ const _tilesPerRow = 2;
 
 /// The Home ("Oggi"): hero block with the day stats and the grid of the
 /// habits due today. Tapping a check completes the habit (the celebration is
-/// drawn by the overlay host); opening a habit comes with a later card, so
-/// the tile body is inert for now.
+/// drawn by the overlay host); tapping the rest of a tile opens its detail.
 class HomeScreen extends ConsumerWidget {
   const HomeScreen({super.key});
 
@@ -50,6 +50,7 @@ class HomeScreen extends ConsumerWidget {
         hero: loadedHero,
         summary: loadedSummary,
         now: ref.watch(greetingClockProvider),
+        onOpen: (habit) => unawaited(showHabitDetail(context, habit.id)),
         onComplete: (habit) => unawaited(
           ref.read(completionControllerProvider.notifier).complete(habit.id),
         ),
@@ -91,12 +92,14 @@ class _HomeContent extends StatelessWidget {
     required this.summary,
     required this.now,
     required this.onComplete,
+    required this.onOpen,
   });
 
   final GameHero hero;
   final TodaySummary summary;
   final DateTime now;
   final void Function(Habit habit) onComplete;
+  final void Function(Habit habit) onOpen;
 
   @override
   Widget build(BuildContext context) {
@@ -131,6 +134,7 @@ class _HomeContent extends StatelessWidget {
             habits: habits.skip(start).take(_tilesPerRow).toList(),
             firstIndex: _firstTileIndex + start,
             onComplete: onComplete,
+            onOpen: onOpen,
           ),
         if (summary.allDone) EmptyState(title: l10n.homeAllDone),
       ],
@@ -143,11 +147,13 @@ class _TileRow extends StatelessWidget {
     required this.habits,
     required this.firstIndex,
     required this.onComplete,
+    required this.onOpen,
   });
 
   final List<DueHabit> habits;
   final int firstIndex;
   final void Function(Habit habit) onComplete;
+  final void Function(Habit habit) onOpen;
 
   @override
   Widget build(BuildContext context) {
@@ -169,6 +175,7 @@ class _TileRow extends StatelessWidget {
                           habit: habits[i].habit,
                           done: habits[i].done,
                           onComplete: () => onComplete(habits[i].habit),
+                          onOpen: () => onOpen(habits[i].habit),
                         ),
                       )
                     : const SizedBox.shrink(),

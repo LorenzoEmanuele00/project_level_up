@@ -230,11 +230,11 @@ abstract class AppLocalizations {
   /// **'Questa sezione arriva presto.'**
   String get comingSoonBody;
 
-  /// Etichetta di accessibilità del pulsante che chiude una schermata segnaposto.
+  /// Etichetta di accessibilità del pulsante che chiude uno sheet a tutta altezza.
   ///
   /// In it, this message translates to:
   /// **'Chiudi'**
-  String get comingSoonClose;
+  String get sheetClose;
 
   /// Nome della schermata segnaposto del profilo.
   ///
@@ -253,12 +253,6 @@ abstract class AppLocalizations {
   /// In it, this message translates to:
   /// **'Missione di oggi'**
   String get comingSoonMission;
-
-  /// Nome della schermata segnaposto della lista habit.
-  ///
-  /// In it, this message translates to:
-  /// **'Tutte le habit'**
-  String get comingSoonHabits;
 
   /// Sopratitolo dell'overlay che appare dopo aver completato una habit.
   ///
@@ -325,6 +319,150 @@ abstract class AppLocalizations {
   /// In it, this message translates to:
   /// **'Continua più tardi'**
   String get overlayLater;
+
+  /// Frequenza di una habit dovuta ogni giorno.
+  ///
+  /// In it, this message translates to:
+  /// **'Ogni giorno'**
+  String get habitFrequencyDaily;
+
+  /// Frequenza di una habit dovuta 5 volte a settimana.
+  ///
+  /// In it, this message translates to:
+  /// **'5x/sett'**
+  String get habitFrequencyX5;
+
+  /// Frequenza di una habit dovuta 3 volte a settimana.
+  ///
+  /// In it, this message translates to:
+  /// **'3x/sett'**
+  String get habitFrequencyX3;
+
+  /// Frequenza di una habit dovuta 2 volte a settimana.
+  ///
+  /// In it, this message translates to:
+  /// **'2x/sett'**
+  String get habitFrequencyX2;
+
+  /// Difficoltà facile di una habit.
+  ///
+  /// In it, this message translates to:
+  /// **'Facile'**
+  String get habitDifficultyEasy;
+
+  /// Difficoltà media di una habit.
+  ///
+  /// In it, this message translates to:
+  /// **'Media'**
+  String get habitDifficultyMedium;
+
+  /// Difficoltà alta di una habit.
+  ///
+  /// In it, this message translates to:
+  /// **'Difficile'**
+  String get habitDifficultyHard;
+
+  /// Sottotitolo del dettaglio habit: frequenza e difficoltà (es. "3x/sett · Difficile").
+  ///
+  /// In it, this message translates to:
+  /// **'{frequency} · {difficulty}'**
+  String habitDetailSubtitle(String frequency, String difficulty);
+
+  /// Etichetta della statistica EXP guadagnata per completamento nel dettaglio habit (mostrata in maiuscolo).
+  ///
+  /// In it, this message translates to:
+  /// **'EXP per volta'**
+  String get habitDetailStatExp;
+
+  /// Etichetta della statistica streak nel dettaglio habit (mostrata in maiuscolo).
+  ///
+  /// In it, this message translates to:
+  /// **'Streak'**
+  String get habitDetailStatStreak;
+
+  /// Etichetta della statistica dei completamenti totali nel dettaglio habit (mostrata in maiuscolo).
+  ///
+  /// In it, this message translates to:
+  /// **'Totali'**
+  String get habitDetailStatTotal;
+
+  /// Azione principale del dettaglio habit: completa la habit adesso.
+  ///
+  /// In it, this message translates to:
+  /// **'Completa ora'**
+  String get habitDetailComplete;
+
+  /// Azione principale del dettaglio habit quando la habit è già stata completata oggi (disabilitata).
+  ///
+  /// In it, this message translates to:
+  /// **'Già completata oggi'**
+  String get habitDetailCompleted;
+
+  /// Azione del dettaglio habit che apre il form di modifica.
+  ///
+  /// In it, this message translates to:
+  /// **'Modifica'**
+  String get habitDetailEdit;
+
+  /// Azione del dettaglio habit che archivia la habit.
+  ///
+  /// In it, this message translates to:
+  /// **'Archivia'**
+  String get habitDetailArchive;
+
+  /// Azione che riporta una habit archiviata tra quelle attive.
+  ///
+  /// In it, this message translates to:
+  /// **'Ripristina'**
+  String get habitRestore;
+
+  /// Titolo della lista di tutte le habit.
+  ///
+  /// In it, this message translates to:
+  /// **'Tutte le habit'**
+  String get allHabitsTitle;
+
+  /// Etichetta di accessibilità dell'azione "+" della lista habit.
+  ///
+  /// In it, this message translates to:
+  /// **'Nuova habit'**
+  String get allHabitsAdd;
+
+  /// Interruttore della lista habit che mostra anche quelle archiviate.
+  ///
+  /// In it, this message translates to:
+  /// **'Mostra archiviate'**
+  String get allHabitsShowArchived;
+
+  /// Messaggio della lista habit quando non c'è nulla da mostrare.
+  ///
+  /// In it, this message translates to:
+  /// **'Nessuna habit'**
+  String get allHabitsEmpty;
+
+  /// Tag di una habit archiviata nella lista.
+  ///
+  /// In it, this message translates to:
+  /// **'Archiviata'**
+  String get allHabitsArchivedTag;
+
+  /// Messaggio quando la lista delle habit non si carica.
+  ///
+  /// In it, this message translates to:
+  /// **'Impossibile caricare le habit'**
+  String get allHabitsLoadError;
+
+  /// Nome della schermata segnaposto del form di una nuova habit.
+  ///
+  /// In it, this message translates to:
+  /// **'Nuova habit'**
+  String get comingSoonNewHabit;
+
+  /// Nome della schermata segnaposto del form di modifica habit.
+  ///
+  /// In it, this message translates to:
+  /// **'Modifica habit'**
+  String get comingSoonEditHabit;
 }
 
 class _AppLocalizationsDelegate
