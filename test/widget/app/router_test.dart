@@ -8,6 +8,7 @@ import 'package:levelup/domain/enums.dart';
 import 'package:levelup/l10n/app_localizations.dart';
 import 'package:levelup/state/game_providers.dart';
 import 'package:levelup/theme/theme.dart';
+import 'package:levelup/ui/screens/all_habits_sheet.dart';
 import 'package:levelup/ui/screens/coming_soon_sheet.dart';
 import 'package:levelup/ui/screens/home_screen.dart';
 
@@ -30,10 +31,18 @@ void main() {
       if (route is GoRoute) route.path,
   ];
 
-  test('declares the home and the four placeholder routes', () {
+  test('declares the home, the habit list and the placeholder routes', () {
     expect(
       topLevelPaths(),
-      unorderedEquals(['/', '/profile', '/rewards', '/mission', '/habits']),
+      unorderedEquals([
+        '/',
+        '/profile',
+        '/rewards',
+        '/mission',
+        '/habits',
+        '/habits/new',
+        '/habits/:id/edit',
+      ]),
     );
   });
 
@@ -44,13 +53,21 @@ void main() {
       AppRoutes.rewards,
       AppRoutes.mission,
       AppRoutes.habits,
+      AppRoutes.habitNew,
+      AppRoutes.habitEditPattern,
     }, topLevelPaths().toSet());
   });
 
   testWidgets('each placeholder route builds a coming soon sheet', (
     tester,
   ) async {
-    for (final path in ['/profile', '/rewards', '/mission', '/habits']) {
+    for (final path in [
+      '/profile',
+      '/rewards',
+      '/mission',
+      '/habits/new',
+      '/habits/abc/edit',
+    ]) {
       router().go(path);
       await tester.pumpWidget(
         UncontrolledProviderScope(
@@ -69,6 +86,26 @@ void main() {
       await tester.pumpWidget(const SizedBox());
     }
     expect(find.byType(HomeScreen), findsNothing);
+  });
+
+  testWidgets('/habits builds the all habits sheet', (tester) async {
+    router().go(AppRoutes.habits);
+    await tester.pumpWidget(
+      UncontrolledProviderScope(
+        container: container,
+        child: MaterialApp.router(
+          routerConfig: router(),
+          theme: buildTheme(Brightness.light, AccentKey.terracotta),
+          locale: const Locale('it'),
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.byType(AllHabitsSheet), findsOneWidget);
+    await tester.pumpWidget(const SizedBox());
   });
 
   testWidgets('closing a sheet reached with go() returns to the home', (

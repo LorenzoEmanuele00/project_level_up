@@ -106,7 +106,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get comingSoonBody => 'This section is coming soon.';
 
   @override
-  String get comingSoonClose => 'Close';
+  String get sheetClose => 'Close';
 
   @override
   String get comingSoonProfile => 'Profile';
@@ -116,9 +116,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get comingSoonMission => 'Today\'s mission';
-
-  @override
-  String get comingSoonHabits => 'All habits';
 
   @override
   String get overlayExpTitle => 'Habit completed';
@@ -174,4 +171,78 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get overlayLater => 'Continue later';
+
+  @override
+  String get habitFrequencyDaily => 'Every day';
+
+  @override
+  String get habitFrequencyX5 => '5x/wk';
+
+  @override
+  String get habitFrequencyX3 => '3x/wk';
+
+  @override
+  String get habitFrequencyX2 => '2x/wk';
+
+  @override
+  String get habitDifficultyEasy => 'Easy';
+
+  @override
+  String get habitDifficultyMedium => 'Medium';
+
+  @override
+  String get habitDifficultyHard => 'Hard';
+
+  @override
+  String habitDetailSubtitle(String frequency, String difficulty) {
+    return '$frequency · $difficulty';
+  }
+
+  @override
+  String get habitDetailStatExp => 'EXP each time';
+
+  @override
+  String get habitDetailStatStreak => 'Streak';
+
+  @override
+  String get habitDetailStatTotal => 'Total';
+
+  @override
+  String get habitDetailComplete => 'Complete now';
+
+  @override
+  String get habitDetailCompleted => 'Already completed today';
+
+  @override
+  String get habitDetailEdit => 'Edit';
+
+  @override
+  String get habitDetailArchive => 'Archive';
+
+  @override
+  String get habitRestore => 'Restore';
+
+  @override
+  String get allHabitsTitle => 'All habits';
+
+  @override
+  String get allHabitsAdd => 'New habit';
+
+  @override
+  String get allHabitsShowArchived => 'Show archived';
+
+  @override
+  String get allHabitsEmpty => 'No habits';
+
+  @override
+  String get allHabitsArchivedTag => 'Archived';
+
+  @override
+  String get allHabitsLoadError => 'Could not load the habits';
+
+  @override
+  String get comingSoonNewHabit => 'New habit';
+
+  @override
+  String get comingSoonEditHabit => 'Edit habit';
 }

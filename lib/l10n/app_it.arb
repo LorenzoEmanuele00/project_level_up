@@ -137,9 +137,9 @@
   "@comingSoonBody": {
     "description": "Testo delle schermate segnaposto."
   },
-  "comingSoonClose": "Chiudi",
-  "@comingSoonClose": {
-    "description": "Etichetta di accessibilità del pulsante che chiude una schermata segnaposto."
+  "sheetClose": "Chiudi",
+  "@sheetClose": {
+    "description": "Etichetta di accessibilità del pulsante che chiude uno sheet a tutta altezza."
   },
   "comingSoonProfile": "Profilo",
   "@comingSoonProfile": {
@@ -152,10 +152,6 @@
   "comingSoonMission": "Missione di oggi",
   "@comingSoonMission": {
     "description": "Nome della schermata segnaposto della missione."
-  },
-  "comingSoonHabits": "Tutte le habit",
-  "@comingSoonHabits": {
-    "description": "Nome della schermata segnaposto della lista habit."
   },
   "overlayExpTitle": "Habit completata",
   "@overlayExpTitle": {
@@ -225,5 +221,109 @@
   "overlayLater": "Continua più tardi",
   "@overlayLater": {
     "description": "Azione secondaria dell'overlay di level up: chiude senza aprire il Reward Shop."
+  },
+  "habitFrequencyDaily": "Ogni giorno",
+  "@habitFrequencyDaily": {
+    "description": "Frequenza di una habit dovuta ogni giorno."
+  },
+  "habitFrequencyX5": "5x/sett",
+  "@habitFrequencyX5": {
+    "description": "Frequenza di una habit dovuta 5 volte a settimana."
+  },
+  "habitFrequencyX3": "3x/sett",
+  "@habitFrequencyX3": {
+    "description": "Frequenza di una habit dovuta 3 volte a settimana."
+  },
+  "habitFrequencyX2": "2x/sett",
+  "@habitFrequencyX2": {
+    "description": "Frequenza di una habit dovuta 2 volte a settimana."
+  },
+  "habitDifficultyEasy": "Facile",
+  "@habitDifficultyEasy": {
+    "description": "Difficoltà facile di una habit."
+  },
+  "habitDifficultyMedium": "Media",
+  "@habitDifficultyMedium": {
+    "description": "Difficoltà media di una habit."
+  },
+  "habitDifficultyHard": "Difficile",
+  "@habitDifficultyHard": {
+    "description": "Difficoltà alta di una habit."
+  },
+  "habitDetailSubtitle": "{frequency} · {difficulty}",
+  "@habitDetailSubtitle": {
+    "description": "Sottotitolo del dettaglio habit: frequenza e difficoltà (es. \"3x/sett · Difficile\").",
+    "placeholders": {
+      "frequency": {
+        "type": "String"
+      },
+      "difficulty": {
+        "type": "String"
+      }
+    }
+  },
+  "habitDetailStatExp": "EXP per volta",
+  "@habitDetailStatExp": {
+    "description": "Etichetta della statistica EXP guadagnata per completamento nel dettaglio habit (mostrata in maiuscolo)."
+  },
+  "habitDetailStatStreak": "Streak",
+  "@habitDetailStatStreak": {
+    "description": "Etichetta della statistica streak nel dettaglio habit (mostrata in maiuscolo)."
+  },
+  "habitDetailStatTotal": "Totali",
+  "@habitDetailStatTotal": {
+    "description": "Etichetta della statistica dei completamenti totali nel dettaglio habit (mostrata in maiuscolo)."
+  },
+  "habitDetailComplete": "Completa ora",
+  "@habitDetailComplete": {
+    "description": "Azione principale del dettaglio habit: completa la habit adesso."
+  },
+  "habitDetailCompleted": "Già completata oggi",
+  "@habitDetailCompleted": {
+    "description": "Azione principale del dettaglio habit quando la habit è già stata completata oggi (disabilitata)."
+  },
+  "habitDetailEdit": "Modifica",
+  "@habitDetailEdit": {
+    "description": "Azione del dettaglio habit che apre il form di modifica."
+  },
+  "habitDetailArchive": "Archivia",
+  "@habitDetailArchive": {
+    "description": "Azione del dettaglio habit che archivia la habit."
+  },
+  "habitRestore": "Ripristina",
+  "@habitRestore": {
+    "description": "Azione che riporta una habit archiviata tra quelle attive."
+  },
+  "allHabitsTitle": "Tutte le habit",
+  "@allHabitsTitle": {
+    "description": "Titolo della lista di tutte le habit."
+  },
+  "allHabitsAdd": "Nuova habit",
+  "@allHabitsAdd": {
+    "description": "Etichetta di accessibilità dell'azione \"+\" della lista habit."
+  },
+  "allHabitsShowArchived": "Mostra archiviate",
+  "@allHabitsShowArchived": {
+    "description": "Interruttore della lista habit che mostra anche quelle archiviate."
+  },
+  "allHabitsEmpty": "Nessuna habit",
+  "@allHabitsEmpty": {
+    "description": "Messaggio della lista habit quando non c'è nulla da mostrare."
+  },
+  "allHabitsArchivedTag": "Archiviata",
+  "@allHabitsArchivedTag": {
+    "description": "Tag di una habit archiviata nella lista."
+  },
+  "allHabitsLoadError": "Impossibile caricare le habit",
+  "@allHabitsLoadError": {
+    "description": "Messaggio quando la lista delle habit non si carica."
+  },
+  "comingSoonNewHabit": "Nuova habit",
+  "@comingSoonNewHabit": {
+    "description": "Nome della schermata segnaposto del form di una nuova habit."
+  },
+  "comingSoonEditHabit": "Modifica habit",
+  "@comingSoonEditHabit": {
+    "description": "Nome della schermata segnaposto del form di modifica habit."
   }
 }

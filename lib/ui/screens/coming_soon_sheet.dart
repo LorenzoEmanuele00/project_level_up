@@ -2,12 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:levelup/theme/text.dart';
 import 'package:levelup/theme/theme.dart';
 import 'package:levelup/theme/tokens.dart';
-import 'package:levelup/ui/atoms/app_icon.dart';
 import 'package:levelup/ui/l10n/l10n.dart';
-import 'package:levelup/ui/motion/pressable.dart';
+import 'package:levelup/ui/organisms/sheet_header.dart';
 
-const _closeIcon = 'chevron-down';
-const _closeIconSize = 24.0;
 const _bodyGap = Spacing.sm;
 
 /// Full-height placeholder of a section that is not built yet (profile,
@@ -35,39 +32,10 @@ class ComingSoonSheet extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Padding(
-              padding: const EdgeInsets.symmetric(
-                horizontal: Spacing.lg,
-                vertical: Spacing.sm,
-              ),
-              child: Row(
-                children: [
-                  Pressable(
-                    onTap: onClose,
-                    semanticLabel: l10n.comingSoonClose,
-                    child: SizedBox.square(
-                      dimension: AppSizes.minTapTarget,
-                      child: Center(
-                        child: AppIcon(
-                          _closeIcon,
-                          size: _closeIconSize,
-                          color: colors.onCanvas,
-                        ),
-                      ),
-                    ),
-                  ),
-                  Expanded(
-                    child: Text(
-                      section(context),
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: AppText.sheetTitle.copyWith(
-                        color: colors.onCanvas,
-                      ),
-                    ),
-                  ),
-                ],
-              ),
+            SheetHeader(
+              title: section(context),
+              closeLabel: l10n.sheetClose,
+              onClose: onClose,
             ),
             Expanded(
               child: Center(
