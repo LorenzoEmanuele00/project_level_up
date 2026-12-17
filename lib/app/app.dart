@@ -6,6 +6,7 @@ import 'package:levelup/app/router.dart';
 import 'package:levelup/l10n/app_localizations.dart';
 import 'package:levelup/state/theme_settings.dart';
 import 'package:levelup/theme/theme.dart';
+import 'package:levelup/ui/overlays/feedback_overlay_host.dart';
 
 class LevelUpApp extends ConsumerWidget {
   const LevelUpApp({super.key});
@@ -28,6 +29,8 @@ class LevelUpApp extends ConsumerWidget {
         debugShowCheckedModeBanner: false,
         theme: buildTheme(settings.brightness, settings.accent),
         routerConfig: router,
+        builder: (context, child) =>
+            FeedbackOverlayHost(child: child ?? const SizedBox.shrink()),
       ),
     );
   }

@@ -156,5 +156,74 @@
   "comingSoonHabits": "Tutte le habit",
   "@comingSoonHabits": {
     "description": "Nome della schermata segnaposto della lista habit."
+  },
+  "overlayExpTitle": "Habit completata",
+  "@overlayExpTitle": {
+    "description": "Sopratitolo dell'overlay che appare dopo aver completato una habit."
+  },
+  "overlayExpProgress": "Livello {level} · {exp}/{total} EXP",
+  "@overlayExpProgress": {
+    "description": "Riga sotto la barra dell'overlay EXP: livello dell'eroe e EXP verso il prossimo.",
+    "placeholders": {
+      "level": {
+        "type": "int"
+      },
+      "exp": {
+        "type": "int",
+        "format": "decimalPattern"
+      },
+      "total": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "overlayContinue": "Continua",
+  "@overlayContinue": {
+    "description": "Pulsante che chiude l'overlay EXP."
+  },
+  "overlayDismiss": "Chiudi",
+  "@overlayDismiss": {
+    "description": "Etichetta di accessibilità dello sfondo toccabile che chiude un overlay."
+  },
+  "overlayLevelUpOverline": "Level Up",
+  "@overlayLevelUpOverline": {
+    "description": "Sopratitolo dell'overlay di level up."
+  },
+  "overlayLevelLabel": "Livello",
+  "@overlayLevelLabel": {
+    "description": "Etichetta sopra il numero nel medaglione dell'overlay di level up (resa in maiuscolo)."
+  },
+  "overlayLevelUpTitle": "Sei salito di livello!",
+  "@overlayLevelUpTitle": {
+    "description": "Titolo dell'overlay di level up."
+  },
+  "overlayLevelUpPoints": "+{points} Reward Points",
+  "@overlayLevelUpPoints": {
+    "description": "Badge dei reward points guadagnati con il level up.",
+    "placeholders": {
+      "points": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "overlayLevelUpBalance": "Ora hai {points} punti. Spendili per sbloccare i premi che ti sei meritato.",
+  "@overlayLevelUpBalance": {
+    "description": "Testo sotto il badge dell'overlay di level up, con il totale dei reward points.",
+    "placeholders": {
+      "points": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "overlayGoToRewards": "Vai al Reward Shop",
+  "@overlayGoToRewards": {
+    "description": "Pulsante principale dell'overlay di level up: apre il Reward Shop."
+  },
+  "overlayLater": "Continua più tardi",
+  "@overlayLater": {
+    "description": "Azione secondaria dell'overlay di level up: chiude senza aprire il Reward Shop."
   }
 }

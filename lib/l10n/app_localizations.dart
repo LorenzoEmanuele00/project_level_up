@@ -259,6 +259,72 @@ abstract class AppLocalizations {
   /// In it, this message translates to:
   /// **'Tutte le habit'**
   String get comingSoonHabits;
+
+  /// Sopratitolo dell'overlay che appare dopo aver completato una habit.
+  ///
+  /// In it, this message translates to:
+  /// **'Habit completata'**
+  String get overlayExpTitle;
+
+  /// Riga sotto la barra dell'overlay EXP: livello dell'eroe e EXP verso il prossimo.
+  ///
+  /// In it, this message translates to:
+  /// **'Livello {level} · {exp}/{total} EXP'**
+  String overlayExpProgress(int level, int exp, int total);
+
+  /// Pulsante che chiude l'overlay EXP.
+  ///
+  /// In it, this message translates to:
+  /// **'Continua'**
+  String get overlayContinue;
+
+  /// Etichetta di accessibilità dello sfondo toccabile che chiude un overlay.
+  ///
+  /// In it, this message translates to:
+  /// **'Chiudi'**
+  String get overlayDismiss;
+
+  /// Sopratitolo dell'overlay di level up.
+  ///
+  /// In it, this message translates to:
+  /// **'Level Up'**
+  String get overlayLevelUpOverline;
+
+  /// Etichetta sopra il numero nel medaglione dell'overlay di level up (resa in maiuscolo).
+  ///
+  /// In it, this message translates to:
+  /// **'Livello'**
+  String get overlayLevelLabel;
+
+  /// Titolo dell'overlay di level up.
+  ///
+  /// In it, this message translates to:
+  /// **'Sei salito di livello!'**
+  String get overlayLevelUpTitle;
+
+  /// Badge dei reward points guadagnati con il level up.
+  ///
+  /// In it, this message translates to:
+  /// **'+{points} Reward Points'**
+  String overlayLevelUpPoints(int points);
+
+  /// Testo sotto il badge dell'overlay di level up, con il totale dei reward points.
+  ///
+  /// In it, this message translates to:
+  /// **'Ora hai {points} punti. Spendili per sbloccare i premi che ti sei meritato.'**
+  String overlayLevelUpBalance(int points);
+
+  /// Pulsante principale dell'overlay di level up: apre il Reward Shop.
+  ///
+  /// In it, this message translates to:
+  /// **'Vai al Reward Shop'**
+  String get overlayGoToRewards;
+
+  /// Azione secondaria dell'overlay di level up: chiude senza aprire il Reward Shop.
+  ///
+  /// In it, this message translates to:
+  /// **'Continua più tardi'**
+  String get overlayLater;
 }
 
 class _AppLocalizationsDelegate

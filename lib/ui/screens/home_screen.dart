@@ -1,9 +1,12 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:levelup/app/router.dart';
 import 'package:levelup/domain/models.dart';
 import 'package:levelup/domain/today.dart';
+import 'package:levelup/state/completion_controller.dart';
 import 'package:levelup/state/game_providers.dart';
 import 'package:levelup/state/today_providers.dart';
 import 'package:levelup/theme/text.dart';
@@ -24,8 +27,9 @@ const _headerGap = Spacing.md;
 const _tilesPerRow = 2;
 
 /// The Home ("Oggi"): hero block with the day stats and the grid of the
-/// habits due today. Completing a habit and opening one come with later
-/// cards, so the tiles are inert for now.
+/// habits due today. Tapping a check completes the habit (the celebration is
+/// drawn by the overlay host); opening a habit comes with a later card, so
+/// the tile body is inert for now.
 class HomeScreen extends ConsumerWidget {
   const HomeScreen({super.key});
 
@@ -46,6 +50,9 @@ class HomeScreen extends ConsumerWidget {
         hero: loadedHero,
         summary: loadedSummary,
         now: ref.watch(greetingClockProvider),
+        onComplete: (habit) => unawaited(
+          ref.read(completionControllerProvider.notifier).complete(habit.id),
+        ),
       );
     }
     return Scaffold(body: SafeArea(child: body));
@@ -83,11 +90,13 @@ class _HomeContent extends StatelessWidget {
     required this.hero,
     required this.summary,
     required this.now,
+    required this.onComplete,
   });
 
   final GameHero hero;
   final TodaySummary summary;
   final DateTime now;
+  final void Function(Habit habit) onComplete;
 
   @override
   Widget build(BuildContext context) {
@@ -121,6 +130,7 @@ class _HomeContent extends StatelessWidget {
           _TileRow(
             habits: habits.skip(start).take(_tilesPerRow).toList(),
             firstIndex: _firstTileIndex + start,
+            onComplete: onComplete,
           ),
         if (summary.allDone) EmptyState(title: l10n.homeAllDone),
       ],
@@ -129,10 +139,15 @@ class _HomeContent extends StatelessWidget {
 }
 
 class _TileRow extends StatelessWidget {
-  const _TileRow({required this.habits, required this.firstIndex});
+  const _TileRow({
+    required this.habits,
+    required this.firstIndex,
+    required this.onComplete,
+  });
 
   final List<DueHabit> habits;
   final int firstIndex;
+  final void Function(Habit habit) onComplete;
 
   @override
   Widget build(BuildContext context) {
@@ -153,6 +168,7 @@ class _TileRow extends StatelessWidget {
                         child: HabitTile(
                           habit: habits[i].habit,
                           done: habits[i].done,
+                          onComplete: () => onComplete(habits[i].habit),
                         ),
                       )
                     : const SizedBox.shrink(),
