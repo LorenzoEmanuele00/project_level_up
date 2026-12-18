@@ -83,6 +83,22 @@ abstract interface class GameRepository {
     required DateTime now,
   });
 
+  /// Changes the editable fields of a habit and returns the saved habit.
+  ///
+  /// Id, history, streaks, totals, `archived` and `createdAt` stay as they
+  /// are, and the recorded completions keep the EXP and frequency they were
+  /// made with: the new difficulty and frequency count from now on. Throws
+  /// [EntityNotFoundException] for an unknown habit.
+  Future<Habit> updateHabit({
+    required String habitId,
+    required String name,
+    required String icon,
+    required Difficulty difficulty,
+    required Frequency frequency,
+    required HabitHue hue,
+    required DateTime now,
+  });
+
   /// Creates a reward of [heroId]. Throws [EntityNotFoundException] for an
   /// unknown hero.
   Future<Reward> createReward({
