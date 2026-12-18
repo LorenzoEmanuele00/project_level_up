@@ -137,8 +137,13 @@ class HabitFormController extends Notifier<HabitFormState> {
 
   void setHue(HabitHue hue) => _change((d) => d.copyWith(hue: hue));
 
-  void _change(HabitDraft Function(HabitDraft draft) edit) =>
-      state = state.copyWith(draft: edit(state.draft));
+  /// Applies an edit to the draft. While a save is running the draft is the
+  /// one already sent to the repository, so edits are ignored: they would be
+  /// shown on screen but never saved.
+  void _change(HabitDraft Function(HabitDraft draft) edit) {
+    if (state.saving) return;
+    state = state.copyWith(draft: edit(state.draft));
+  }
 
   /// Saves the habit; [fallbackName] is used when the name is empty (the
   /// screen passes the localized "new habit").

@@ -149,6 +149,24 @@ void main() {
     });
   });
 
+  group('on a phone-sized screen', () {
+    testWidgets('the frequency is reachable by scrolling', (tester) async {
+      await _openNew(tester);
+      tester.view.physicalSize = const Size(390, 844);
+      await tester.pumpAndSettle();
+
+      await tester.scrollUntilVisible(
+        find.text('3x/sett'),
+        200,
+        scrollable: find.byType(Scrollable).first,
+      );
+      await tester.tap(find.text('3x/sett'));
+      await tester.pump();
+
+      expect(_formState(tester, null).draft.frequency, Frequency.x3);
+    });
+  });
+
   group('leaving the form', () {
     testWidgets('cancel without changes closes at once', (tester) async {
       final f = await _openNew(tester);

@@ -168,10 +168,13 @@ class _FormBodyState extends ConsumerState<_FormBody> {
                     Spacing.lg,
                     Spacing.x3,
                   ),
-                  child: _Fields(
-                    state: state,
-                    form: form,
-                    nameController: _name,
+                  child: IgnorePointer(
+                    ignoring: state.saving,
+                    child: _Fields(
+                      state: state,
+                      form: form,
+                      nameController: _name,
+                    ),
                   ),
                 ),
               ),

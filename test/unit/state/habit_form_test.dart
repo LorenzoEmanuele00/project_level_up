@@ -192,6 +192,43 @@ void main() {
       expect((await h.savedHabits()).single.name, 'a' * maxHabitNameLength);
     });
 
+    test('changes made while a save is running are ignored', () async {
+      final h = _Harness();
+      await h.seedHero();
+      await h.settle();
+      final form = h.form();
+      form.setName('Run');
+
+      final saving = form.save(fallbackName: _fallback);
+      form.setName('Other');
+      form.setHue(HabitHue.gold);
+      form.setIcon('run');
+      form.setDifficulty(Difficulty.hard);
+      form.setFrequency(Frequency.x2);
+
+      final draft = h.stateOf().draft;
+      expect(draft.name, 'Run');
+      expect(draft.hue, HabitHue.teal);
+      expect(draft.icon, 'target');
+      expect(draft.difficulty, Difficulty.medium);
+      expect(draft.frequency, Frequency.daily);
+      expect(await saving, isTrue);
+      expect((await h.savedHabits()).single.name, 'Run');
+    });
+
+    test('the form accepts changes again after a failed save', () async {
+      final h = _Harness();
+      await h.settle();
+      final form = h.form();
+      await _reported(() async {
+        await form.save(fallbackName: _fallback);
+      });
+
+      form.setName('Run');
+
+      expect(h.stateOf().draft.name, 'Run');
+    });
+
     test('a second save while the first is running is ignored', () async {
       final h = _Harness();
       await h.seedHero();
