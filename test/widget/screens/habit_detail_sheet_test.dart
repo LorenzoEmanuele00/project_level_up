@@ -7,7 +7,7 @@ import 'package:levelup/domain/enums.dart';
 import 'package:levelup/state/habit_providers.dart';
 import 'package:levelup/ui/molecules/habit_tile.dart';
 import 'package:levelup/ui/overlays/exp_overlay.dart';
-import 'package:levelup/ui/screens/coming_soon_sheet.dart';
+import 'package:levelup/ui/screens/habit_form_screen.dart';
 import 'package:levelup/ui/screens/habit_detail_sheet.dart';
 
 import '../../helpers/app_fixture.dart';
@@ -163,7 +163,7 @@ void main() {
     expect(find.byType(HabitTile), findsNothing);
   });
 
-  testWidgets('"Modifica" closes the sheet and opens the edit placeholder', (
+  testWidgets('"Modifica" closes the sheet and opens the edit form', (
     tester,
   ) async {
     await _openFromHome(tester);
@@ -172,7 +172,7 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.byType(HabitDetailSheet), findsNothing);
-    expect(find.byType(ComingSoonSheet), findsOneWidget);
+    expect(find.byType(HabitFormScreen), findsOneWidget);
     expect(find.text('Modifica habit'), findsOneWidget);
   });
 

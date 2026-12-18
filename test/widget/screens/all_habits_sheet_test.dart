@@ -4,7 +4,7 @@ import 'package:levelup/domain/enums.dart';
 import 'package:levelup/ui/molecules/empty_state.dart';
 import 'package:levelup/ui/molecules/habit_tile.dart';
 import 'package:levelup/ui/screens/all_habits_sheet.dart';
-import 'package:levelup/ui/screens/coming_soon_sheet.dart';
+import 'package:levelup/ui/screens/habit_form_screen.dart';
 import 'package:levelup/ui/screens/habit_detail_sheet.dart';
 import 'package:levelup/ui/screens/home_screen.dart';
 
@@ -150,13 +150,13 @@ void main() {
     expect(find.text('Nessuna habit'), findsOneWidget);
   });
 
-  testWidgets('"+" opens the new habit placeholder', (tester) async {
+  testWidgets('"+" opens the new habit form', (tester) async {
     await _openList(tester);
 
     await tester.tap(find.bySemanticsLabel('Nuova habit'));
     await tester.pumpAndSettle();
 
-    expect(find.byType(ComingSoonSheet), findsOneWidget);
+    expect(find.byType(HabitFormScreen), findsOneWidget);
     expect(find.text('Nuova habit'), findsWidgets);
   });
 

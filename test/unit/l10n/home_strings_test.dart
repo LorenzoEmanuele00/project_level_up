@@ -47,8 +47,6 @@ void main() {
     expect(it.comingSoonProfile, 'Profilo');
     expect(en.comingSoonRewards, 'Reward shop');
     expect(it.comingSoonMission, 'Missione di oggi');
-    expect(en.comingSoonNewHabit, 'New habit');
-    expect(it.comingSoonEditHabit, 'Modifica habit');
     expect(it.comingSoonTitle, 'Prossimamente');
     expect(en.sheetClose, 'Close');
   });
