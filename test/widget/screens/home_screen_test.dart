@@ -18,6 +18,7 @@ import 'package:levelup/ui/overlays/level_up_overlay.dart';
 import 'package:levelup/ui/screens/all_habits_sheet.dart';
 import 'package:levelup/ui/screens/coming_soon_sheet.dart';
 import 'package:levelup/ui/screens/home_screen.dart';
+import 'package:levelup/ui/screens/reward_shop_sheet.dart';
 
 final _now = DateTime(2026, 10, 29, 9);
 DateTime _clock = _now;
@@ -315,9 +316,7 @@ void main() {
       expect(find.text('+5 Reward Points'), findsOneWidget);
     });
 
-    testWidgets('the level up leads to the reward shop placeholder', (
-      tester,
-    ) async {
+    testWidgets('the level up leads to the reward shop', (tester) async {
       final f = _fixture(tester);
       await f.seedHero();
       for (final name in ['Uno', 'Due', 'Tre']) {
@@ -337,7 +336,7 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(find.byType(LevelUpOverlay), findsNothing);
-      expect(find.byType(ComingSoonSheet), findsOneWidget);
+      expect(find.byType(RewardShopSheet), findsOneWidget);
     });
 
     testWidgets('"Continua più tardi" goes back to the home', (tester) async {
@@ -388,7 +387,11 @@ void main() {
       final f = _fixture(tester);
       await f.seedHero();
       await f.pump();
-      await openAndExpect(tester, find.byType(PointsPill), 'Reward Shop');
+
+      await tester.tap(find.byType(PointsPill));
+      await tester.pumpAndSettle();
+
+      expect(find.byType(RewardShopSheet), findsOneWidget);
     });
 
     testWidgets('stats area opens the mission', (tester) async {

@@ -242,12 +242,6 @@ abstract class AppLocalizations {
   /// **'Profilo'**
   String get comingSoonProfile;
 
-  /// Nome della schermata segnaposto dei reward.
-  ///
-  /// In it, this message translates to:
-  /// **'Reward Shop'**
-  String get comingSoonRewards;
-
   /// Nome della schermata segnaposto della missione.
   ///
   /// In it, this message translates to:
@@ -619,6 +613,150 @@ abstract class AppLocalizations {
   /// In it, this message translates to:
   /// **'Sforzo reale e costante'**
   String get habitDifficultyHintHard;
+
+  /// Titolo dello sheet del Reward Shop.
+  ///
+  /// In it, this message translates to:
+  /// **'Reward Shop'**
+  String get rewardShopTitle;
+
+  /// Etichetta di accessibilità del pulsante + del Reward Shop.
+  ///
+  /// In it, this message translates to:
+  /// **'Nuova reward'**
+  String get rewardShopAdd;
+
+  /// Tab delle reward ancora da sbloccare.
+  ///
+  /// In it, this message translates to:
+  /// **'Disponibili'**
+  String get rewardShopTabAvailable;
+
+  /// Tab delle reward già sbloccate.
+  ///
+  /// In it, this message translates to:
+  /// **'Sbloccate'**
+  String get rewardShopTabUnlocked;
+
+  /// Etichetta della riga con i reward points dell'eroe.
+  ///
+  /// In it, this message translates to:
+  /// **'Punti disponibili'**
+  String get rewardShopBalance;
+
+  /// Errore di caricamento del Reward Shop.
+  ///
+  /// In it, this message translates to:
+  /// **'Impossibile caricare le reward'**
+  String get rewardShopLoadError;
+
+  /// Titolo dello stato vuoto della tab Disponibili.
+  ///
+  /// In it, this message translates to:
+  /// **'Nessuna reward ancora'**
+  String get rewardShopEmptyTitle;
+
+  /// Testo dello stato vuoto della tab Disponibili.
+  ///
+  /// In it, this message translates to:
+  /// **'Crea il primo premio che vuoi meritarti'**
+  String get rewardShopEmptyBody;
+
+  /// Pulsante dello stato vuoto: apre il form reward.
+  ///
+  /// In it, this message translates to:
+  /// **'Crea reward'**
+  String get rewardShopEmptyCta;
+
+  /// Titolo dello stato vuoto della tab Sbloccate.
+  ///
+  /// In it, this message translates to:
+  /// **'Nessuna reward sbloccata'**
+  String get rewardShopUnlockedEmptyTitle;
+
+  /// Testo dello stato vuoto della tab Sbloccate.
+  ///
+  /// In it, this message translates to:
+  /// **'Le reward che sblocchi compaiono qui'**
+  String get rewardShopUnlockedEmptyBody;
+
+  /// Rarità piccola di una reward.
+  ///
+  /// In it, this message translates to:
+  /// **'Piccola'**
+  String get rewardTierSmall;
+
+  /// Rarità media di una reward.
+  ///
+  /// In it, this message translates to:
+  /// **'Media'**
+  String get rewardTierMedium;
+
+  /// Rarità grande di una reward.
+  ///
+  /// In it, this message translates to:
+  /// **'Grande'**
+  String get rewardTierLarge;
+
+  /// Unità sotto il costo di una reward.
+  ///
+  /// In it, this message translates to:
+  /// **'punti'**
+  String get rewardCardPointsUnit;
+
+  /// Pulsante di una reward che l'eroe può permettersi.
+  ///
+  /// In it, this message translates to:
+  /// **'Sblocca · {cost} punti'**
+  String rewardCardUnlock(int cost);
+
+  /// Pulsante di una reward troppo costosa: il tap mostra il toast.
+  ///
+  /// In it, this message translates to:
+  /// **'Servono {cost} punti'**
+  String rewardCardLocked(int cost);
+
+  /// Data e livello del riscatto, sotto il nome (es. 28 giu · Lvl 4).
+  ///
+  /// In it, this message translates to:
+  /// **'{date} · Lvl {level}'**
+  String redeemedRowMeta(String date, int level);
+
+  /// Costo pagato per una reward sbloccata.
+  ///
+  /// In it, this message translates to:
+  /// **'−{cost}'**
+  String redeemedRowCost(int cost);
+
+  /// Sopratitolo dell'overlay di riscatto (reso in maiuscolo).
+  ///
+  /// In it, this message translates to:
+  /// **'Reward sbloccata'**
+  String get rewardUnlockedOverline;
+
+  /// Testo dell'overlay di riscatto.
+  ///
+  /// In it, this message translates to:
+  /// **'Te la sei guadagnata. Ora vai e goditela davvero.'**
+  String get rewardUnlockedBody;
+
+  /// Pulsante che chiude l'overlay di riscatto.
+  ///
+  /// In it, this message translates to:
+  /// **'Fantastico'**
+  String get rewardUnlockedCta;
+
+  /// Titolo del toast mostrato su una reward troppo costosa.
+  ///
+  /// In it, this message translates to:
+  /// **'Punti insufficienti'**
+  String get insufficientPointsTitle;
+
+  /// Testo del toast di punti insufficienti.
+  ///
+  /// In it, this message translates to:
+  /// **'Ti mancano ancora {missing} punti. Completa qualche habit e sali di livello.'**
+  String insufficientPointsBody(int missing);
 }
 
 class _AppLocalizationsDelegate

@@ -181,6 +181,20 @@ bool _isXnStreakBroken(
   return done < effectiveQuota(habit, lastWeek, frequency: last.frequency);
 }
 
+/// Whether [points] reward points are enough to pay [cost]. The one rule
+/// behind both the card's state and [redeem].
+bool canRedeem({required int points, required int cost}) => points >= cost;
+
+/// [rewards] by ascending cost; rewards of the same cost keep their order.
+List<Reward> rewardsByCost(List<Reward> rewards) {
+  final indexed = [for (var i = 0; i < rewards.length; i++) (i, rewards[i])];
+  indexed.sort((a, b) {
+    final byCost = a.$2.cost.compareTo(b.$2.cost);
+    return byCost != 0 ? byCost : a.$1.compareTo(b.$1);
+  });
+  return [for (final (_, reward) in indexed) reward];
+}
+
 /// Redeems [reward] for [hero] at [at].
 ///
 /// Succeeds when the hero has at least the reward's cost in reward points.
@@ -193,7 +207,9 @@ RedeemResult redeem({
 }) {
   final cost = reward.cost;
   final points = hero.rewardPoints;
-  if (points < cost) return InsufficientPoints(missing: cost - points);
+  if (!canRedeem(points: points, cost: cost)) {
+    return InsufficientPoints(missing: cost - points);
+  }
 
   return Redeemed(
     hero: hero.copyWith(rewardPoints: points - cost),

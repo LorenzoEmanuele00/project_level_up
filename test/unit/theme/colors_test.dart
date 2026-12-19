@@ -164,6 +164,39 @@ void main() {
     });
   });
 
+  group('AppColors reward rarity', () {
+    for (final brightness in Brightness.values) {
+      final colors = brightness == Brightness.dark
+          ? AppColors.dark(Palettes.accent(AccentKey.terracotta))
+          : AppColors.light(Palettes.accent(AccentKey.terracotta));
+
+      test('small is blue and medium teal (${brightness.name})', () {
+        expect(
+          colors.rewardTier(RewardTier.small).ink,
+          colors.hue(HabitHue.blue).ink,
+        );
+        expect(
+          colors.rewardTier(RewardTier.medium).tint,
+          colors.hue(HabitHue.teal).tint,
+        );
+      });
+
+      test('large follows the accent at alpha .18 (${brightness.name})', () {
+        final large = colors.rewardTier(RewardTier.large);
+
+        expect(large.ink, colors.accent);
+        expect(large.tint.a, closeTo(.18, .005));
+      });
+    }
+
+    test('the dark rarity inks are the design system values', () {
+      final dark = AppColors.dark(Palettes.accent(AccentKey.terracotta));
+
+      expectRgb(dark.rewardTier(RewardTier.small).ink, 0x6F9ED6);
+      expectRgb(dark.rewardTier(RewardTier.medium).ink, 0x54C2B4);
+    });
+  });
+
   group('AppColors habit hues (#t-hue)', () {
     test('blue, teal, green and gold are fixed in the light theme', () {
       expectRgb(light.hue(HabitHue.blue).tint, 0xC7DFF2);
