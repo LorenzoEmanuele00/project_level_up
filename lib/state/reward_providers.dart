@@ -10,6 +10,15 @@ final availableRewardsProvider = StreamProvider<List<Reward>>(
   (ref) => ref.watch(gameRepositoryProvider).watchRewards(),
 );
 
+/// The available reward with [id]; null when there is none (unknown, deleted
+/// or already redeemed). It follows the stored rewards.
+final rewardProvider = Provider.family<AsyncValue<Reward?>, String>((ref, id) {
+  final rewards = ref.watch(availableRewardsProvider);
+  return rewards.whenData(
+    (all) => all.where((reward) => reward.id == id).firstOrNull,
+  );
+});
+
 /// The receipts of redeemed rewards, newest first.
 final redemptionsProvider = StreamProvider<List<Redemption>>(
   (ref) => ref.watch(gameRepositoryProvider).watchRedemptions(),
