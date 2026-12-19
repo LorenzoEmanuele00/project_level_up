@@ -12,10 +12,12 @@ import 'package:levelup/domain/models.dart';
 import 'package:levelup/l10n/app_localizations.dart';
 import 'package:levelup/state/completion_controller.dart';
 import 'package:levelup/state/game_providers.dart';
+import 'package:levelup/state/reward_providers.dart';
 import 'package:levelup/theme/theme.dart';
 import 'package:levelup/ui/overlays/exp_overlay.dart';
 import 'package:levelup/ui/overlays/feedback_overlay_host.dart';
 import 'package:levelup/ui/overlays/level_up_overlay.dart';
+import 'package:levelup/ui/overlays/reward_unlocked_overlay.dart';
 
 final _now = DateTime(2026, 11, 30, 9);
 
@@ -100,6 +102,27 @@ class _Setup {
           .complete(habits[habitIndex].id),
     );
     await tester.pumpAndSettle();
+  }
+
+  /// Redeems a small reward (the hero earns 10 points first) and lets the
+  /// overlay come up. It never settles: the gift wiggles while it is open.
+  Future<void> redeemSmallReward() async {
+    await tester.runAsync(() async {
+      for (var day = 20; day < 25; day++) {
+        await repo.completeHabit(habits[0].id, DateTime(2026, 11, day, 9));
+      }
+      final reward = await repo.createReward(
+        heroId: hero.id,
+        name: 'Gelato',
+        tier: RewardTier.small,
+        now: _now,
+      );
+      await container
+          .read(rewardRedeemControllerProvider.notifier)
+          .redeem(reward.id);
+    });
+    await tester.pump();
+    await tester.pump(const Duration(seconds: 1));
   }
 
   Future<void> completeAndClose(int habitIndex) async {
@@ -234,6 +257,47 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.byType(ExpOverlay), findsNothing);
+    expect(find.text('shop'), findsOneWidget);
+  });
+
+  testWidgets('shows the reward overlay over the page after a redeem', (
+    tester,
+  ) async {
+    final s = _Setup(tester);
+    await s.start();
+
+    await s.redeemSmallReward();
+
+    expect(find.byType(RewardUnlockedOverlay), findsOneWidget);
+    expect(find.text('Gelato'), findsOneWidget);
+    expect(find.text('home'), findsOneWidget);
+  });
+
+  testWidgets('"Fantastico" removes the reward overlay', (tester) async {
+    final s = _Setup(tester);
+    await s.start();
+    await s.redeemSmallReward();
+
+    await tester.tap(find.text('Fantastico'));
+    await tester.pumpAndSettle();
+
+    expect(find.byType(RewardUnlockedOverlay), findsNothing);
+  });
+
+  testWidgets('the system back button closes the reward overlay', (
+    tester,
+  ) async {
+    final s = _Setup(tester);
+    await s.start();
+    unawaited(s.router.push(AppRoutes.rewards));
+    await tester.pumpAndSettle();
+    await s.redeemSmallReward();
+    expect(find.byType(RewardUnlockedOverlay), findsOneWidget);
+
+    await tester.binding.handlePopRoute();
+    await tester.pumpAndSettle();
+
+    expect(find.byType(RewardUnlockedOverlay), findsNothing);
     expect(find.text('shop'), findsOneWidget);
   });
 

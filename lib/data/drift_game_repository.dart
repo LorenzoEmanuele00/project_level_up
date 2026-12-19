@@ -44,6 +44,26 @@ class DriftGameRepository implements GameRepository {
     return query.watch().map((rows) => rows.map(habitFromRow).toList());
   }
 
+  @override
+  Stream<List<Reward>> watchRewards() =>
+      (_db.select(_db.rewards)
+            ..where((r) => r.redeemedAt.isNull())
+            ..orderBy([
+              (r) => OrderingTerm.asc(r.createdAt),
+              (r) => OrderingTerm.asc(r.id),
+            ]))
+          .watch()
+          .map((rows) => rewardsByCost(rows.map(rewardFromRow).toList()));
+
+  @override
+  Stream<List<Redemption>> watchRedemptions() =>
+      (_db.select(_db.redemptions)..orderBy([
+            (r) => OrderingTerm.desc(r.at),
+            (r) => OrderingTerm.asc(r.id),
+          ]))
+          .watch()
+          .map((rows) => rows.map(redemptionFromRow).toList());
+
   SimpleSelectStatement<$CompletionsTable, CompletionRow> _completionsIn(
     DateTime from,
     DateTime to,

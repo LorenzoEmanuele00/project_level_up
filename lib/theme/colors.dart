@@ -171,6 +171,17 @@ class AppColors extends ThemeExtension<AppColors> {
     HabitHue.gold => isDark ? _darkGold : _lightGold,
   };
 
+  /// Tint/ink pair of a reward rarity: small is blue, medium teal and large
+  /// the accent (`#t-hue`, rarità reward).
+  HueTone rewardTier(RewardTier tier) => switch (tier) {
+    RewardTier.small => hue(HabitHue.blue),
+    RewardTier.medium => hue(HabitHue.teal),
+    RewardTier.large => HueTone(
+      tint: accent.withValues(alpha: .18),
+      ink: accent,
+    ),
+  };
+
   // The design system only gives the light values for the terracotta accent, so
   // for the other accents the tint/ink pair is derived (see Domande Aperte).
   HueTone _redTone() => isDark

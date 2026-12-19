@@ -12,6 +12,7 @@ import 'package:levelup/ui/screens/all_habits_sheet.dart';
 import 'package:levelup/ui/screens/coming_soon_sheet.dart';
 import 'package:levelup/ui/screens/habit_form_screen.dart';
 import 'package:levelup/ui/screens/home_screen.dart';
+import 'package:levelup/ui/screens/reward_shop_sheet.dart';
 
 void main() {
   late ProviderContainer container;
@@ -39,6 +40,7 @@ void main() {
         '/',
         '/profile',
         '/rewards',
+        '/rewards/new',
         '/mission',
         '/habits',
         '/habits/new',
@@ -52,6 +54,7 @@ void main() {
       AppRoutes.home,
       AppRoutes.profile,
       AppRoutes.rewards,
+      AppRoutes.rewardNew,
       AppRoutes.mission,
       AppRoutes.habits,
       AppRoutes.habitNew,
@@ -62,7 +65,7 @@ void main() {
   testWidgets('each placeholder route builds a coming soon sheet', (
     tester,
   ) async {
-    for (final path in ['/profile', '/rewards', '/mission']) {
+    for (final path in ['/profile', '/rewards/new', '/mission']) {
       router().go(path);
       await tester.pumpWidget(
         UncontrolledProviderScope(
@@ -81,6 +84,26 @@ void main() {
       await tester.pumpWidget(const SizedBox());
     }
     expect(find.byType(HomeScreen), findsNothing);
+  });
+
+  testWidgets('the rewards route builds the Reward Shop', (tester) async {
+    router().go('/rewards');
+    await tester.pumpWidget(
+      UncontrolledProviderScope(
+        container: container,
+        child: MaterialApp.router(
+          routerConfig: router(),
+          theme: buildTheme(Brightness.light, AccentKey.terracotta),
+          locale: const Locale('it'),
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.byType(RewardShopSheet), findsOneWidget);
+    expect(find.byType(ComingSoonSheet), findsNothing);
   });
 
   testWidgets('the habit form routes build the habit form', (tester) async {

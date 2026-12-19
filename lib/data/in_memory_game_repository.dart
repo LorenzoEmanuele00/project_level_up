@@ -12,6 +12,7 @@ import 'package:uuid/uuid.dart';
 
 typedef _StoredHero = ({GameHero hero, DateTime createdAt});
 typedef _StoredHabit = ({Habit habit, String heroId});
+typedef _StoredRedemption = ({Redemption redemption, String heroId});
 typedef _StoredReward = ({Reward reward, String heroId, DateTime? redeemedAt});
 
 /// A [GameRepository] that keeps everything in memory.
@@ -28,6 +29,7 @@ class InMemoryGameRepository implements GameRepository {
   List<_StoredHero> _heroes = const [];
   List<_StoredHabit> _habits = const [];
   List<_StoredReward> _rewards = const [];
+  List<_StoredRedemption> _redemptions = const [];
   List<Completion> _completions = const [];
 
   /// Closes the change controller. Streams already open stop updating; the
@@ -74,6 +76,23 @@ class InMemoryGameRepository implements GameRepository {
       return byCreation != 0 ? byCreation : a.id.compareTo(b.id);
     });
   });
+
+  @override
+  Stream<List<Reward>> watchRewards() => _watch(
+    () => rewardsByCost([
+      for (final stored in _rewards)
+        if (stored.redeemedAt == null) stored.reward,
+    ]),
+  );
+
+  @override
+  Stream<List<Redemption>> watchRedemptions() => _watch(
+    () => [for (final stored in _redemptions) stored.redemption]
+      ..sort((a, b) {
+        final byInstant = b.at.compareTo(a.at);
+        return byInstant != 0 ? byInstant : a.id.compareTo(b.id);
+      }),
+  );
 
   List<Completion> _completionsIn(
     DateTime from,
@@ -328,6 +347,10 @@ class InMemoryGameRepository implements GameRepository {
     if (result is! Redeemed) return result;
 
     _replaceHero(result.hero);
+    _redemptions = [
+      ..._redemptions,
+      (redemption: result.redemption, heroId: stored.heroId),
+    ];
     _rewards = [
       for (final r in _rewards)
         if (r.reward.id == rewardId)

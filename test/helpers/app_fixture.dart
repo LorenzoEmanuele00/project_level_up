@@ -54,6 +54,32 @@ class AppFixture {
     return habit;
   }
 
+  Future<Reward> addReward(
+    String name,
+    RewardTier tier, {
+    String? note,
+  }) async => (await tester.runAsync(
+    () => repo.createReward(
+      heroId: hero.id,
+      name: name,
+      tier: tier,
+      note: note,
+      now: DateTime(2026, 12, 1),
+    ),
+  ))!;
+
+  /// Brings the hero to 10 reward points: five days of a hard habit are two
+  /// level ups. The habit is archived, so the Home stays as it was.
+  Future<void> earnTenPoints() async {
+    final habit = await addHabit('Guadagno', difficulty: Difficulty.hard);
+    await tester.runAsync(() async {
+      for (var day = 1; day <= 5; day++) {
+        await repo.completeHabit(habit.id, DateTime(2026, 12, day, 9));
+      }
+      await repo.archiveHabit(habit.id, fixtureNow);
+    });
+  }
+
   Future<void> complete(Habit habit) async {
     await tester.runAsync(() => repo.completeHabit(habit.id, fixtureNow));
   }
