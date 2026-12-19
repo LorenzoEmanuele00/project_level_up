@@ -46,6 +46,13 @@ abstract interface class GameRepository {
   /// All habits; archived ones only with [includeArchived].
   Stream<List<Habit>> watchHabits({bool includeArchived = false});
 
+  /// The rewards not redeemed yet, by ascending cost (creation order among
+  /// those of the same cost).
+  Stream<List<Reward>> watchRewards();
+
+  /// The receipts of redeemed rewards, newest first (then by id).
+  Stream<List<Redemption>> watchRedemptions();
+
   /// Completions of every habit in [from, to).
   Stream<List<Completion>> watchCompletionsBetween(DateTime from, DateTime to);
 

@@ -676,6 +676,35 @@ void main() {
     });
   });
 
+  group('canRedeem', () {
+    test('is true with exactly the cost', () {
+      expect(canRedeem(points: 25, cost: 25), isTrue);
+    });
+
+    test('is true with more than the cost', () {
+      expect(canRedeem(points: 26, cost: 25), isTrue);
+    });
+
+    test('is false with fewer points than the cost', () {
+      expect(canRedeem(points: 24, cost: 25), isFalse);
+    });
+
+    test('agrees with redeem on the boundary', () {
+      for (final points in [9, 10, 11]) {
+        final result = redeem(
+          hero: heroFixture(rewardPoints: points),
+          reward: const Reward(id: 'r', name: 'x', tier: RewardTier.small),
+          redemptionId: 'red',
+          at: DateTime(2026, 5, 13),
+        );
+        expect(
+          result is Redeemed,
+          canRedeem(points: points, cost: RewardTier.small.cost),
+        );
+      }
+    });
+  });
+
   group('redeem', () {
     final at = DateTime(2026, 5, 13, 18);
 

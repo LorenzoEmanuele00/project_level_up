@@ -821,6 +821,118 @@ void runGameRepositoryContract(Future<GameRepository> Function() create) {
         expect((await repo.watchHero().first)?.rewardPoints, 0);
       },
     );
+
+    group('reward streams', () {
+      Future<Reward> newReward(
+        GameHero hero,
+        String name,
+        RewardTier tier, {
+        DateTime? now,
+      }) => repo.createReward(
+        heroId: hero.id,
+        name: name,
+        tier: tier,
+        now: now ?? _monday,
+      );
+
+      Future<void> earn(GameHero hero, int days) async {
+        final habit = await newHabit(hero, difficulty: Difficulty.hard);
+        for (var day = 0; day < days; day++) {
+          await complete(habit, _monday.add(Duration(days: day)));
+        }
+      }
+
+      test('watchRewards is empty before any reward exists', () async {
+        await newHero();
+
+        expect(await repo.watchRewards().first, isEmpty);
+      });
+
+      test('watchRewards lists available rewards by ascending cost', () async {
+        final hero = await newHero();
+        await newReward(hero, 'Cinema', RewardTier.large);
+        await newReward(hero, 'Pizza', RewardTier.small);
+        await newReward(hero, 'Libro', RewardTier.medium);
+
+        final rewards = await repo.watchRewards().first;
+
+        expect(rewards.map((r) => r.name), ['Pizza', 'Libro', 'Cinema']);
+      });
+
+      test('watchRewards keeps creation order within the same cost', () async {
+        final hero = await newHero();
+        await newReward(hero, 'B', RewardTier.small, now: _monday);
+        await newReward(
+          hero,
+          'A',
+          RewardTier.small,
+          now: _monday.add(const Duration(minutes: 1)),
+        );
+
+        final rewards = await repo.watchRewards().first;
+
+        expect(rewards.map((r) => r.name), ['B', 'A']);
+      });
+
+      test('watchRewards emits again when a reward is created', () async {
+        final hero = await newHero();
+        final later = next(repo.watchRewards(), (r) => r.length == 1);
+
+        await newReward(hero, 'Pizza', RewardTier.small);
+
+        expect((await later).single.name, 'Pizza');
+      });
+
+      test('a redeemed reward leaves watchRewards', () async {
+        final hero = await newHero();
+        await earn(hero, 5);
+        final pizza = await newReward(hero, 'Pizza', RewardTier.small);
+        await newReward(hero, 'Cinema', RewardTier.large);
+
+        await repo.redeemReward(pizza.id, _monday.add(const Duration(days: 6)));
+
+        final rewards = await repo.watchRewards().first;
+        expect(rewards.map((r) => r.name), ['Cinema']);
+      });
+
+      test('an unaffordable redeem leaves the reward available', () async {
+        final hero = await newHero();
+        final pizza = await newReward(hero, 'Pizza', RewardTier.small);
+
+        await repo.redeemReward(pizza.id, _monday);
+
+        expect((await repo.watchRewards().first).single.name, 'Pizza');
+        expect(await repo.watchRedemptions().first, isEmpty);
+      });
+
+      test('watchRedemptions lists receipts, newest first', () async {
+        final hero = await newHero();
+        await earn(hero, 10);
+        final pizza = await newReward(hero, 'Pizza', RewardTier.small);
+        final gelato = await newReward(hero, 'Gelato', RewardTier.small);
+        final first = _monday.add(const Duration(days: 11));
+        final second = _monday.add(const Duration(days: 12));
+        await repo.redeemReward(pizza.id, first);
+        await repo.redeemReward(gelato.id, second);
+
+        final redemptions = await repo.watchRedemptions().first;
+
+        expect(redemptions.map((r) => r.rewardName), ['Gelato', 'Pizza']);
+        expect(redemptions.first.at, second.toUtc());
+        expect(redemptions.first.cost, RewardTier.small.cost);
+      });
+
+      test('watchRedemptions emits again after a redeem', () async {
+        final hero = await newHero();
+        await earn(hero, 5);
+        final pizza = await newReward(hero, 'Pizza', RewardTier.small);
+        final later = next(repo.watchRedemptions(), (r) => r.length == 1);
+
+        await repo.redeemReward(pizza.id, _monday.add(const Duration(days: 6)));
+
+        expect((await later).single.rewardName, 'Pizza');
+      });
+    });
   });
 }
 
