@@ -112,9 +112,6 @@ class AppLocalizationsIt extends AppLocalizations {
   String get comingSoonProfile => 'Profilo';
 
   @override
-  String get comingSoonRewards => 'Reward Shop';
-
-  @override
   String get comingSoonMission => 'Missione di oggi';
 
   @override
@@ -335,4 +332,111 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get habitDifficultyHintHard => 'Sforzo reale e costante';
+
+  @override
+  String get rewardShopTitle => 'Reward Shop';
+
+  @override
+  String get rewardShopAdd => 'Nuova reward';
+
+  @override
+  String get rewardShopTabAvailable => 'Disponibili';
+
+  @override
+  String get rewardShopTabUnlocked => 'Sbloccate';
+
+  @override
+  String get rewardShopBalance => 'Punti disponibili';
+
+  @override
+  String get rewardShopLoadError => 'Impossibile caricare le reward';
+
+  @override
+  String get rewardShopEmptyTitle => 'Nessuna reward ancora';
+
+  @override
+  String get rewardShopEmptyBody => 'Crea il primo premio che vuoi meritarti';
+
+  @override
+  String get rewardShopEmptyCta => 'Crea reward';
+
+  @override
+  String get rewardShopUnlockedEmptyTitle => 'Nessuna reward sbloccata';
+
+  @override
+  String get rewardShopUnlockedEmptyBody =>
+      'Le reward che sblocchi compaiono qui';
+
+  @override
+  String get rewardTierSmall => 'Piccola';
+
+  @override
+  String get rewardTierMedium => 'Media';
+
+  @override
+  String get rewardTierLarge => 'Grande';
+
+  @override
+  String get rewardCardPointsUnit => 'punti';
+
+  @override
+  String rewardCardUnlock(int cost) {
+    final intl.NumberFormat costNumberFormat = intl.NumberFormat.decimalPattern(
+      localeName,
+    );
+    final String costString = costNumberFormat.format(cost);
+
+    return 'Sblocca · $costString punti';
+  }
+
+  @override
+  String rewardCardLocked(int cost) {
+    final intl.NumberFormat costNumberFormat = intl.NumberFormat.decimalPattern(
+      localeName,
+    );
+    final String costString = costNumberFormat.format(cost);
+
+    return 'Servono $costString punti';
+  }
+
+  @override
+  String redeemedRowMeta(String date, int level) {
+    final intl.NumberFormat levelNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String levelString = levelNumberFormat.format(level);
+
+    return '$date · Lvl $levelString';
+  }
+
+  @override
+  String redeemedRowCost(int cost) {
+    final intl.NumberFormat costNumberFormat = intl.NumberFormat.decimalPattern(
+      localeName,
+    );
+    final String costString = costNumberFormat.format(cost);
+
+    return '−$costString';
+  }
+
+  @override
+  String get rewardUnlockedOverline => 'Reward sbloccata';
+
+  @override
+  String get rewardUnlockedBody =>
+      'Te la sei guadagnata. Ora vai e goditela davvero.';
+
+  @override
+  String get rewardUnlockedCta => 'Fantastico';
+
+  @override
+  String get insufficientPointsTitle => 'Punti insufficienti';
+
+  @override
+  String insufficientPointsBody(int missing) {
+    final intl.NumberFormat missingNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String missingString = missingNumberFormat.format(missing);
+
+    return 'Ti mancano ancora $missingString punti. Completa qualche habit e sali di livello.';
+  }
 }

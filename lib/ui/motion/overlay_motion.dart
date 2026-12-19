@@ -107,17 +107,26 @@ class _PopInState extends State<PopIn> with SingleTickerProviderStateMixin {
 /// `floatUp`: fades in while rising 14 px, 500 ms, after [delay]. With
 /// reduced motion it is a 150 ms fade with no delay and no offset.
 class FloatUp extends StatefulWidget {
-  const FloatUp({required this.child, this.delay = Duration.zero, super.key});
+  const FloatUp({
+    required this.child,
+    this.delay = Duration.zero,
+    this.duration = _defaultDuration,
+    super.key,
+  });
+
+  static const _defaultDuration = Duration(milliseconds: 500);
 
   final Widget child;
   final Duration delay;
+
+  /// How long the rise takes (without [delay]).
+  final Duration duration;
 
   @override
   State<FloatUp> createState() => _FloatUpState();
 }
 
 class _FloatUpState extends State<FloatUp> with SingleTickerProviderStateMixin {
-  static const _duration = Duration(milliseconds: 500);
   static const _offset = 14.0;
 
   late final AnimationController _controller = AnimationController(vsync: this);
@@ -130,7 +139,7 @@ class _FloatUpState extends State<FloatUp> with SingleTickerProviderStateMixin {
     _started = true;
     _controller.duration = Motion.reduced(context)
         ? Motion.reducedFade
-        : widget.delay + _duration;
+        : widget.delay + widget.duration;
     _controller.forward();
   }
 
@@ -146,7 +155,7 @@ class _FloatUpState extends State<FloatUp> with SingleTickerProviderStateMixin {
     final delayShare = reduced
         ? 0.0
         : widget.delay.inMicroseconds /
-              (widget.delay + _duration).inMicroseconds;
+              (widget.delay + widget.duration).inMicroseconds;
     return AnimatedBuilder(
       animation: _controller,
       child: widget.child,

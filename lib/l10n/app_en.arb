@@ -145,10 +145,6 @@
   "@comingSoonProfile": {
     "description": "Name of the profile placeholder screen."
   },
-  "comingSoonRewards": "Reward shop",
-  "@comingSoonRewards": {
-    "description": "Name of the rewards placeholder screen."
-  },
   "comingSoonMission": "Today's mission",
   "@comingSoonMission": {
     "description": "Name of the mission placeholder screen."
@@ -443,5 +439,134 @@
   "habitDifficultyHintHard": "Real, steady effort",
   "@habitDifficultyHintHard": {
     "description": "Descrizione della difficoltà difficile nel form habit."
+  },
+  "rewardShopTitle": "Reward Shop",
+  "@rewardShopTitle": {
+    "description": "Titolo dello sheet del Reward Shop."
+  },
+  "rewardShopAdd": "New reward",
+  "@rewardShopAdd": {
+    "description": "Etichetta di accessibilità del pulsante + del Reward Shop."
+  },
+  "rewardShopTabAvailable": "Available",
+  "@rewardShopTabAvailable": {
+    "description": "Tab delle reward ancora da sbloccare."
+  },
+  "rewardShopTabUnlocked": "Unlocked",
+  "@rewardShopTabUnlocked": {
+    "description": "Tab delle reward già sbloccate."
+  },
+  "rewardShopBalance": "Available points",
+  "@rewardShopBalance": {
+    "description": "Etichetta della riga con i reward points dell'eroe."
+  },
+  "rewardShopLoadError": "Could not load the rewards",
+  "@rewardShopLoadError": {
+    "description": "Errore di caricamento del Reward Shop."
+  },
+  "rewardShopEmptyTitle": "No rewards yet",
+  "@rewardShopEmptyTitle": {
+    "description": "Titolo dello stato vuoto della tab Disponibili."
+  },
+  "rewardShopEmptyBody": "Create the first prize you want to earn",
+  "@rewardShopEmptyBody": {
+    "description": "Testo dello stato vuoto della tab Disponibili."
+  },
+  "rewardShopEmptyCta": "Create reward",
+  "@rewardShopEmptyCta": {
+    "description": "Pulsante dello stato vuoto: apre il form reward."
+  },
+  "rewardShopUnlockedEmptyTitle": "No unlocked rewards",
+  "@rewardShopUnlockedEmptyTitle": {
+    "description": "Titolo dello stato vuoto della tab Sbloccate."
+  },
+  "rewardShopUnlockedEmptyBody": "The rewards you unlock show up here",
+  "@rewardShopUnlockedEmptyBody": {
+    "description": "Testo dello stato vuoto della tab Sbloccate."
+  },
+  "rewardTierSmall": "Small",
+  "@rewardTierSmall": {
+    "description": "Rarità piccola di una reward."
+  },
+  "rewardTierMedium": "Medium",
+  "@rewardTierMedium": {
+    "description": "Rarità media di una reward."
+  },
+  "rewardTierLarge": "Large",
+  "@rewardTierLarge": {
+    "description": "Rarità grande di una reward."
+  },
+  "rewardCardPointsUnit": "points",
+  "@rewardCardPointsUnit": {
+    "description": "Unità sotto il costo di una reward."
+  },
+  "rewardCardUnlock": "Unlock · {cost} points",
+  "@rewardCardUnlock": {
+    "description": "Pulsante di una reward che l'eroe può permettersi.",
+    "placeholders": {
+      "cost": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "rewardCardLocked": "Needs {cost} points",
+  "@rewardCardLocked": {
+    "description": "Pulsante di una reward troppo costosa: il tap mostra il toast.",
+    "placeholders": {
+      "cost": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "redeemedRowMeta": "{date} · Lvl {level}",
+  "@redeemedRowMeta": {
+    "description": "Data e livello del riscatto, sotto il nome (es. 28 giu · Lvl 4).",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "level": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "redeemedRowCost": "−{cost}",
+  "@redeemedRowCost": {
+    "description": "Costo pagato per una reward sbloccata.",
+    "placeholders": {
+      "cost": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "rewardUnlockedOverline": "Reward unlocked",
+  "@rewardUnlockedOverline": {
+    "description": "Sopratitolo dell'overlay di riscatto (reso in maiuscolo)."
+  },
+  "rewardUnlockedBody": "You earned it. Now go and really enjoy it.",
+  "@rewardUnlockedBody": {
+    "description": "Testo dell'overlay di riscatto."
+  },
+  "rewardUnlockedCta": "Awesome",
+  "@rewardUnlockedCta": {
+    "description": "Pulsante che chiude l'overlay di riscatto."
+  },
+  "insufficientPointsTitle": "Not enough points",
+  "@insufficientPointsTitle": {
+    "description": "Titolo del toast mostrato su una reward troppo costosa."
+  },
+  "insufficientPointsBody": "You still need {missing} points. Complete a few habits and level up.",
+  "@insufficientPointsBody": {
+    "description": "Testo del toast di punti insufficienti.",
+    "placeholders": {
+      "missing": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
   }
 }

@@ -40,6 +40,19 @@ abstract final class OverlayColors {
   static const confettiGreen = Color(0xFF6FBF87);
   static const confettiBlue = Color(0xFF6F9ED6);
 
+  /// Scrim of the "reward unlocked" overlay (alpha .8).
+  static const rewardScrim = Color.fromRGBO(6, 4, 5, .8);
+
+  /// Gift tile of the "reward unlocked" overlay.
+  static const goldTile = Color.fromRGBO(211, 162, 74, .18);
+
+  /// Text over the solid gold button.
+  static const onGold = Color(0xFF241A08);
+
+  /// Scrim behind the toast (alpha .72) and its blur radius.
+  static const toastScrim = Color.fromRGBO(6, 4, 5, .72);
+  static const toastBlur = 5.0;
+
   /// Radius of the blur behind every overlay.
   static const blur = 6.0;
 }

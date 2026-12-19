@@ -7,12 +7,14 @@ import 'package:levelup/ui/screens/all_habits_sheet.dart';
 import 'package:levelup/ui/screens/coming_soon_sheet.dart';
 import 'package:levelup/ui/screens/habit_form_screen.dart';
 import 'package:levelup/ui/screens/home_screen.dart';
+import 'package:levelup/ui/screens/reward_shop_sheet.dart';
 
 /// Paths of the app routes.
 abstract final class AppRoutes {
   static const home = '/';
   static const profile = '/profile';
   static const rewards = '/rewards';
+  static const rewardNew = '/rewards/new';
   static const mission = '/mission';
   static const habits = '/habits';
   static const habitNew = '/habits/new';
@@ -52,7 +54,14 @@ final routerProvider = Provider<GoRouter>((ref) {
         builder: (context, state) => const HomeScreen(),
       ),
       _comingSoon(AppRoutes.profile, (c) => c.l10n.comingSoonProfile),
-      _comingSoon(AppRoutes.rewards, (c) => c.l10n.comingSoonRewards),
+      GoRoute(
+        path: AppRoutes.rewards,
+        pageBuilder: (context, state) => risePage(
+          key: state.pageKey,
+          child: RewardShopSheet(onClose: () => _close(context)),
+        ),
+      ),
+      _comingSoon(AppRoutes.rewardNew, (c) => c.l10n.rewardShopAdd),
       _comingSoon(AppRoutes.mission, (c) => c.l10n.comingSoonMission),
       GoRoute(
         path: AppRoutes.habits,
