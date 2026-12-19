@@ -1,0 +1,67 @@
+import 'package:flutter/foundation.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:levelup/data/game_repository.dart';
+import 'package:levelup/domain/models.dart';
+import 'package:levelup/domain/results.dart';
+import 'package:levelup/state/game_providers.dart';
+
+/// The rewards not redeemed yet, by ascending cost.
+final availableRewardsProvider = StreamProvider<List<Reward>>(
+  (ref) => ref.watch(gameRepositoryProvider).watchRewards(),
+);
+
+/// The receipts of redeemed rewards, newest first.
+final redemptionsProvider = StreamProvider<List<Redemption>>(
+  (ref) => ref.watch(gameRepositoryProvider).watchRedemptions(),
+);
+
+/// Redeems rewards and holds the receipt to celebrate.
+///
+/// The state is the [Redeemed] result on screen (the "reward unlocked"
+/// overlay), or null when there is none.
+class RewardRedeemController extends Notifier<Redeemed?> {
+  final _inFlight = <String>{};
+
+  @override
+  Redeemed? build() => null;
+
+  /// Redeems [rewardId] now.
+  ///
+  /// Returns [Redeemed] (and shows the overlay) or [InsufficientPoints] (so
+  /// the caller can show the toast). Returns null when nothing was done: a
+  /// second call for the same reward while the first is saving, a reward
+  /// already redeemed (the streams are about to drop it) or a failure, which
+  /// is reported to [FlutterError] and leaves the reward available.
+  Future<RedeemResult?> redeem(String rewardId) async {
+    if (!_inFlight.add(rewardId)) return null;
+    try {
+      final result = await ref
+          .read(gameRepositoryProvider)
+          .redeemReward(rewardId, ref.read(clockProvider)());
+      if (result is Redeemed) state = result;
+      return result;
+    } on RewardAlreadyRedeemedException {
+      return null;
+    } on Object catch (error, stackTrace) {
+      FlutterError.reportError(
+        FlutterErrorDetails(
+          exception: error,
+          stack: stackTrace,
+          library: 'levelup',
+          context: ErrorDescription('while redeeming reward $rewardId'),
+        ),
+      );
+      return null;
+    } finally {
+      _inFlight.remove(rewardId);
+    }
+  }
+
+  /// Closes the overlay.
+  void dismiss() => state = null;
+}
+
+final rewardRedeemControllerProvider =
+    NotifierProvider<RewardRedeemController, Redeemed?>(
+      RewardRedeemController.new,
+    );
