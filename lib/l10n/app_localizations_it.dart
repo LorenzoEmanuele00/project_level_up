@@ -291,17 +291,16 @@ class AppLocalizationsIt extends AppLocalizations {
       'La nuova frequenza vale anche per la settimana in corso.';
 
   @override
-  String get habitFormDiscardTitle => 'Scartare le modifiche?';
+  String get formDiscardTitle => 'Scartare le modifiche?';
 
   @override
-  String get habitFormDiscardBody =>
-      'Quello che hai cambiato non verrà salvato.';
+  String get formDiscardBody => 'Quello che hai cambiato non verrà salvato.';
 
   @override
-  String get habitFormDiscardConfirm => 'Scarta';
+  String get formDiscardConfirm => 'Scarta';
 
   @override
-  String get habitFormDiscardKeep => 'Continua a modificare';
+  String get formDiscardKeep => 'Continua a modificare';
 
   @override
   String get habitFormNotFound => 'Questa habit non esiste più.';
@@ -378,6 +377,80 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get rewardCardPointsUnit => 'punti';
+
+  @override
+  String get rewardFormTitleNew => 'Nuova reward';
+
+  @override
+  String get rewardFormTitleEdit => 'Modifica reward';
+
+  @override
+  String get rewardFormCancel => 'Annulla';
+
+  @override
+  String get rewardFormSave => 'Salva';
+
+  @override
+  String get rewardFormNameLabel => 'NOME REWARD';
+
+  @override
+  String get rewardFormNameHint => 'Es. Cena fuori';
+
+  @override
+  String get rewardFormNoteLabel => 'NOTA (FACOLTATIVA)';
+
+  @override
+  String get rewardFormNoteHint => 'Es. Il ristorante che voglio provare';
+
+  @override
+  String get rewardFormTierLabel => 'RARITÀ';
+
+  @override
+  String rewardFormTierCost(int cost) {
+    final intl.NumberFormat costNumberFormat = intl.NumberFormat.decimalPattern(
+      localeName,
+    );
+    final String costString = costNumberFormat.format(cost);
+
+    return '$costString punti';
+  }
+
+  @override
+  String rewardFormLevelsNote(int levels, int points) {
+    final intl.NumberFormat levelsNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String levelsString = levelsNumberFormat.format(levels);
+    final intl.NumberFormat pointsNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String pointsString = pointsNumberFormat.format(points);
+
+    return '≈ $levelsString level up per sbloccarla. Guadagni $pointsString punti a ogni livello.';
+  }
+
+  @override
+  String get rewardFormDelete => 'Elimina reward';
+
+  @override
+  String get rewardFormDeleteTitle => 'Eliminare questa reward?';
+
+  @override
+  String get rewardFormDeleteBody =>
+      'Sparirà dallo Shop. L\'azione non si può annullare.';
+
+  @override
+  String get rewardFormDeleteKeep => 'Tienila';
+
+  @override
+  String get rewardFormDeleteConfirm => 'Elimina';
+
+  @override
+  String get rewardFormNotFound => 'Questa reward non esiste più.';
+
+  @override
+  String get rewardFormActionError => 'Operazione non riuscita. Riprova.';
+
+  @override
+  String get rewardFormLoadError => 'Impossibile caricare la reward.';
 
   @override
   String rewardCardUnlock(int cost) {

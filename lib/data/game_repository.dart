@@ -116,6 +116,25 @@ abstract interface class GameRepository {
     String? note,
   });
 
+  /// Changes the editable fields of a reward and returns the saved reward.
+  /// A null [note] removes the note. The id stays the same. Throws
+  /// [EntityNotFoundException] for an unknown reward and
+  /// [RewardAlreadyRedeemedException] for one already redeemed (its receipt is
+  /// a copy and does not change).
+  Future<Reward> updateReward({
+    required String rewardId,
+    required String name,
+    required RewardTier tier,
+    required DateTime now,
+    String? note,
+  });
+
+  /// Deletes a reward that was not redeemed yet. Throws
+  /// [EntityNotFoundException] for an unknown reward and
+  /// [RewardAlreadyRedeemedException] for one already redeemed: the
+  /// redemptions are history and stay.
+  Future<void> deleteReward(String rewardId);
+
   /// Marks a habit as archived. Throws [EntityNotFoundException] for an
   /// unknown habit.
   Future<void> archiveHabit(String habitId, DateTime now);

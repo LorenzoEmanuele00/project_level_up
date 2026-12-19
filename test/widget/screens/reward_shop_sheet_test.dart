@@ -1,3 +1,4 @@
+import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:levelup/domain/enums.dart';
 import 'package:levelup/ui/molecules/empty_state.dart';
@@ -5,8 +6,8 @@ import 'package:levelup/ui/molecules/redeemed_row.dart';
 import 'package:levelup/ui/molecules/reward_card.dart';
 import 'package:levelup/ui/overlays/insufficient_toast.dart';
 import 'package:levelup/ui/overlays/reward_unlocked_overlay.dart';
-import 'package:levelup/ui/screens/coming_soon_sheet.dart';
 import 'package:levelup/ui/screens/home_screen.dart';
+import 'package:levelup/ui/screens/reward_form_screen.dart';
 import 'package:levelup/ui/screens/reward_shop_sheet.dart';
 
 import '../../helpers/app_fixture.dart';
@@ -133,7 +134,7 @@ void main() {
     await tester.tap(find.text('Crea reward'));
     await tester.pumpAndSettle();
 
-    expect(find.byType(ComingSoonSheet), findsOneWidget);
+    expect(find.byType(RewardFormScreen), findsOneWidget);
   });
 
   testWidgets('the unlocked tab is empty until something is unlocked', (
@@ -154,7 +155,7 @@ void main() {
     await tester.tap(find.bySemanticsLabel('Nuova reward'));
     await tester.pumpAndSettle();
 
-    expect(find.byType(ComingSoonSheet), findsOneWidget);
+    expect(find.byType(RewardFormScreen), findsOneWidget);
   });
 
   testWidgets('the close chevron goes back to the Home', (tester) async {
@@ -179,5 +180,65 @@ void main() {
 
     expect(tester.takeException(), isNull);
     expect(find.byType(RewardCard), findsOneWidget);
+  });
+
+  group('editing a reward', () {
+    testWidgets('a long press opens the form with the reward', (tester) async {
+      await _openShop(
+        tester,
+        seed: (f) async {
+          await f.addReward('Cena', RewardTier.medium, note: 'Sabato');
+        },
+      );
+
+      await tester.longPress(find.text('Cena'));
+      await tester.pumpAndSettle();
+
+      expect(find.byType(RewardFormScreen), findsOneWidget);
+      expect(find.text('Modifica reward'), findsOneWidget);
+      expect(find.text('Sabato'), findsOneWidget);
+    });
+
+    testWidgets('saving the form shows the new values in the shop', (
+      tester,
+    ) async {
+      await _openShop(
+        tester,
+        seed: (f) async {
+          await f.addReward('Cena', RewardTier.medium);
+        },
+      );
+      await tester.longPress(find.text('Cena'));
+      await tester.pumpAndSettle();
+
+      await tester.enterText(find.byType(EditableText).first, 'Pranzo');
+      await tester.tap(find.text('Salva'));
+      await tester.pumpAndSettle();
+
+      expect(find.byType(RewardShopSheet), findsOneWidget);
+      expect(find.text('Pranzo'), findsOneWidget);
+      expect(find.text('Cena'), findsNothing);
+    });
+
+    testWidgets('deleting from the form removes the card', (tester) async {
+      await _openShop(
+        tester,
+        seed: (f) async {
+          await f.addReward('Cena', RewardTier.medium);
+        },
+      );
+      await tester.longPress(find.text('Cena'));
+      await tester.pumpAndSettle();
+
+      await tester.ensureVisible(find.text('Elimina reward'));
+      await tester.tap(find.text('Elimina reward'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Elimina'));
+      await tester.pumpAndSettle();
+
+      expect(find.byType(RewardShopSheet), findsOneWidget);
+      expect(find.text('Cena'), findsNothing);
+      expect(find.text('Nessuna reward ancora'), findsOneWidget);
+    });
   });
 }

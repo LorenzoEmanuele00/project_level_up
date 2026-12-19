@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:levelup/app/router.dart';
@@ -26,7 +27,8 @@ enum _ShopTab { available, unlocked }
 /// Full-height Reward Shop: the rewards to unlock and the ones already
 /// unlocked, with the hero's reward points on top.
 ///
-/// A tap on a card redeems it. When it is affordable the "reward unlocked"
+/// A tap on a card redeems it; a long press opens its form to edit or delete
+/// it. When it is affordable the "reward unlocked"
 /// overlay (drawn above the router) celebrates it and, once closed, the
 /// shop moves to the unlocked tab. Otherwise a toast says how many points are
 /// missing.
@@ -46,6 +48,11 @@ class _RewardShopSheetState extends ConsumerState<RewardShopSheet> {
   int? _missing;
 
   void _openForm() => unawaited(GoRouter.of(context).push(AppRoutes.rewardNew));
+
+  void _edit(Reward reward) {
+    unawaited(HapticFeedback.selectionClick());
+    unawaited(GoRouter.of(context).push(AppRoutes.rewardEdit(reward.id)));
+  }
 
   Future<void> _redeem(Reward reward) async {
     final result = await ref
@@ -104,6 +111,7 @@ class _RewardShopSheetState extends ConsumerState<RewardShopSheet> {
                   child: switch (_tab) {
                     _ShopTab.available => _AvailableList(
                       onRedeem: _redeem,
+                      onEdit: _edit,
                       onCreate: _openForm,
                     ),
                     _ShopTab.unlocked => const _UnlockedList(),
@@ -153,9 +161,14 @@ class _BalanceRow extends ConsumerWidget {
 }
 
 class _AvailableList extends ConsumerWidget {
-  const _AvailableList({required this.onRedeem, required this.onCreate});
+  const _AvailableList({
+    required this.onRedeem,
+    required this.onEdit,
+    required this.onCreate,
+  });
 
   final ValueChanged<Reward> onRedeem;
+  final ValueChanged<Reward> onEdit;
   final VoidCallback onCreate;
 
   @override
@@ -181,6 +194,7 @@ class _AvailableList extends ConsumerWidget {
                 reward: rewards[index],
                 rewardPoints: points,
                 onTap: () => onRedeem(rewards[index]),
+                onEdit: () => onEdit(rewards[index]),
               ),
             );
           },

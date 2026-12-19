@@ -7,6 +7,7 @@ import 'package:levelup/ui/screens/all_habits_sheet.dart';
 import 'package:levelup/ui/screens/coming_soon_sheet.dart';
 import 'package:levelup/ui/screens/habit_form_screen.dart';
 import 'package:levelup/ui/screens/home_screen.dart';
+import 'package:levelup/ui/screens/reward_form_screen.dart';
 import 'package:levelup/ui/screens/reward_shop_sheet.dart';
 
 /// Paths of the app routes.
@@ -15,6 +16,13 @@ abstract final class AppRoutes {
   static const profile = '/profile';
   static const rewards = '/rewards';
   static const rewardNew = '/rewards/new';
+
+  /// Path of the form that edits the reward [id].
+  static String rewardEdit(String id) =>
+      '/rewards/${Uri.encodeComponent(id)}/edit';
+
+  /// Pattern of the reward edit route, with the reward id as parameter.
+  static const rewardEditPattern = '/rewards/:id/edit';
   static const mission = '/mission';
   static const habits = '/habits';
   static const habitNew = '/habits/new';
@@ -44,8 +52,9 @@ GoRoute _comingSoon(String path, _SectionName section) => GoRoute(
   ),
 );
 
-/// App router: the Home on `/`, the all-habits sheet, the habit form (new and
-/// edit) and the placeholder sheets of the sections not built yet.
+/// App router: the Home on `/`, the all-habits sheet, the habit and reward
+/// forms (new and edit) and the placeholder sheets of the sections not built
+/// yet.
 final routerProvider = Provider<GoRouter>((ref) {
   final router = GoRouter(
     routes: [
@@ -61,7 +70,23 @@ final routerProvider = Provider<GoRouter>((ref) {
           child: RewardShopSheet(onClose: () => _close(context)),
         ),
       ),
-      _comingSoon(AppRoutes.rewardNew, (c) => c.l10n.rewardShopAdd),
+      GoRoute(
+        path: AppRoutes.rewardNew,
+        pageBuilder: (context, state) => risePage(
+          key: state.pageKey,
+          child: RewardFormScreen(onClose: () => _close(context)),
+        ),
+      ),
+      GoRoute(
+        path: AppRoutes.rewardEditPattern,
+        pageBuilder: (context, state) => risePage(
+          key: state.pageKey,
+          child: RewardFormScreen(
+            rewardId: state.pathParameters['id'],
+            onClose: () => _close(context),
+          ),
+        ),
+      ),
       _comingSoon(AppRoutes.mission, (c) => c.l10n.comingSoonMission),
       GoRoute(
         path: AppRoutes.habits,

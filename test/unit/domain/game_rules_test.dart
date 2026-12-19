@@ -676,6 +676,33 @@ void main() {
     });
   });
 
+  group('levelsNeededFor', () {
+    test('rounds up the cost over the points of a level', () {
+      expect(levelsNeededFor(RewardTier.small.cost), 2);
+      expect(levelsNeededFor(RewardTier.medium.cost), 5);
+      expect(levelsNeededFor(RewardTier.large.cost), 12);
+    });
+
+    test('follows rpPerLevel', () {
+      const config = GameConfig(rpPerLevel: 3);
+      expect(levelsNeededFor(10, config: config), 4);
+      expect(levelsNeededFor(25, config: config), 9);
+      expect(levelsNeededFor(60, config: config), 20);
+      const generous = GameConfig(rpPerLevel: 10);
+      expect(levelsNeededFor(10, config: generous), 1);
+      expect(levelsNeededFor(25, config: generous), 3);
+      expect(levelsNeededFor(60, config: generous), 6);
+    });
+
+    test('is exact when the cost is a multiple of rpPerLevel', () {
+      expect(levelsNeededFor(10, config: const GameConfig(rpPerLevel: 5)), 2);
+    });
+
+    test('needs no level for a free reward', () {
+      expect(levelsNeededFor(0), 0);
+    });
+  });
+
   group('canRedeem', () {
     test('is true with exactly the cost', () {
       expect(canRedeem(points: 25, cost: 25), isTrue);
