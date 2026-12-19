@@ -534,25 +534,25 @@ abstract class AppLocalizations {
   ///
   /// In it, this message translates to:
   /// **'Scartare le modifiche?'**
-  String get habitFormDiscardTitle;
+  String get formDiscardTitle;
 
-  /// Testo del dialogo di conferma per scartare le modifiche al form habit.
+  /// Testo del dialogo di conferma per scartare le modifiche a un form (habit o reward).
   ///
   /// In it, this message translates to:
   /// **'Quello che hai cambiato non verrà salvato.'**
-  String get habitFormDiscardBody;
+  String get formDiscardBody;
 
-  /// Pulsante del dialogo che chiude il form habit scartando le modifiche.
+  /// Pulsante del dialogo che chiude il form (habit o reward) scartando le modifiche.
   ///
   /// In it, this message translates to:
   /// **'Scarta'**
-  String get habitFormDiscardConfirm;
+  String get formDiscardConfirm;
 
-  /// Pulsante del dialogo che torna al form habit.
+  /// Pulsante del dialogo che torna al form (habit o reward).
   ///
   /// In it, this message translates to:
   /// **'Continua a modificare'**
-  String get habitFormDiscardKeep;
+  String get formDiscardKeep;
 
   /// Messaggio del form di modifica quando la habit non esiste.
   ///

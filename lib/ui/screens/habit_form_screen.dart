@@ -5,10 +5,8 @@ import 'package:levelup/domain/habit_name.dart';
 import 'package:levelup/state/habit_form.dart';
 import 'package:levelup/state/habit_providers.dart';
 import 'package:levelup/theme/icons.dart';
-import 'package:levelup/theme/text.dart';
 import 'package:levelup/theme/theme.dart';
 import 'package:levelup/theme/tokens.dart';
-import 'package:levelup/ui/atoms/app_button.dart';
 import 'package:levelup/ui/atoms/form_text_field.dart';
 import 'package:levelup/ui/atoms/hue_swatch.dart';
 import 'package:levelup/ui/atoms/icon_cell.dart';
@@ -16,8 +14,11 @@ import 'package:levelup/ui/atoms/option_chip.dart';
 import 'package:levelup/ui/l10n/habit_labels.dart';
 import 'package:levelup/ui/l10n/l10n.dart';
 import 'package:levelup/ui/molecules/difficulty_option.dart';
+import 'package:levelup/ui/molecules/form_section.dart';
 import 'package:levelup/ui/molecules/info_note.dart';
+import 'package:levelup/ui/organisms/confirm_dialog.dart';
 import 'package:levelup/ui/organisms/form_header.dart';
+import 'package:levelup/ui/organisms/form_message.dart';
 
 /// Form that creates a habit ([habitId] null) or edits the habit [habitId]:
 /// name, colour, icon, difficulty and frequency. Cancel (or the system back)
@@ -40,48 +41,12 @@ class HabitFormScreen extends ConsumerWidget {
         .watch(habitProvider(id))
         .when(
           data: (habit) => habit == null
-              ? _Message(text: l10n.habitFormNotFound, onClose: onClose)
+              ? FormMessage(text: l10n.habitFormNotFound, onClose: onClose)
               : _FormBody(habitId: id, onClose: onClose),
           error: (_, _) =>
-              _Message(text: l10n.habitFormLoadError, onClose: onClose),
+              FormMessage(text: l10n.habitFormLoadError, onClose: onClose),
           loading: () => Scaffold(backgroundColor: context.colors.bg),
         );
-  }
-}
-
-class _Message extends StatelessWidget {
-  const _Message({required this.text, required this.onClose});
-
-  final String text;
-  final VoidCallback onClose;
-
-  @override
-  Widget build(BuildContext context) {
-    final colors = context.colors;
-    return Scaffold(
-      backgroundColor: colors.bg,
-      body: SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.all(Spacing.lg),
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              Text(
-                text,
-                textAlign: TextAlign.center,
-                style: AppText.body.copyWith(color: colors.text2),
-              ),
-              const SizedBox(height: Spacing.lg),
-              AppButton(
-                label: context.l10n.sheetClose,
-                variant: AppButtonVariant.secondary,
-                onTap: onClose,
-              ),
-            ],
-          ),
-        ),
-      ),
-    );
   }
 }
 
@@ -119,11 +84,15 @@ class _FormBodyState extends ConsumerState<_FormBody> {
       widget.onClose();
       return;
     }
-    final discard = await showDialog<bool>(
-      context: context,
-      builder: (_) => const _DiscardDialog(),
+    final l10n = context.l10n;
+    final discard = await showConfirmDialog(
+      context,
+      title: l10n.formDiscardTitle,
+      body: l10n.formDiscardBody,
+      keepLabel: l10n.formDiscardKeep,
+      confirmLabel: l10n.formDiscardConfirm,
     );
-    if (discard ?? false) widget.onClose();
+    if (discard && mounted) widget.onClose();
   }
 
   Future<void> _save() async {
@@ -213,7 +182,7 @@ class _Fields extends StatelessWidget {
           onChanged: form.setName,
         ),
         const SizedBox(height: Spacing.x2),
-        _Section(
+        FormSection(
           label: l10n.habitFormColorLabel,
           child: Row(
             children: [
@@ -232,7 +201,7 @@ class _Fields extends StatelessWidget {
           ),
         ),
         const SizedBox(height: Spacing.x2),
-        _Section(
+        FormSection(
           label: l10n.habitFormIconLabel,
           child: Wrap(
             spacing: Spacing.sm,
@@ -252,7 +221,7 @@ class _Fields extends StatelessWidget {
           ),
         ),
         const SizedBox(height: Spacing.x2),
-        _Section(
+        FormSection(
           label: l10n.habitFormDifficultyLabel,
           child: _DifficultyOptions(
             selected: draft.difficulty,
@@ -260,7 +229,7 @@ class _Fields extends StatelessWidget {
           ),
         ),
         const SizedBox(height: Spacing.x2),
-        _Section(
+        FormSection(
           label: l10n.habitFormFrequencyLabel,
           child: Wrap(
             spacing: Spacing.sm,
@@ -284,23 +253,6 @@ class _Fields extends StatelessWidget {
       ],
     );
   }
-}
-
-class _Section extends StatelessWidget {
-  const _Section({required this.label, required this.child});
-
-  final String label;
-  final Widget child;
-
-  @override
-  Widget build(BuildContext context) => Column(
-    crossAxisAlignment: CrossAxisAlignment.start,
-    children: [
-      Text(label, style: AppText.tag.copyWith(color: context.colors.text2)),
-      const SizedBox(height: Spacing.sm),
-      child,
-    ],
-  );
 }
 
 /// The three difficulties, two to a row.
@@ -341,52 +293,6 @@ class _DifficultyOptions extends StatelessWidget {
           ],
         );
       },
-    );
-  }
-}
-
-class _DiscardDialog extends StatelessWidget {
-  const _DiscardDialog();
-
-  @override
-  Widget build(BuildContext context) {
-    final colors = context.colors;
-    final l10n = context.l10n;
-    return Dialog(
-      backgroundColor: colors.surface,
-      insetPadding: const EdgeInsets.symmetric(horizontal: Spacing.lg),
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(AppRadius.card),
-      ),
-      child: SingleChildScrollView(
-        padding: const EdgeInsets.all(Spacing.xl),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(
-              l10n.habitFormDiscardTitle,
-              style: AppText.sheetTitle.copyWith(color: colors.text),
-            ),
-            const SizedBox(height: Spacing.sm),
-            Text(
-              l10n.habitFormDiscardBody,
-              style: AppText.body.copyWith(color: colors.text2),
-            ),
-            const SizedBox(height: Spacing.lg),
-            AppButton(
-              label: l10n.habitFormDiscardKeep,
-              onTap: () => Navigator.of(context).pop(false),
-            ),
-            const SizedBox(height: Spacing.sm),
-            AppButton(
-              label: l10n.habitFormDiscardConfirm,
-              variant: AppButtonVariant.destructive,
-              onTap: () => Navigator.of(context).pop(true),
-            ),
-          ],
-        ),
-      ),
     );
   }
 }

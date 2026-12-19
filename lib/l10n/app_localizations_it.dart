@@ -291,17 +291,16 @@ class AppLocalizationsIt extends AppLocalizations {
       'La nuova frequenza vale anche per la settimana in corso.';
 
   @override
-  String get habitFormDiscardTitle => 'Scartare le modifiche?';
+  String get formDiscardTitle => 'Scartare le modifiche?';
 
   @override
-  String get habitFormDiscardBody =>
-      'Quello che hai cambiato non verrà salvato.';
+  String get formDiscardBody => 'Quello che hai cambiato non verrà salvato.';
 
   @override
-  String get habitFormDiscardConfirm => 'Scarta';
+  String get formDiscardConfirm => 'Scarta';
 
   @override
-  String get habitFormDiscardKeep => 'Continua a modificare';
+  String get formDiscardKeep => 'Continua a modificare';
 
   @override
   String get habitFormNotFound => 'Questa habit non esiste più.';

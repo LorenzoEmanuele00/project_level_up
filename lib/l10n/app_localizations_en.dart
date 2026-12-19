@@ -291,16 +291,16 @@ class AppLocalizationsEn extends AppLocalizations {
       'The new frequency also applies to the current week.';
 
   @override
-  String get habitFormDiscardTitle => 'Discard changes?';
+  String get formDiscardTitle => 'Discard changes?';
 
   @override
-  String get habitFormDiscardBody => 'What you changed will not be saved.';
+  String get formDiscardBody => 'What you changed will not be saved.';
 
   @override
-  String get habitFormDiscardConfirm => 'Discard';
+  String get formDiscardConfirm => 'Discard';
 
   @override
-  String get habitFormDiscardKeep => 'Keep editing';
+  String get formDiscardKeep => 'Keep editing';
 
   @override
   String get habitFormNotFound => 'This habit no longer exists.';

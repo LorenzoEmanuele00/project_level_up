@@ -384,21 +384,21 @@
   "@habitFormFrequencyNote": {
     "description": "Avviso mostrato in modifica quando si cambia la frequenza di una habit."
   },
-  "habitFormDiscardTitle": "Discard changes?",
-  "@habitFormDiscardTitle": {
+  "formDiscardTitle": "Discard changes?",
+  "@formDiscardTitle": {
     "description": "Titolo del dialogo che chiede conferma prima di chiudere il form con modifiche non salvate."
   },
-  "habitFormDiscardBody": "What you changed will not be saved.",
-  "@habitFormDiscardBody": {
-    "description": "Testo del dialogo di conferma per scartare le modifiche al form habit."
+  "formDiscardBody": "What you changed will not be saved.",
+  "@formDiscardBody": {
+    "description": "Testo del dialogo di conferma per scartare le modifiche a un form (habit o reward)."
   },
-  "habitFormDiscardConfirm": "Discard",
-  "@habitFormDiscardConfirm": {
-    "description": "Pulsante del dialogo che chiude il form habit scartando le modifiche."
+  "formDiscardConfirm": "Discard",
+  "@formDiscardConfirm": {
+    "description": "Pulsante del dialogo che chiude il form (habit o reward) scartando le modifiche."
   },
-  "habitFormDiscardKeep": "Keep editing",
-  "@habitFormDiscardKeep": {
-    "description": "Pulsante del dialogo che torna al form habit."
+  "formDiscardKeep": "Keep editing",
+  "@formDiscardKeep": {
+    "description": "Pulsante del dialogo che torna al form (habit o reward)."
   },
   "habitFormNotFound": "This habit no longer exists.",
   "@habitFormNotFound": {
