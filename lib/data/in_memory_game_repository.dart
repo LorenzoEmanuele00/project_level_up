@@ -211,6 +211,49 @@ class InMemoryGameRepository implements GameRepository {
     return reward;
   }
 
+  /// The reward [rewardId], which must exist and not be redeemed.
+  _StoredReward _requireAvailableReward(String rewardId) {
+    final stored = _rewards.firstWhere(
+      (r) => r.reward.id == rewardId,
+      orElse: () => throw EntityNotFoundException('reward', rewardId),
+    );
+    if (stored.redeemedAt != null) {
+      throw RewardAlreadyRedeemedException(rewardId);
+    }
+    return stored;
+  }
+
+  @override
+  Future<Reward> updateReward({
+    required String rewardId,
+    required String name,
+    required RewardTier tier,
+    required DateTime now,
+    String? note,
+  }) async {
+    final stored = _requireAvailableReward(rewardId);
+    final updated = Reward(id: rewardId, name: name, note: note, tier: tier);
+    _rewards = [
+      for (final r in _rewards)
+        if (r.reward.id == rewardId)
+          (reward: updated, heroId: stored.heroId, redeemedAt: null)
+        else
+          r,
+    ];
+    _notify();
+    return updated;
+  }
+
+  @override
+  Future<void> deleteReward(String rewardId) async {
+    _requireAvailableReward(rewardId);
+    _rewards = [
+      for (final r in _rewards)
+        if (r.reward.id != rewardId) r,
+    ];
+    _notify();
+  }
+
   _StoredHabit _requireHabit(String habitId) => _habits.firstWhere(
     (h) => h.habit.id == habitId,
     orElse: () => throw EntityNotFoundException('habit', habitId),
@@ -330,13 +373,7 @@ class InMemoryGameRepository implements GameRepository {
 
   @override
   Future<RedeemResult> redeemReward(String rewardId, DateTime now) async {
-    final stored = _rewards.firstWhere(
-      (r) => r.reward.id == rewardId,
-      orElse: () => throw EntityNotFoundException('reward', rewardId),
-    );
-    if (stored.redeemedAt != null) {
-      throw RewardAlreadyRedeemedException(rewardId);
-    }
+    final stored = _requireAvailableReward(rewardId);
     final at = normalizeInstant(now);
     final result = redeem(
       hero: _requireHero(stored.heroId),

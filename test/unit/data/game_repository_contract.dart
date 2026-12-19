@@ -822,6 +822,135 @@ void runGameRepositoryContract(Future<GameRepository> Function() create) {
       },
     );
 
+    group('editing and deleting a reward', () {
+      Future<Reward> newReward(GameHero hero) => repo.createReward(
+        heroId: hero.id,
+        name: 'Pizza',
+        note: 'Friday',
+        tier: RewardTier.small,
+        now: _monday,
+      );
+
+      Future<void> redeemOnePizza(GameHero hero, Reward reward) async {
+        final habit = await newHabit(hero, difficulty: Difficulty.hard);
+        for (var day = 0; day < 5; day++) {
+          await complete(habit, _monday.add(Duration(days: day)));
+        }
+        await repo.redeemReward(
+          reward.id,
+          _monday.add(const Duration(days: 6)),
+        );
+      }
+
+      test(
+        'updateReward changes name, note and tier and keeps the id',
+        () async {
+          final hero = await newHero();
+          final reward = await newReward(hero);
+
+          final updated = await repo.updateReward(
+            rewardId: reward.id,
+            name: 'Cinema',
+            note: 'Saturday',
+            tier: RewardTier.large,
+            now: _monday,
+          );
+
+          expect(updated.id, reward.id);
+          expect(
+            (updated.name, updated.note, updated.tier),
+            ('Cinema', 'Saturday', RewardTier.large),
+          );
+          expect(await repo.watchRewards().first, [updated]);
+        },
+      );
+
+      test('updateReward with a null note clears the note', () async {
+        final hero = await newHero();
+        final reward = await newReward(hero);
+
+        final updated = await repo.updateReward(
+          rewardId: reward.id,
+          name: reward.name,
+          tier: reward.tier,
+          now: _monday,
+        );
+
+        expect(updated.note, isNull);
+        expect((await repo.watchRewards().first).single.note, isNull);
+      });
+
+      test('updateReward fails for an unknown reward', () async {
+        await expectLater(
+          repo.updateReward(
+            rewardId: 'nope',
+            name: 'x',
+            tier: RewardTier.small,
+            now: _monday,
+          ),
+          throwsA(isA<EntityNotFoundException>()),
+        );
+      });
+
+      test(
+        'updateReward fails for a redeemed reward and changes nothing',
+        () async {
+          final hero = await newHero();
+          final reward = await newReward(hero);
+          await redeemOnePizza(hero, reward);
+
+          await expectLater(
+            repo.updateReward(
+              rewardId: reward.id,
+              name: 'Other',
+              tier: RewardTier.large,
+              now: _monday,
+            ),
+            throwsA(isA<RewardAlreadyRedeemedException>()),
+          );
+          final redemptions = await repo.watchRedemptions().first;
+          expect(redemptions.single.rewardName, 'Pizza');
+        },
+      );
+
+      test('deleteReward removes the reward from the shop', () async {
+        final hero = await newHero();
+        final reward = await newReward(hero);
+        final other = await repo.createReward(
+          heroId: hero.id,
+          name: 'Libro',
+          tier: RewardTier.medium,
+          now: _monday,
+        );
+
+        await repo.deleteReward(reward.id);
+
+        expect(await repo.watchRewards().first, [other]);
+      });
+
+      test('deleteReward fails for an unknown reward', () async {
+        await expectLater(
+          repo.deleteReward('nope'),
+          throwsA(isA<EntityNotFoundException>()),
+        );
+      });
+
+      test(
+        'deleteReward fails for a redeemed reward and keeps its receipt',
+        () async {
+          final hero = await newHero();
+          final reward = await newReward(hero);
+          await redeemOnePizza(hero, reward);
+
+          await expectLater(
+            repo.deleteReward(reward.id),
+            throwsA(isA<RewardAlreadyRedeemedException>()),
+          );
+          expect(await repo.watchRedemptions().first, hasLength(1));
+        },
+      );
+    });
+
     group('reward streams', () {
       Future<Reward> newReward(
         GameHero hero,

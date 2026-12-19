@@ -180,6 +180,32 @@ class DriftGameRepository implements GameRepository {
   });
 
   @override
+  Future<Reward> updateReward({
+    required String rewardId,
+    required String name,
+    required RewardTier tier,
+    required DateTime now,
+    String? note,
+  }) => _db.transaction(() async {
+    await _availableRewardRow(rewardId);
+    await (_db.update(_db.rewards)..where((r) => r.id.equals(rewardId))).write(
+      RewardsCompanion(
+        name: Value(name),
+        note: Value(note),
+        tier: Value(tier),
+        updatedAt: Value(normalizeInstant(now)),
+      ),
+    );
+    return rewardFromRow(await _availableRewardRow(rewardId));
+  });
+
+  @override
+  Future<void> deleteReward(String rewardId) => _db.transaction(() async {
+    await _availableRewardRow(rewardId);
+    await (_db.delete(_db.rewards)..where((r) => r.id.equals(rewardId))).go();
+  });
+
+  @override
   Future<Habit> updateHabit({
     required String habitId,
     required String name,
@@ -312,6 +338,17 @@ class DriftGameRepository implements GameRepository {
     return row ?? (throw EntityNotFoundException('habit', habitId));
   }
 
+  /// The row of the reward [rewardId], which must exist and not be redeemed.
+  Future<RewardRow> _availableRewardRow(String rewardId) async {
+    final row =
+        await (_db.select(
+          _db.rewards,
+        )..where((r) => r.id.equals(rewardId))).getSingleOrNull() ??
+        (throw EntityNotFoundException('reward', rewardId));
+    if (row.redeemedAt != null) throw RewardAlreadyRedeemedException(rewardId);
+    return row;
+  }
+
   Future<HeroRow> _heroRow(String heroId) async {
     final row = await (_db.select(
       _db.heroes,
@@ -333,14 +370,7 @@ class DriftGameRepository implements GameRepository {
   Future<RedeemResult> redeemReward(String rewardId, DateTime now) =>
       _db.transaction(() async {
         final at = normalizeInstant(now);
-        final rewardRow =
-            await (_db.select(
-              _db.rewards,
-            )..where((r) => r.id.equals(rewardId))).getSingleOrNull() ??
-            (throw EntityNotFoundException('reward', rewardId));
-        if (rewardRow.redeemedAt != null) {
-          throw RewardAlreadyRedeemedException(rewardId);
-        }
+        final rewardRow = await _availableRewardRow(rewardId);
         final heroRow = await _heroRow(rewardRow.heroId);
 
         final result = redeem(
