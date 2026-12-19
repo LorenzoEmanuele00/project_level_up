@@ -181,6 +181,11 @@ bool _isXnStreakBroken(
   return done < effectiveQuota(habit, lastWeek, frequency: last.frequency);
 }
 
+/// Level ups needed to earn [cost] reward points: `ceil(cost / rpPerLevel)`.
+/// The reward form shows it next to the rarity.
+int levelsNeededFor(int cost, {GameConfig config = GameConfig.standard}) =>
+    (cost + config.rpPerLevel - 1) ~/ config.rpPerLevel;
+
 /// Whether [points] reward points are enough to pay [cost]. The one rule
 /// behind both the card's state and [redeem].
 bool canRedeem({required int points, required int cost}) => points >= cost;
