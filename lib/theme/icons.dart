@@ -8,8 +8,8 @@ abstract final class AppIcons {
 
   static const _dir = 'assets/icons';
 
-  /// Habit and avatar pickers.
-  static const _picker = [
+  /// Icons offered by the habit and avatar pickers, in display order.
+  static const picker = [
     'gym',
     'book',
     'code',
@@ -50,7 +50,7 @@ abstract final class AppIcons {
   ];
 
   /// Every known key.
-  static const keys = [..._picker, ..._interface];
+  static const keys = [...picker, ..._interface];
 
   static final _known = keys.toSet();
 

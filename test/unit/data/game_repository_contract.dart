@@ -222,6 +222,90 @@ void runGameRepositoryContract(Future<GameRepository> Function() create) {
         throwsA(isA<EntityNotFoundException>()),
       );
     });
+
+    group('updateHabit', () {
+      Future<Habit> edit(Habit habit) => repo.updateHabit(
+        habitId: habit.id,
+        name: 'Run',
+        icon: 'run',
+        difficulty: Difficulty.hard,
+        frequency: Frequency.x3,
+        hue: HabitHue.gold,
+        now: _monday,
+      );
+
+      test('changes the editable fields and keeps the rest', () async {
+        final hero = await newHero();
+        final habit = await newHabit(hero);
+        final done = await complete(habit, _monday);
+
+        final updated = await edit(habit);
+
+        expect(updated.name, 'Run');
+        expect(updated.icon, 'run');
+        expect(updated.difficulty, Difficulty.hard);
+        expect(updated.frequency, Frequency.x3);
+        expect(updated.hue, HabitHue.gold);
+        expect(updated.exp, Difficulty.hard.exp);
+        expect(updated.id, habit.id);
+        expect(updated.createdAt, habit.createdAt);
+        expect(updated.streak, done.habit.streak);
+        expect(updated.bestStreak, done.habit.bestStreak);
+        expect(updated.totalCompletions, done.habit.totalCompletions);
+        expect(updated.archived, isFalse);
+      });
+
+      test('streams the edited habit', () async {
+        final hero = await newHero();
+        final habit = await newHabit(hero);
+
+        final updated = await edit(habit);
+
+        expect(await repo.watchHabits().first, [updated]);
+      });
+
+      test('leaves the recorded completions as they were', () async {
+        final hero = await newHero();
+        final habit = await newHabit(hero);
+        await complete(habit, _monday);
+        final before = await repo.watchCompletionsOn(_monday).first;
+
+        await edit(habit);
+
+        expect(await repo.watchCompletionsOn(_monday).first, before);
+        expect(before.single.exp, Difficulty.medium.exp);
+        expect(before.single.frequency, Frequency.daily);
+      });
+
+      test('keeps an archived habit archived', () async {
+        final hero = await newHero();
+        final habit = await newHabit(hero);
+        await repo.archiveHabit(habit.id, _monday);
+
+        final updated = await edit(habit);
+
+        expect(updated.archived, isTrue);
+        expect(
+          (await repo.watchHabits(includeArchived: true).first).single,
+          updated,
+        );
+      });
+
+      test('fails for an unknown habit', () async {
+        await expectLater(
+          repo.updateHabit(
+            habitId: 'nope',
+            name: 'Run',
+            icon: 'run',
+            difficulty: Difficulty.easy,
+            frequency: Frequency.daily,
+            hue: HabitHue.teal,
+            now: _monday,
+          ),
+          throwsA(isA<EntityNotFoundException>()),
+        );
+      });
+    });
   });
 
   group('completeHabit', () {

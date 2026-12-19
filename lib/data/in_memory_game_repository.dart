@@ -198,6 +198,29 @@ class InMemoryGameRepository implements GameRepository {
   );
 
   @override
+  Future<Habit> updateHabit({
+    required String habitId,
+    required String name,
+    required String icon,
+    required Difficulty difficulty,
+    required Frequency frequency,
+    required HabitHue hue,
+    required DateTime now,
+  }) async {
+    final stored = _requireHabit(habitId);
+    final updated = stored.habit.copyWith(
+      name: name,
+      icon: icon,
+      difficulty: difficulty,
+      frequency: frequency,
+      hue: hue,
+    );
+    _replaceHabit(updated, stored.heroId);
+    _notify();
+    return updated;
+  }
+
+  @override
   Future<void> archiveHabit(String habitId, DateTime now) async {
     final stored = _requireHabit(habitId);
     _replaceHabit(stored.habit.copyWith(archived: true), stored.heroId);

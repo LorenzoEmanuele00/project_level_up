@@ -160,6 +160,30 @@ class DriftGameRepository implements GameRepository {
   });
 
   @override
+  Future<Habit> updateHabit({
+    required String habitId,
+    required String name,
+    required String icon,
+    required Difficulty difficulty,
+    required Frequency frequency,
+    required HabitHue hue,
+    required DateTime now,
+  }) => _db.transaction(() async {
+    await _habitRow(habitId);
+    await (_db.update(_db.habits)..where((h) => h.id.equals(habitId))).write(
+      HabitsCompanion(
+        name: Value(name),
+        icon: Value(icon),
+        difficulty: Value(difficulty),
+        frequency: Value(frequency),
+        hue: Value(hue),
+        updatedAt: Value(normalizeInstant(now)),
+      ),
+    );
+    return habitFromRow(await _habitRow(habitId));
+  });
+
+  @override
   Future<void> archiveHabit(String habitId, DateTime now) async {
     final updated =
         await (_db.update(

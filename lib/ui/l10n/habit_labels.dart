@@ -11,6 +11,25 @@ extension FrequencyLabel on Frequency {
   };
 }
 
+extension DifficultyHint on Difficulty {
+  /// Short description of the effort, shown in the habit form.
+  String hint(AppLocalizations l10n) => switch (this) {
+    Difficulty.easy => l10n.habitDifficultyHintEasy,
+    Difficulty.medium => l10n.habitDifficultyHintMedium,
+    Difficulty.hard => l10n.habitDifficultyHintHard,
+  };
+}
+
+extension HueLabel on HabitHue {
+  String label(AppLocalizations l10n) => switch (this) {
+    HabitHue.red => l10n.habitHueRed,
+    HabitHue.blue => l10n.habitHueBlue,
+    HabitHue.teal => l10n.habitHueTeal,
+    HabitHue.green => l10n.habitHueGreen,
+    HabitHue.gold => l10n.habitHueGold,
+  };
+}
+
 extension DifficultyLabel on Difficulty {
   String label(AppLocalizations l10n) => switch (this) {
     Difficulty.easy => l10n.habitDifficultyEasy,

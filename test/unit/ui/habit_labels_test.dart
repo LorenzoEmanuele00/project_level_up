@@ -59,6 +59,58 @@ void main() {
     });
   });
 
+  group('Difficulty.hint', () {
+    test('describes every difficulty in Italian', () {
+      expect(
+        {for (final d in Difficulty.values) d: d.hint(it)},
+        {
+          Difficulty.easy: 'Gesti quotidiani leggeri',
+          Difficulty.medium: 'Un po’ di impegno',
+          Difficulty.hard: 'Sforzo reale e costante',
+        },
+      );
+    });
+
+    test('describes every difficulty in English', () {
+      expect(
+        {for (final d in Difficulty.values) d: d.hint(en)},
+        {
+          Difficulty.easy: 'Light everyday gestures',
+          Difficulty.medium: 'Some effort',
+          Difficulty.hard: 'Real, steady effort',
+        },
+      );
+    });
+  });
+
+  group('HabitHue.label', () {
+    test('names every hue in Italian', () {
+      expect(
+        {for (final h in HabitHue.values) h: h.label(it)},
+        {
+          HabitHue.red: 'Accento',
+          HabitHue.blue: 'Blu',
+          HabitHue.teal: 'Teal',
+          HabitHue.green: 'Verde',
+          HabitHue.gold: 'Oro',
+        },
+      );
+    });
+
+    test('names every hue in English', () {
+      expect(
+        {for (final h in HabitHue.values) h: h.label(en)},
+        {
+          HabitHue.red: 'Accent',
+          HabitHue.blue: 'Blue',
+          HabitHue.teal: 'Teal',
+          HabitHue.green: 'Green',
+          HabitHue.gold: 'Gold',
+        },
+      );
+    });
+  });
+
   test('habitDetailSubtitle joins frequency and difficulty', () {
     expect(
       it.habitDetailSubtitle('3x/sett', 'Difficile'),

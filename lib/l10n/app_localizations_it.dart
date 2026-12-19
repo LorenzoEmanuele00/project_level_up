@@ -241,8 +241,98 @@ class AppLocalizationsIt extends AppLocalizations {
   String get allHabitsLoadError => 'Impossibile caricare le habit';
 
   @override
-  String get comingSoonNewHabit => 'Nuova habit';
+  String get habitFormTitleNew => 'Nuova habit';
 
   @override
-  String get comingSoonEditHabit => 'Modifica habit';
+  String get habitFormTitleEdit => 'Modifica habit';
+
+  @override
+  String get habitFormCancel => 'Annulla';
+
+  @override
+  String get habitFormSave => 'Salva';
+
+  @override
+  String get habitFormNameLabel => 'NOME HABIT';
+
+  @override
+  String get habitFormNameHint => 'Es. Allenamento in palestra';
+
+  @override
+  String get habitFormColorLabel => 'COLORE';
+
+  @override
+  String get habitFormIconLabel => 'ICONA';
+
+  @override
+  String get habitFormDifficultyLabel => 'DIFFICOLTÀ';
+
+  @override
+  String get habitFormFrequencyLabel => 'FREQUENZA';
+
+  @override
+  String habitFormIconOption(int position, int total) {
+    return 'Icona $position di $total';
+  }
+
+  @override
+  String habitFormExpValue(int exp) {
+    final intl.NumberFormat expNumberFormat = intl.NumberFormat.decimalPattern(
+      localeName,
+    );
+    final String expString = expNumberFormat.format(exp);
+
+    return '+$expString';
+  }
+
+  @override
+  String get habitFormExpNote =>
+      'L\'EXP è fissa per difficoltà. I reward points arrivano solo al level up.';
+
+  @override
+  String get habitFormFrequencyNote =>
+      'La nuova frequenza vale anche per la settimana in corso.';
+
+  @override
+  String get habitFormDiscardTitle => 'Scartare le modifiche?';
+
+  @override
+  String get habitFormDiscardBody =>
+      'Quello che hai cambiato non verrà salvato.';
+
+  @override
+  String get habitFormDiscardConfirm => 'Scarta';
+
+  @override
+  String get habitFormDiscardKeep => 'Continua a modificare';
+
+  @override
+  String get habitFormNotFound => 'Questa habit non esiste più.';
+
+  @override
+  String get habitFormLoadError => 'Impossibile caricare la habit.';
+
+  @override
+  String get habitHueRed => 'Accento';
+
+  @override
+  String get habitHueBlue => 'Blu';
+
+  @override
+  String get habitHueTeal => 'Teal';
+
+  @override
+  String get habitHueGreen => 'Verde';
+
+  @override
+  String get habitHueGold => 'Oro';
+
+  @override
+  String get habitDifficultyHintEasy => 'Gesti quotidiani leggeri';
+
+  @override
+  String get habitDifficultyHintMedium => 'Un po’ di impegno';
+
+  @override
+  String get habitDifficultyHintHard => 'Sforzo reale e costante';
 }

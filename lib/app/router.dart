@@ -5,6 +5,7 @@ import 'package:levelup/app/rise_page.dart';
 import 'package:levelup/ui/l10n/l10n.dart';
 import 'package:levelup/ui/screens/all_habits_sheet.dart';
 import 'package:levelup/ui/screens/coming_soon_sheet.dart';
+import 'package:levelup/ui/screens/habit_form_screen.dart';
 import 'package:levelup/ui/screens/home_screen.dart';
 
 /// Paths of the app routes.
@@ -41,8 +42,8 @@ GoRoute _comingSoon(String path, _SectionName section) => GoRoute(
   ),
 );
 
-/// App router: the Home on `/`, the all-habits sheet and the placeholder
-/// sheets it opens.
+/// App router: the Home on `/`, the all-habits sheet, the habit form (new and
+/// edit) and the placeholder sheets of the sections not built yet.
 final routerProvider = Provider<GoRouter>((ref) {
   final router = GoRouter(
     routes: [
@@ -60,10 +61,22 @@ final routerProvider = Provider<GoRouter>((ref) {
           child: AllHabitsSheet(onClose: () => _close(context)),
         ),
       ),
-      _comingSoon(AppRoutes.habitNew, (c) => c.l10n.comingSoonNewHabit),
-      _comingSoon(
-        AppRoutes.habitEditPattern,
-        (c) => c.l10n.comingSoonEditHabit,
+      GoRoute(
+        path: AppRoutes.habitNew,
+        pageBuilder: (context, state) => risePage(
+          key: state.pageKey,
+          child: HabitFormScreen(onClose: () => _close(context)),
+        ),
+      ),
+      GoRoute(
+        path: AppRoutes.habitEditPattern,
+        pageBuilder: (context, state) => risePage(
+          key: state.pageKey,
+          child: HabitFormScreen(
+            habitId: state.pathParameters['id'],
+            onClose: () => _close(context),
+          ),
+        ),
       ),
     ],
   );

@@ -452,17 +452,173 @@ abstract class AppLocalizations {
   /// **'Impossibile caricare le habit'**
   String get allHabitsLoadError;
 
-  /// Nome della schermata segnaposto del form di una nuova habit.
+  /// Titolo del form di una nuova habit; è anche il nome dato a una habit salvata senza nome.
   ///
   /// In it, this message translates to:
   /// **'Nuova habit'**
-  String get comingSoonNewHabit;
+  String get habitFormTitleNew;
 
-  /// Nome della schermata segnaposto del form di modifica habit.
+  /// Titolo del form di modifica di una habit.
   ///
   /// In it, this message translates to:
   /// **'Modifica habit'**
-  String get comingSoonEditHabit;
+  String get habitFormTitleEdit;
+
+  /// Pulsante che chiude il form habit senza salvare.
+  ///
+  /// In it, this message translates to:
+  /// **'Annulla'**
+  String get habitFormCancel;
+
+  /// Pulsante che salva il form habit.
+  ///
+  /// In it, this message translates to:
+  /// **'Salva'**
+  String get habitFormSave;
+
+  /// Etichetta del campo nome del form habit, in maiuscolo.
+  ///
+  /// In it, this message translates to:
+  /// **'NOME HABIT'**
+  String get habitFormNameLabel;
+
+  /// Esempio mostrato nel campo nome vuoto del form habit.
+  ///
+  /// In it, this message translates to:
+  /// **'Es. Allenamento in palestra'**
+  String get habitFormNameHint;
+
+  /// Etichetta del selettore del colore della habit, in maiuscolo.
+  ///
+  /// In it, this message translates to:
+  /// **'COLORE'**
+  String get habitFormColorLabel;
+
+  /// Etichetta del selettore dell'icona della habit, in maiuscolo.
+  ///
+  /// In it, this message translates to:
+  /// **'ICONA'**
+  String get habitFormIconLabel;
+
+  /// Etichetta del selettore della difficoltà, in maiuscolo.
+  ///
+  /// In it, this message translates to:
+  /// **'DIFFICOLTÀ'**
+  String get habitFormDifficultyLabel;
+
+  /// Etichetta del selettore della frequenza, in maiuscolo.
+  ///
+  /// In it, this message translates to:
+  /// **'FREQUENZA'**
+  String get habitFormFrequencyLabel;
+
+  /// Etichetta di accessibilità di una cella del selettore icone: la sua posizione nell'elenco.
+  ///
+  /// In it, this message translates to:
+  /// **'Icona {position} di {total}'**
+  String habitFormIconOption(int position, int total);
+
+  /// EXP guadagnata con una difficoltà, mostrata sull'opzione (es. "+20").
+  ///
+  /// In it, this message translates to:
+  /// **'+{exp}'**
+  String habitFormExpValue(int exp);
+
+  /// Nota del form habit: l'EXP dipende dalla difficoltà e non si modifica.
+  ///
+  /// In it, this message translates to:
+  /// **'L\'EXP è fissa per difficoltà. I reward points arrivano solo al level up.'**
+  String get habitFormExpNote;
+
+  /// Avviso mostrato in modifica quando si cambia la frequenza di una habit.
+  ///
+  /// In it, this message translates to:
+  /// **'La nuova frequenza vale anche per la settimana in corso.'**
+  String get habitFormFrequencyNote;
+
+  /// Titolo del dialogo che chiede conferma prima di chiudere il form con modifiche non salvate.
+  ///
+  /// In it, this message translates to:
+  /// **'Scartare le modifiche?'**
+  String get habitFormDiscardTitle;
+
+  /// Testo del dialogo di conferma per scartare le modifiche al form habit.
+  ///
+  /// In it, this message translates to:
+  /// **'Quello che hai cambiato non verrà salvato.'**
+  String get habitFormDiscardBody;
+
+  /// Pulsante del dialogo che chiude il form habit scartando le modifiche.
+  ///
+  /// In it, this message translates to:
+  /// **'Scarta'**
+  String get habitFormDiscardConfirm;
+
+  /// Pulsante del dialogo che torna al form habit.
+  ///
+  /// In it, this message translates to:
+  /// **'Continua a modificare'**
+  String get habitFormDiscardKeep;
+
+  /// Messaggio del form di modifica quando la habit non esiste.
+  ///
+  /// In it, this message translates to:
+  /// **'Questa habit non esiste più.'**
+  String get habitFormNotFound;
+
+  /// Messaggio del form di modifica quando la habit non si carica.
+  ///
+  /// In it, this message translates to:
+  /// **'Impossibile caricare la habit.'**
+  String get habitFormLoadError;
+
+  /// Nome del colore habit che segue l'accento scelto dall'utente.
+  ///
+  /// In it, this message translates to:
+  /// **'Accento'**
+  String get habitHueRed;
+
+  /// Nome del colore habit blu.
+  ///
+  /// In it, this message translates to:
+  /// **'Blu'**
+  String get habitHueBlue;
+
+  /// Nome del colore habit teal.
+  ///
+  /// In it, this message translates to:
+  /// **'Teal'**
+  String get habitHueTeal;
+
+  /// Nome del colore habit verde.
+  ///
+  /// In it, this message translates to:
+  /// **'Verde'**
+  String get habitHueGreen;
+
+  /// Nome del colore habit oro.
+  ///
+  /// In it, this message translates to:
+  /// **'Oro'**
+  String get habitHueGold;
+
+  /// Descrizione della difficoltà facile nel form habit.
+  ///
+  /// In it, this message translates to:
+  /// **'Gesti quotidiani leggeri'**
+  String get habitDifficultyHintEasy;
+
+  /// Descrizione della difficoltà media nel form habit.
+  ///
+  /// In it, this message translates to:
+  /// **'Un po’ di impegno'**
+  String get habitDifficultyHintMedium;
+
+  /// Descrizione della difficoltà difficile nel form habit.
+  ///
+  /// In it, this message translates to:
+  /// **'Sforzo reale e costante'**
+  String get habitDifficultyHintHard;
 }
 
 class _AppLocalizationsDelegate

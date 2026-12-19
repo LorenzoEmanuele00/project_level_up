@@ -318,12 +318,130 @@
   "@allHabitsLoadError": {
     "description": "Messaggio quando la lista delle habit non si carica."
   },
-  "comingSoonNewHabit": "New habit",
-  "@comingSoonNewHabit": {
-    "description": "Nome della schermata segnaposto del form di una nuova habit."
+  "habitFormTitleNew": "New habit",
+  "@habitFormTitleNew": {
+    "description": "Titolo del form di una nuova habit; è anche il nome dato a una habit salvata senza nome."
   },
-  "comingSoonEditHabit": "Edit habit",
-  "@comingSoonEditHabit": {
-    "description": "Nome della schermata segnaposto del form di modifica habit."
+  "habitFormTitleEdit": "Edit habit",
+  "@habitFormTitleEdit": {
+    "description": "Titolo del form di modifica di una habit."
+  },
+  "habitFormCancel": "Cancel",
+  "@habitFormCancel": {
+    "description": "Pulsante che chiude il form habit senza salvare."
+  },
+  "habitFormSave": "Save",
+  "@habitFormSave": {
+    "description": "Pulsante che salva il form habit."
+  },
+  "habitFormNameLabel": "HABIT NAME",
+  "@habitFormNameLabel": {
+    "description": "Etichetta del campo nome del form habit, in maiuscolo."
+  },
+  "habitFormNameHint": "E.g. Gym workout",
+  "@habitFormNameHint": {
+    "description": "Esempio mostrato nel campo nome vuoto del form habit."
+  },
+  "habitFormColorLabel": "COLOR",
+  "@habitFormColorLabel": {
+    "description": "Etichetta del selettore del colore della habit, in maiuscolo."
+  },
+  "habitFormIconLabel": "ICON",
+  "@habitFormIconLabel": {
+    "description": "Etichetta del selettore dell'icona della habit, in maiuscolo."
+  },
+  "habitFormDifficultyLabel": "DIFFICULTY",
+  "@habitFormDifficultyLabel": {
+    "description": "Etichetta del selettore della difficoltà, in maiuscolo."
+  },
+  "habitFormFrequencyLabel": "FREQUENCY",
+  "@habitFormFrequencyLabel": {
+    "description": "Etichetta del selettore della frequenza, in maiuscolo."
+  },
+  "habitFormIconOption": "Icon {position} of {total}",
+  "@habitFormIconOption": {
+    "description": "Etichetta di accessibilità di una cella del selettore icone: la sua posizione nell'elenco.",
+    "placeholders": {
+      "position": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "habitFormExpValue": "+{exp}",
+  "@habitFormExpValue": {
+    "description": "EXP guadagnata con una difficoltà, mostrata sull'opzione (es. \"+20\").",
+    "placeholders": {
+      "exp": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "habitFormExpNote": "EXP is fixed by difficulty. Reward points only come with a level up.",
+  "@habitFormExpNote": {
+    "description": "Nota del form habit: l'EXP dipende dalla difficoltà e non si modifica."
+  },
+  "habitFormFrequencyNote": "The new frequency also applies to the current week.",
+  "@habitFormFrequencyNote": {
+    "description": "Avviso mostrato in modifica quando si cambia la frequenza di una habit."
+  },
+  "habitFormDiscardTitle": "Discard changes?",
+  "@habitFormDiscardTitle": {
+    "description": "Titolo del dialogo che chiede conferma prima di chiudere il form con modifiche non salvate."
+  },
+  "habitFormDiscardBody": "What you changed will not be saved.",
+  "@habitFormDiscardBody": {
+    "description": "Testo del dialogo di conferma per scartare le modifiche al form habit."
+  },
+  "habitFormDiscardConfirm": "Discard",
+  "@habitFormDiscardConfirm": {
+    "description": "Pulsante del dialogo che chiude il form habit scartando le modifiche."
+  },
+  "habitFormDiscardKeep": "Keep editing",
+  "@habitFormDiscardKeep": {
+    "description": "Pulsante del dialogo che torna al form habit."
+  },
+  "habitFormNotFound": "This habit no longer exists.",
+  "@habitFormNotFound": {
+    "description": "Messaggio del form di modifica quando la habit non esiste."
+  },
+  "habitFormLoadError": "Couldn't load the habit.",
+  "@habitFormLoadError": {
+    "description": "Messaggio del form di modifica quando la habit non si carica."
+  },
+  "habitHueRed": "Accent",
+  "@habitHueRed": {
+    "description": "Nome del colore habit che segue l'accento scelto dall'utente."
+  },
+  "habitHueBlue": "Blue",
+  "@habitHueBlue": {
+    "description": "Nome del colore habit blu."
+  },
+  "habitHueTeal": "Teal",
+  "@habitHueTeal": {
+    "description": "Nome del colore habit teal."
+  },
+  "habitHueGreen": "Green",
+  "@habitHueGreen": {
+    "description": "Nome del colore habit verde."
+  },
+  "habitHueGold": "Gold",
+  "@habitHueGold": {
+    "description": "Nome del colore habit oro."
+  },
+  "habitDifficultyHintEasy": "Light everyday gestures",
+  "@habitDifficultyHintEasy": {
+    "description": "Descrizione della difficoltà facile nel form habit."
+  },
+  "habitDifficultyHintMedium": "Some effort",
+  "@habitDifficultyHintMedium": {
+    "description": "Descrizione della difficoltà media nel form habit."
+  },
+  "habitDifficultyHintHard": "Real, steady effort",
+  "@habitDifficultyHintHard": {
+    "description": "Descrizione della difficoltà difficile nel form habit."
   }
 }
