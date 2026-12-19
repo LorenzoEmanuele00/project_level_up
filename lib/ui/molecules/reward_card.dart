@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/semantics.dart';
 import 'package:intl/intl.dart';
 import 'package:levelup/domain/game_rules.dart';
 import 'package:levelup/domain/models.dart';
@@ -27,20 +28,38 @@ const _lockedBorderAlpha = .5;
 /// `canRedeem`: affordable shows the accent "Unlock" button, the other an
 /// outline "Needs N points". Both are tappable, so that the shop can explain
 /// what is missing.
+///
+/// A long press (or, for screen readers, the "edit reward" action) calls
+/// [onEdit]; without it the card cannot be edited.
 class RewardCard extends StatelessWidget {
   const RewardCard({
     required this.reward,
     required this.rewardPoints,
     required this.onTap,
+    this.onEdit,
     super.key,
   });
 
   final Reward reward;
   final int rewardPoints;
   final VoidCallback onTap;
+  final VoidCallback? onEdit;
 
   @override
   Widget build(BuildContext context) {
+    final onEdit = this.onEdit;
+    return Semantics(
+      customSemanticsActions: onEdit == null
+          ? null
+          : {
+              CustomSemanticsAction(label: context.l10n.rewardFormTitleEdit):
+                  onEdit,
+            },
+      child: GestureDetector(onLongPress: onEdit, child: _body(context)),
+    );
+  }
+
+  Widget _body(BuildContext context) {
     final colors = context.colors;
     final l10n = context.l10n;
     final tone = colors.rewardTier(reward.tier);

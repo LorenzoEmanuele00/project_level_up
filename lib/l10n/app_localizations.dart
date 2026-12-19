@@ -704,6 +704,120 @@ abstract class AppLocalizations {
   /// **'punti'**
   String get rewardCardPointsUnit;
 
+  /// Titolo del form di una nuova reward; è anche il nome dato a una reward salvata senza nome.
+  ///
+  /// In it, this message translates to:
+  /// **'Nuova reward'**
+  String get rewardFormTitleNew;
+
+  /// Titolo del form di modifica di una reward; è anche l'azione di accessibilità della card dello Shop (pressione prolungata).
+  ///
+  /// In it, this message translates to:
+  /// **'Modifica reward'**
+  String get rewardFormTitleEdit;
+
+  /// Pulsante che chiude il form reward senza salvare.
+  ///
+  /// In it, this message translates to:
+  /// **'Annulla'**
+  String get rewardFormCancel;
+
+  /// Pulsante che salva il form reward.
+  ///
+  /// In it, this message translates to:
+  /// **'Salva'**
+  String get rewardFormSave;
+
+  /// Etichetta del campo nome del form reward.
+  ///
+  /// In it, this message translates to:
+  /// **'NOME REWARD'**
+  String get rewardFormNameLabel;
+
+  /// Suggerimento nel campo nome vuoto del form reward.
+  ///
+  /// In it, this message translates to:
+  /// **'Es. Cena fuori'**
+  String get rewardFormNameHint;
+
+  /// Etichetta del campo nota del form reward.
+  ///
+  /// In it, this message translates to:
+  /// **'NOTA (FACOLTATIVA)'**
+  String get rewardFormNoteLabel;
+
+  /// Suggerimento nel campo nota vuoto del form reward.
+  ///
+  /// In it, this message translates to:
+  /// **'Es. Il ristorante che voglio provare'**
+  String get rewardFormNoteHint;
+
+  /// Etichetta della scelta della rarità nel form reward.
+  ///
+  /// In it, this message translates to:
+  /// **'RARITÀ'**
+  String get rewardFormTierLabel;
+
+  /// Costo di una rarità, mostrato sull'opzione (es. "25 punti").
+  ///
+  /// In it, this message translates to:
+  /// **'{cost} punti'**
+  String rewardFormTierCost(int cost);
+
+  /// Nota del form reward: livelli necessari per la rarità scelta (ceil(costo / rpPerLevel)) e punti guadagnati a ogni livello (rpPerLevel).
+  ///
+  /// In it, this message translates to:
+  /// **'≈ {levels} level up per sbloccarla. Guadagni {points} punti a ogni livello.'**
+  String rewardFormLevelsNote(int levels, int points);
+
+  /// Pulsante del form di modifica che elimina la reward.
+  ///
+  /// In it, this message translates to:
+  /// **'Elimina reward'**
+  String get rewardFormDelete;
+
+  /// Titolo del dialogo che chiede conferma prima di eliminare una reward.
+  ///
+  /// In it, this message translates to:
+  /// **'Eliminare questa reward?'**
+  String get rewardFormDeleteTitle;
+
+  /// Testo del dialogo di conferma per eliminare una reward.
+  ///
+  /// In it, this message translates to:
+  /// **'Sparirà dallo Shop. L\'azione non si può annullare.'**
+  String get rewardFormDeleteBody;
+
+  /// Pulsante del dialogo che rinuncia a eliminare la reward.
+  ///
+  /// In it, this message translates to:
+  /// **'Tienila'**
+  String get rewardFormDeleteKeep;
+
+  /// Pulsante del dialogo che elimina la reward.
+  ///
+  /// In it, this message translates to:
+  /// **'Elimina'**
+  String get rewardFormDeleteConfirm;
+
+  /// Messaggio del form di modifica quando la reward non esiste o è già stata sbloccata.
+  ///
+  /// In it, this message translates to:
+  /// **'Questa reward non esiste più.'**
+  String get rewardFormNotFound;
+
+  /// Messaggio del form reward quando salvare o eliminare non è riuscito per un errore (può funzionare riprovando).
+  ///
+  /// In it, this message translates to:
+  /// **'Operazione non riuscita. Riprova.'**
+  String get rewardFormActionError;
+
+  /// Messaggio del form di modifica quando la reward non si carica.
+  ///
+  /// In it, this message translates to:
+  /// **'Impossibile caricare la reward.'**
+  String get rewardFormLoadError;
+
   /// Pulsante di una reward che l'eroe può permettersi.
   ///
   /// In it, this message translates to:

@@ -52,4 +52,29 @@ void main() {
     expect(it.rewardShopUnlockedEmptyTitle, 'Nessuna reward sbloccata');
     expect(en.rewardShopEmptyCta, 'Create reward');
   });
+
+  test('the reward form states the cost and the level ups of a rarity', () {
+    expect(it.rewardFormTierCost(25), '25 punti');
+    expect(en.rewardFormTierCost(25), '25 points');
+    expect(
+      it.rewardFormLevelsNote(5, 5),
+      '≈ 5 level up per sbloccarla. Guadagni 5 punti a ogni livello.',
+    );
+    expect(
+      en.rewardFormLevelsNote(12, 5),
+      '≈ 12 level ups to unlock it. You earn 5 points at every level.',
+    );
+    expect(
+      en.rewardFormLevelsNote(1, 10),
+      '≈ 1 level up to unlock it. You earn 10 points at every level.',
+    );
+  });
+
+  test('the reward form titles and the delete texts', () {
+    expect(it.rewardFormTitleNew, 'Nuova reward');
+    expect(it.rewardFormTitleEdit, 'Modifica reward');
+    expect(en.rewardFormTitleEdit, 'Edit reward');
+    expect(it.rewardFormDeleteTitle, 'Eliminare questa reward?');
+    expect(en.rewardFormDeleteConfirm, 'Delete');
+  });
 }

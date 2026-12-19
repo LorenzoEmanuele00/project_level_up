@@ -379,6 +379,86 @@ class AppLocalizationsEn extends AppLocalizations {
   String get rewardCardPointsUnit => 'points';
 
   @override
+  String get rewardFormTitleNew => 'New reward';
+
+  @override
+  String get rewardFormTitleEdit => 'Edit reward';
+
+  @override
+  String get rewardFormCancel => 'Cancel';
+
+  @override
+  String get rewardFormSave => 'Save';
+
+  @override
+  String get rewardFormNameLabel => 'REWARD NAME';
+
+  @override
+  String get rewardFormNameHint => 'E.g. Dinner out';
+
+  @override
+  String get rewardFormNoteLabel => 'NOTE (OPTIONAL)';
+
+  @override
+  String get rewardFormNoteHint => 'E.g. The restaurant I want to try';
+
+  @override
+  String get rewardFormTierLabel => 'RARITY';
+
+  @override
+  String rewardFormTierCost(int cost) {
+    final intl.NumberFormat costNumberFormat = intl.NumberFormat.decimalPattern(
+      localeName,
+    );
+    final String costString = costNumberFormat.format(cost);
+
+    return '$costString points';
+  }
+
+  @override
+  String rewardFormLevelsNote(int levels, int points) {
+    final intl.NumberFormat levelsNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String levelsString = levelsNumberFormat.format(levels);
+    final intl.NumberFormat pointsNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String pointsString = pointsNumberFormat.format(points);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      levels,
+      locale: localeName,
+      other: '$levelsString level ups',
+      one: '1 level up',
+    );
+    return '≈ $_temp0 to unlock it. You earn $pointsString points at every level.';
+  }
+
+  @override
+  String get rewardFormDelete => 'Delete reward';
+
+  @override
+  String get rewardFormDeleteTitle => 'Delete this reward?';
+
+  @override
+  String get rewardFormDeleteBody =>
+      'It will disappear from the Shop. This cannot be undone.';
+
+  @override
+  String get rewardFormDeleteKeep => 'Keep it';
+
+  @override
+  String get rewardFormDeleteConfirm => 'Delete';
+
+  @override
+  String get rewardFormNotFound => 'This reward no longer exists.';
+
+  @override
+  String get rewardFormActionError => 'That did not work. Try again.';
+
+  @override
+  String get rewardFormLoadError => 'Could not load the reward.';
+
+  @override
   String rewardCardUnlock(int cost) {
     final intl.NumberFormat costNumberFormat = intl.NumberFormat.decimalPattern(
       localeName,

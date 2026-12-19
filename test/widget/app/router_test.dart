@@ -33,7 +33,7 @@ void main() {
       if (route is GoRoute) route.path,
   ];
 
-  test('declares the home, the habit list, the form and the placeholders', () {
+  test('declares the home, the lists, the forms and the placeholders', () {
     expect(
       topLevelPaths(),
       unorderedEquals([
@@ -41,6 +41,7 @@ void main() {
         '/profile',
         '/rewards',
         '/rewards/new',
+        '/rewards/:id/edit',
         '/mission',
         '/habits',
         '/habits/new',
@@ -55,6 +56,7 @@ void main() {
       AppRoutes.profile,
       AppRoutes.rewards,
       AppRoutes.rewardNew,
+      AppRoutes.rewardEditPattern,
       AppRoutes.mission,
       AppRoutes.habits,
       AppRoutes.habitNew,
@@ -65,7 +67,7 @@ void main() {
   testWidgets('each placeholder route builds a coming soon sheet', (
     tester,
   ) async {
-    for (final path in ['/profile', '/rewards/new', '/mission']) {
+    for (final path in ['/profile', '/mission']) {
       router().go(path);
       await tester.pumpWidget(
         UncontrolledProviderScope(
@@ -84,6 +86,11 @@ void main() {
       await tester.pumpWidget(const SizedBox());
     }
     expect(find.byType(HomeScreen), findsNothing);
+  });
+
+  test('rewardEdit puts the encoded id in the edit path', () {
+    expect(AppRoutes.rewardEdit('abc'), '/rewards/abc/edit');
+    expect(AppRoutes.rewardEdit('a/b c'), '/rewards/a%2Fb%20c/edit');
   });
 
   testWidgets('the rewards route builds the Reward Shop', (tester) async {

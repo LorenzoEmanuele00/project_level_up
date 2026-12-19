@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/semantics.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:levelup/domain/enums.dart';
 import 'package:levelup/domain/models.dart';
@@ -18,6 +19,7 @@ Widget _card(
   int points, {
   Reward reward = _cena,
   VoidCallback? onTap,
+  VoidCallback? onEdit,
   Brightness brightness = Brightness.light,
   Locale locale = const Locale('it'),
 }) => widgetHost(
@@ -27,6 +29,7 @@ Widget _card(
       reward: reward,
       rewardPoints: points,
       onTap: onTap ?? () {},
+      onEdit: onEdit,
     ),
   ),
   brightness: brightness,
@@ -162,4 +165,69 @@ void main() {
       }
     },
   );
+
+  group('editing', () {
+    testWidgets('a long press asks to edit and does not unlock', (
+      tester,
+    ) async {
+      var edits = 0;
+      var taps = 0;
+      await tester.pumpWidget(
+        _card(25, onTap: () => taps++, onEdit: () => edits++),
+      );
+
+      await tester.longPress(find.text('Cena fuori'));
+
+      expect((edits, taps), (1, 0));
+    });
+
+    testWidgets('a long press on the button asks to edit, not to unlock', (
+      tester,
+    ) async {
+      var edits = 0;
+      var taps = 0;
+      await tester.pumpWidget(
+        _card(25, onTap: () => taps++, onEdit: () => edits++),
+      );
+
+      await tester.longPress(find.text('Sblocca · 25 punti'));
+
+      expect((edits, taps), (1, 0));
+    });
+
+    testWidgets('a tap still unlocks when it can be edited', (tester) async {
+      var edits = 0;
+      var taps = 0;
+      await tester.pumpWidget(
+        _card(25, onTap: () => taps++, onEdit: () => edits++),
+      );
+
+      await tester.tap(find.text('Sblocca · 25 punti'));
+
+      expect((edits, taps), (0, 1));
+    });
+
+    testWidgets('screen readers get an "edit reward" action', (tester) async {
+      final handle = tester.ensureSemantics();
+      await tester.pumpWidget(_card(25, onEdit: () {}));
+
+      final node = tester.getSemantics(find.text('Cena fuori'));
+
+      final actions = node.getSemanticsData().customSemanticsActionIds;
+      expect(actions, isNotEmpty);
+      expect(
+        actions!.map(CustomSemanticsAction.getAction).map((a) => a?.label),
+        contains('Modifica reward'),
+      );
+      handle.dispose();
+    });
+
+    testWidgets('without onEdit a long press does nothing', (tester) async {
+      await tester.pumpWidget(_card(25));
+
+      await tester.longPress(find.text('Cena fuori'));
+
+      expect(tester.takeException(), isNull);
+    });
+  });
 }

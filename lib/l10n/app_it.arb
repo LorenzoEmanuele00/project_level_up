@@ -500,6 +500,98 @@
   "@rewardCardPointsUnit": {
     "description": "Unità sotto il costo di una reward."
   },
+  "rewardFormTitleNew": "Nuova reward",
+  "@rewardFormTitleNew": {
+    "description": "Titolo del form di una nuova reward; è anche il nome dato a una reward salvata senza nome."
+  },
+  "rewardFormTitleEdit": "Modifica reward",
+  "@rewardFormTitleEdit": {
+    "description": "Titolo del form di modifica di una reward; è anche l'azione di accessibilità della card dello Shop (pressione prolungata)."
+  },
+  "rewardFormCancel": "Annulla",
+  "@rewardFormCancel": {
+    "description": "Pulsante che chiude il form reward senza salvare."
+  },
+  "rewardFormSave": "Salva",
+  "@rewardFormSave": {
+    "description": "Pulsante che salva il form reward."
+  },
+  "rewardFormNameLabel": "NOME REWARD",
+  "@rewardFormNameLabel": {
+    "description": "Etichetta del campo nome del form reward."
+  },
+  "rewardFormNameHint": "Es. Cena fuori",
+  "@rewardFormNameHint": {
+    "description": "Suggerimento nel campo nome vuoto del form reward."
+  },
+  "rewardFormNoteLabel": "NOTA (FACOLTATIVA)",
+  "@rewardFormNoteLabel": {
+    "description": "Etichetta del campo nota del form reward."
+  },
+  "rewardFormNoteHint": "Es. Il ristorante che voglio provare",
+  "@rewardFormNoteHint": {
+    "description": "Suggerimento nel campo nota vuoto del form reward."
+  },
+  "rewardFormTierLabel": "RARITÀ",
+  "@rewardFormTierLabel": {
+    "description": "Etichetta della scelta della rarità nel form reward."
+  },
+  "rewardFormTierCost": "{cost} punti",
+  "@rewardFormTierCost": {
+    "description": "Costo di una rarità, mostrato sull'opzione (es. \"25 punti\").",
+    "placeholders": {
+      "cost": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "rewardFormLevelsNote": "≈ {levels} level up per sbloccarla. Guadagni {points} punti a ogni livello.",
+  "@rewardFormLevelsNote": {
+    "description": "Nota del form reward: livelli necessari per la rarità scelta (ceil(costo / rpPerLevel)) e punti guadagnati a ogni livello (rpPerLevel).",
+    "placeholders": {
+      "levels": {
+        "type": "int",
+        "format": "decimalPattern"
+      },
+      "points": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "rewardFormDelete": "Elimina reward",
+  "@rewardFormDelete": {
+    "description": "Pulsante del form di modifica che elimina la reward."
+  },
+  "rewardFormDeleteTitle": "Eliminare questa reward?",
+  "@rewardFormDeleteTitle": {
+    "description": "Titolo del dialogo che chiede conferma prima di eliminare una reward."
+  },
+  "rewardFormDeleteBody": "Sparirà dallo Shop. L'azione non si può annullare.",
+  "@rewardFormDeleteBody": {
+    "description": "Testo del dialogo di conferma per eliminare una reward."
+  },
+  "rewardFormDeleteKeep": "Tienila",
+  "@rewardFormDeleteKeep": {
+    "description": "Pulsante del dialogo che rinuncia a eliminare la reward."
+  },
+  "rewardFormDeleteConfirm": "Elimina",
+  "@rewardFormDeleteConfirm": {
+    "description": "Pulsante del dialogo che elimina la reward."
+  },
+  "rewardFormNotFound": "Questa reward non esiste più.",
+  "@rewardFormNotFound": {
+    "description": "Messaggio del form di modifica quando la reward non esiste o è già stata sbloccata."
+  },
+  "rewardFormActionError": "Operazione non riuscita. Riprova.",
+  "@rewardFormActionError": {
+    "description": "Messaggio del form reward quando salvare o eliminare non è riuscito per un errore (può funzionare riprovando)."
+  },
+  "rewardFormLoadError": "Impossibile caricare la reward.",
+  "@rewardFormLoadError": {
+    "description": "Messaggio del form di modifica quando la reward non si carica."
+  },
   "rewardCardUnlock": "Sblocca · {cost} punti",
   "@rewardCardUnlock": {
     "description": "Pulsante di una reward che l'eroe può permettersi.",
