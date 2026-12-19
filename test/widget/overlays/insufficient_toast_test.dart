@@ -43,6 +43,17 @@ void main() {
     expect(overlay.bottom - card.bottom, 30);
   });
 
+  testWidgets('it is announced to screen readers', (tester) async {
+    final handle = tester.ensureSemantics();
+    await tester.pumpWidget(_toast(() {}));
+    await tester.pump(const Duration(seconds: 1));
+
+    final node = tester.getSemantics(find.text('Punti insufficienti'));
+
+    expect(node.flagsCollection.isLiveRegion, isTrue);
+    handle.dispose();
+  });
+
   testWidgets('a tap closes it', (tester) async {
     var closed = 0;
     await tester.pumpWidget(_toast(() => closed++));

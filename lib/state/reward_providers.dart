@@ -20,7 +20,7 @@ final redemptionsProvider = StreamProvider<List<Redemption>>(
 /// The state is the [Redeemed] result on screen (the "reward unlocked"
 /// overlay), or null when there is none.
 class RewardRedeemController extends Notifier<Redeemed?> {
-  final _inFlight = <String>{};
+  bool _saving = false;
 
   @override
   Redeemed? build() => null;
@@ -28,12 +28,14 @@ class RewardRedeemController extends Notifier<Redeemed?> {
   /// Redeems [rewardId] now.
   ///
   /// Returns [Redeemed] (and shows the overlay) or [InsufficientPoints] (so
-  /// the caller can show the toast). Returns null when nothing was done: a
-  /// second call for the same reward while the first is saving, a reward
+  /// the caller can show the toast). Returns null when nothing was done: any
+  /// other call while one is saving (so a celebration is never replaced by
+  /// the next before it is seen, and a double tap pays once), a reward
   /// already redeemed (the streams are about to drop it) or a failure, which
   /// is reported to [FlutterError] and leaves the reward available.
   Future<RedeemResult?> redeem(String rewardId) async {
-    if (!_inFlight.add(rewardId)) return null;
+    if (_saving) return null;
+    _saving = true;
     try {
       final result = await ref
           .read(gameRepositoryProvider)
@@ -53,7 +55,7 @@ class RewardRedeemController extends Notifier<Redeemed?> {
       );
       return null;
     } finally {
-      _inFlight.remove(rewardId);
+      _saving = false;
     }
   }
 

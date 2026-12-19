@@ -162,6 +162,25 @@ void main() {
       expect(repo.redeemCalls, 1);
     });
 
+    test('a call for another reward while one is saving is ignored', () async {
+      await earnTenPoints();
+      final pizza = await newReward('Pizza', RewardTier.small);
+      final gelato = await newReward('Gelato', RewardTier.small);
+      repo.gate = Completer<void>();
+
+      final first = controller().redeem(pizza.id);
+      final second = await controller().redeem(gelato.id);
+      repo.gate!.complete();
+      await first;
+
+      expect(second, isNull);
+      expect(repo.redeemCalls, 1);
+      expect(
+        container.read(rewardRedeemControllerProvider)?.redemption.rewardName,
+        'Pizza',
+      );
+    });
+
     test('an already redeemed reward is ignored without error', () async {
       repo.redeemError = const RewardAlreadyRedeemedException('r1');
       final errors = <FlutterErrorDetails>[];

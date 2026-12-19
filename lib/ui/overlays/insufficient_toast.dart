@@ -60,10 +60,13 @@ class InsufficientToast extends StatelessWidget {
               ),
               child: FloatUp(
                 duration: _riseDuration,
-                child: AppToast(
-                  icon: _lockIcon,
-                  title: l10n.insufficientPointsTitle,
-                  message: l10n.insufficientPointsBody(missing),
+                child: Semantics(
+                  liveRegion: true,
+                  child: AppToast(
+                    icon: _lockIcon,
+                    title: l10n.insufficientPointsTitle,
+                    message: l10n.insufficientPointsBody(missing),
+                  ),
                 ),
               ),
             ),
