@@ -3612,27 +3612,27 @@ class $$HeroesTableTableManager
                   getPrefetchedDataCallback: (items) async {
                     return [
                       if (habitsRefs)
-                        await $_getPrefetchedData<
+                        await $_getPrefetchedDataByColumns<
                           HeroRow,
                           $HeroesTable,
-                          HabitRow
+                          HabitRow,
+                          $HabitsTable
                         >(
                           currentTable: table,
                           referencedTable: $$HeroesTableReferences
                               ._habitsRefsTable(db),
                           managerFromTypedResult: (p0) =>
                               $$HeroesTableReferences(db, table, p0).habitsRefs,
-                          referencedItemsForCurrentItem:
-                              (item, referencedItems) => referencedItems.where(
-                                (e) => e.heroId == item.id,
-                              ),
+                          currentColumn: 'id',
+                          referencedColumn: 'hero_id',
                           typedResults: items,
                         ),
                       if (rewardsRefs)
-                        await $_getPrefetchedData<
+                        await $_getPrefetchedDataByColumns<
                           HeroRow,
                           $HeroesTable,
-                          RewardRow
+                          RewardRow,
+                          $RewardsTable
                         >(
                           currentTable: table,
                           referencedTable: $$HeroesTableReferences
@@ -3643,17 +3643,16 @@ class $$HeroesTableTableManager
                                 table,
                                 p0,
                               ).rewardsRefs,
-                          referencedItemsForCurrentItem:
-                              (item, referencedItems) => referencedItems.where(
-                                (e) => e.heroId == item.id,
-                              ),
+                          currentColumn: 'id',
+                          referencedColumn: 'hero_id',
                           typedResults: items,
                         ),
                       if (redemptionsRefs)
-                        await $_getPrefetchedData<
+                        await $_getPrefetchedDataByColumns<
                           HeroRow,
                           $HeroesTable,
-                          RedemptionRow
+                          RedemptionRow,
+                          $RedemptionsTable
                         >(
                           currentTable: table,
                           referencedTable: $$HeroesTableReferences
@@ -3664,10 +3663,8 @@ class $$HeroesTableTableManager
                                 table,
                                 p0,
                               ).redemptionsRefs,
-                          referencedItemsForCurrentItem:
-                              (item, referencedItems) => referencedItems.where(
-                                (e) => e.heroId == item.id,
-                              ),
+                          currentColumn: 'id',
+                          referencedColumn: 'hero_id',
                           typedResults: items,
                         ),
                     ];
@@ -4222,10 +4219,11 @@ class $$HabitsTableTableManager
               getPrefetchedDataCallback: (items) async {
                 return [
                   if (completionsRefs)
-                    await $_getPrefetchedData<
+                    await $_getPrefetchedDataByColumns<
                       HabitRow,
                       $HabitsTable,
-                      CompletionRow
+                      CompletionRow,
+                      $CompletionsTable
                     >(
                       currentTable: table,
                       referencedTable: $$HabitsTableReferences
@@ -4235,8 +4233,8 @@ class $$HabitsTableTableManager
                         table,
                         p0,
                       ).completionsRefs,
-                      referencedItemsForCurrentItem: (item, referencedItems) =>
-                          referencedItems.where((e) => e.habitId == item.id),
+                      currentColumn: 'id',
+                      referencedColumn: 'habit_id',
                       typedResults: items,
                     ),
                 ];
