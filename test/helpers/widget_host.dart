@@ -1,6 +1,6 @@
-import 'package:flutter/material.dart';
-import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:levelup/app/localization_delegates.dart';
 import 'package:levelup/domain/enums.dart';
 import 'package:levelup/l10n/app_localizations.dart';
 import 'package:levelup/theme/theme.dart';
@@ -19,12 +19,7 @@ Widget widgetHost(
   theme: buildTheme(brightness, accent),
   locale: locale,
   supportedLocales: AppLocalizations.supportedLocales,
-  localizationsDelegates: const [
-    AppLocalizations.delegate,
-    GlobalMaterialLocalizations.delegate,
-    GlobalWidgetsLocalizations.delegate,
-    GlobalCupertinoLocalizations.delegate,
-  ],
+  localizationsDelegates: appLocalizationsDelegates,
   builder: (context, home) => MediaQuery(
     data: MediaQuery.of(context).copyWith(
       disableAnimations: disableAnimations,
