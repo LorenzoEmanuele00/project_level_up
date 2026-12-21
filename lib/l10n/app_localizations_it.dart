@@ -512,4 +512,154 @@ class AppLocalizationsIt extends AppLocalizations {
 
     return 'Ti mancano ancora $missingString punti. Completa qualche habit e sali di livello.';
   }
+
+  @override
+  String get medalTierBronze => 'Bronzo';
+
+  @override
+  String get medalTierSilver => 'Argento';
+
+  @override
+  String get medalTierGold => 'Oro';
+
+  @override
+  String get medalTrackStreak => 'Streak';
+
+  @override
+  String get medalTrackTotal => 'Completamenti';
+
+  @override
+  String get medalTrackLevel => 'Livello';
+
+  @override
+  String get medalTrackReward => 'Ricompense';
+
+  @override
+  String medalValueStreak(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countString giorni',
+      one: '$countString giorno',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String medalValueTotal(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countString totali',
+      one: '$countString totale',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String medalValueLevel(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    return '$countString lvl';
+  }
+
+  @override
+  String medalValueReward(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countString riscattate',
+      one: '$countString riscattata',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String medalRemainingStreak(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Mancano $countString giorni',
+      one: 'Manca $countString giorno',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String medalRemainingTotal(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Mancano $countString completamenti',
+      one: 'Manca $countString completamento',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String medalRemainingLevel(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Mancano $countString livelli',
+      one: 'Manca $countString livello',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String medalRemainingReward(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Mancano $countString riscatti',
+      one: 'Manca $countString riscatto',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get medalMaxReached => 'Traguardo massimo raggiunto';
+
+  @override
+  String get medalNone => '—';
+
+  @override
+  String get medalStateLocked => 'bloccata';
+
+  @override
+  String get medalsTitle => 'Medaglie';
+
+  @override
+  String get medalsSeeAll => 'Vedi tutte →';
 }

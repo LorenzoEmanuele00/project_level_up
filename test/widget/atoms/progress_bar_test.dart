@@ -39,6 +39,7 @@ Finder get _fillBox =>
     find.descendant(of: _fill, matching: find.byType(DecoratedBox));
 
 void main() {
+  _tintedBarTests();
   group('ProgressBar fill', () {
     testWidgets('width is value times the available width', (tester) async {
       await tester.pumpWidget(_bar(const ProgressBar.quest(value: .25)));
@@ -191,5 +192,35 @@ void main() {
         expect(_decoration(tester, _fillBox).color, colors.accent);
       });
     }
+  });
+}
+
+void _tintedBarTests() {
+  testWidgets('tinted bar fills with the given gradient on an elev track', (
+    tester,
+  ) async {
+    const from = Color(0xFFD3D7DE);
+    const to = Color(0xFFB7BCC5);
+    await tester.pumpWidget(
+      _bar(const ProgressBar.tinted(value: .5, fillColors: [from, to])),
+    );
+    await tester.pumpAndSettle();
+
+    final fill = _decoration(tester, _fillBox);
+    expect((fill.gradient! as LinearGradient).colors, [from, to]);
+    expect(_decoration(tester, _track).color, isNotNull);
+    expect(_fillWidth(tester), closeTo(_width * .5, .01));
+  });
+
+  testWidgets('tinted bar with one colour fills flat', (tester) async {
+    const gold = Color(0xFFD3A24A);
+    await tester.pumpWidget(
+      _bar(const ProgressBar.tinted(value: 1, fillColors: [gold])),
+    );
+    await tester.pumpAndSettle();
+
+    final fill = _decoration(tester, _fillBox);
+    expect(fill.color, gold);
+    expect(fill.gradient, isNull);
   });
 }

@@ -871,6 +871,126 @@ abstract class AppLocalizations {
   /// In it, this message translates to:
   /// **'Ti mancano ancora {missing} punti. Completa qualche habit e sali di livello.'**
   String insufficientPointsBody(int missing);
+
+  /// Nome del tier bronzo di una medaglia.
+  ///
+  /// In it, this message translates to:
+  /// **'Bronzo'**
+  String get medalTierBronze;
+
+  /// Nome del tier argento di una medaglia.
+  ///
+  /// In it, this message translates to:
+  /// **'Argento'**
+  String get medalTierSilver;
+
+  /// Nome del tier oro di una medaglia.
+  ///
+  /// In it, this message translates to:
+  /// **'Oro'**
+  String get medalTierGold;
+
+  /// Nome della traccia medaglie sul record di streak.
+  ///
+  /// In it, this message translates to:
+  /// **'Streak'**
+  String get medalTrackStreak;
+
+  /// Nome della traccia medaglie sui completamenti totali.
+  ///
+  /// In it, this message translates to:
+  /// **'Completamenti'**
+  String get medalTrackTotal;
+
+  /// Nome della traccia medaglie sul livello dell'eroe.
+  ///
+  /// In it, this message translates to:
+  /// **'Livello'**
+  String get medalTrackLevel;
+
+  /// Nome della traccia medaglie sulle reward riscattate.
+  ///
+  /// In it, this message translates to:
+  /// **'Ricompense'**
+  String get medalTrackReward;
+
+  /// Valore corrente della traccia streak, con unità.
+  ///
+  /// In it, this message translates to:
+  /// **'{count, plural, one{{count} giorno} other{{count} giorni}}'**
+  String medalValueStreak(int count);
+
+  /// Valore corrente della traccia completamenti, con unità.
+  ///
+  /// In it, this message translates to:
+  /// **'{count, plural, one{{count} totale} other{{count} totali}}'**
+  String medalValueTotal(int count);
+
+  /// Valore corrente della traccia livello, con unità.
+  ///
+  /// In it, this message translates to:
+  /// **'{count} lvl'**
+  String medalValueLevel(int count);
+
+  /// Valore corrente della traccia ricompense, con unità.
+  ///
+  /// In it, this message translates to:
+  /// **'{count, plural, one{{count} riscattata} other{{count} riscattate}}'**
+  String medalValueReward(int count);
+
+  /// Quanto manca al prossimo tier della traccia streak.
+  ///
+  /// In it, this message translates to:
+  /// **'{count, plural, one{Manca {count} giorno} other{Mancano {count} giorni}}'**
+  String medalRemainingStreak(int count);
+
+  /// Quanto manca al prossimo tier della traccia completamenti.
+  ///
+  /// In it, this message translates to:
+  /// **'{count, plural, one{Manca {count} completamento} other{Mancano {count} completamenti}}'**
+  String medalRemainingTotal(int count);
+
+  /// Quanto manca al prossimo tier della traccia livello.
+  ///
+  /// In it, this message translates to:
+  /// **'{count, plural, one{Manca {count} livello} other{Mancano {count} livelli}}'**
+  String medalRemainingLevel(int count);
+
+  /// Quanto manca al prossimo tier della traccia ricompense.
+  ///
+  /// In it, this message translates to:
+  /// **'{count, plural, one{Manca {count} riscatto} other{Mancano {count} riscatti}}'**
+  String medalRemainingReward(int count);
+
+  /// Testo della traccia medaglie quando l'oro è stato ottenuto.
+  ///
+  /// In it, this message translates to:
+  /// **'Traguardo massimo raggiunto'**
+  String get medalMaxReached;
+
+  /// Segnaposto della striscia medaglie quando una traccia non ha ancora nessun tier.
+  ///
+  /// In it, this message translates to:
+  /// **'—'**
+  String get medalNone;
+
+  /// Etichetta di una traccia medaglie senza ancora nessun tier, per l'accessibilità.
+  ///
+  /// In it, this message translates to:
+  /// **'bloccata'**
+  String get medalStateLocked;
+
+  /// Titolo della striscia delle medaglie.
+  ///
+  /// In it, this message translates to:
+  /// **'Medaglie'**
+  String get medalsTitle;
+
+  /// Link della striscia delle medaglie verso l'elenco completo.
+  ///
+  /// In it, this message translates to:
+  /// **'Vedi tutte →'**
+  String get medalsSeeAll;
 }
 
 class _AppLocalizationsDelegate

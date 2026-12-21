@@ -517,4 +517,154 @@ class AppLocalizationsEn extends AppLocalizations {
 
     return 'You still need $missingString points. Complete a few habits and level up.';
   }
+
+  @override
+  String get medalTierBronze => 'Bronze';
+
+  @override
+  String get medalTierSilver => 'Silver';
+
+  @override
+  String get medalTierGold => 'Gold';
+
+  @override
+  String get medalTrackStreak => 'Streak';
+
+  @override
+  String get medalTrackTotal => 'Completions';
+
+  @override
+  String get medalTrackLevel => 'Level';
+
+  @override
+  String get medalTrackReward => 'Rewards';
+
+  @override
+  String medalValueStreak(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countString days',
+      one: '$countString day',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String medalValueTotal(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countString total',
+      one: '$countString total',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String medalValueLevel(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    return '$countString lvl';
+  }
+
+  @override
+  String medalValueReward(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countString redeemed',
+      one: '$countString redeemed',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String medalRemainingStreak(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countString days to go',
+      one: '$countString day to go',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String medalRemainingTotal(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countString completions to go',
+      one: '$countString completion to go',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String medalRemainingLevel(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countString levels to go',
+      one: '$countString level to go',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String medalRemainingReward(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countString redemptions to go',
+      one: '$countString redemption to go',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get medalMaxReached => 'Top milestone reached';
+
+  @override
+  String get medalNone => '—';
+
+  @override
+  String get medalStateLocked => 'locked';
+
+  @override
+  String get medalsTitle => 'Medals';
+
+  @override
+  String get medalsSeeAll => 'See all →';
 }
