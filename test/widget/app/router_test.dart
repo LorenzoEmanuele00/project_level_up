@@ -13,6 +13,7 @@ import 'package:levelup/ui/screens/all_habits_sheet.dart';
 import 'package:levelup/ui/screens/coming_soon_sheet.dart';
 import 'package:levelup/ui/screens/habit_form_screen.dart';
 import 'package:levelup/ui/screens/home_screen.dart';
+import 'package:levelup/ui/screens/profile_sheet.dart';
 import 'package:levelup/ui/screens/reward_shop_sheet.dart';
 
 void main() {
@@ -40,6 +41,7 @@ void main() {
       unorderedEquals([
         '/',
         '/profile',
+        '/settings',
         '/rewards',
         '/rewards/new',
         '/rewards/:id/edit',
@@ -55,6 +57,7 @@ void main() {
     expect({
       AppRoutes.home,
       AppRoutes.profile,
+      AppRoutes.settings,
       AppRoutes.rewards,
       AppRoutes.rewardNew,
       AppRoutes.rewardEditPattern,
@@ -68,7 +71,7 @@ void main() {
   testWidgets('each placeholder route builds a coming soon sheet', (
     tester,
   ) async {
-    for (final path in ['/profile', '/mission']) {
+    for (final path in ['/mission']) {
       router().go(path);
       await tester.pumpWidget(
         UncontrolledProviderScope(
@@ -87,6 +90,27 @@ void main() {
       await tester.pumpWidget(const SizedBox());
     }
     expect(find.byType(HomeScreen), findsNothing);
+  });
+
+  testWidgets('the profile route builds the Profile', (tester) async {
+    router().go('/profile');
+    await tester.pumpWidget(
+      UncontrolledProviderScope(
+        container: container,
+        child: MaterialApp.router(
+          routerConfig: router(),
+          theme: buildTheme(Brightness.light, AccentKey.terracotta),
+          locale: const Locale('it'),
+          localizationsDelegates: appLocalizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.byType(ProfileSheet), findsOneWidget);
+    expect(find.byType(ComingSoonSheet), findsNothing);
+    await tester.pumpWidget(const SizedBox());
   });
 
   test('rewardEdit puts the encoded id in the edit path', () {

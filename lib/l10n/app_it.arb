@@ -141,10 +141,6 @@
   "@sheetClose": {
     "description": "Etichetta di accessibilità del pulsante che chiude uno sheet a tutta altezza."
   },
-  "comingSoonProfile": "Profilo",
-  "@comingSoonProfile": {
-    "description": "Nome della schermata segnaposto del profilo."
-  },
   "comingSoonMission": "Missione di oggi",
   "@comingSoonMission": {
     "description": "Nome della schermata segnaposto della missione."
@@ -788,5 +784,103 @@
   "medalsSeeAll": "Vedi tutte →",
   "@medalsSeeAll": {
     "description": "Link della striscia delle medaglie verso l'elenco completo."
+  },
+  "accentTerracotta": "Terra",
+  "@accentTerracotta": {
+    "description": "Nome dell'accento Terracotta nel selettore del Profilo."
+  },
+  "accentAmber": "Ambra",
+  "@accentAmber": {
+    "description": "Nome dell'accento Ambra nel selettore del Profilo."
+  },
+  "accentSage": "Salvia",
+  "@accentSage": {
+    "description": "Nome dell'accento Salvia nel selettore del Profilo."
+  },
+  "accentSlate": "Ardesia",
+  "@accentSlate": {
+    "description": "Nome dell'accento Ardesia nel selettore del Profilo."
+  },
+  "accentRose": "Rosa",
+  "@accentRose": {
+    "description": "Nome dell'accento Rosa nel selettore del Profilo."
+  },
+  "profileTitle": "Profilo",
+  "@profileTitle": {
+    "description": "Titolo della schermata Profilo."
+  },
+  "profileExpLine": "{exp} / {total} EXP · {missing} al livello {next}",
+  "@profileExpLine": {
+    "description": "Riga sotto il nome nel Profilo: EXP del livello corrente e quanti ne mancano al prossimo.",
+    "placeholders": {
+      "exp": {"type": "int"},
+      "total": {"type": "int"},
+      "missing": {"type": "int"},
+      "next": {"type": "int"}
+    }
+  },
+  "profileStatTotal": "Completamenti totali",
+  "@profileStatTotal": {
+    "description": "Etichetta della StatCard con tutti i completamenti mai fatti."
+  },
+  "profileStatBestStreak": "Streak più lunga",
+  "@profileStatBestStreak": {
+    "description": "Etichetta della StatCard con il record di streak."
+  },
+  "profileStatActiveHabits": "Habit attive",
+  "@profileStatActiveHabits": {
+    "description": "Etichetta della StatCard con il numero di habit non archiviate."
+  },
+  "profileStatMedals": "Medaglie",
+  "@profileStatMedals": {
+    "description": "Etichetta della StatCard con il numero di medaglie ottenute (ogni tier raggiunto conta una)."
+  },
+  "profileAccentTitle": "Accento",
+  "@profileAccentTitle": {
+    "description": "Titolo della sezione con i cinque colori d'accento."
+  },
+  "profileThemeDark": "Tema scuro",
+  "@profileThemeDark": {
+    "description": "Riga con l'interruttore del tema scuro (Profilo e Impostazioni)."
+  },
+  "profileOpenSettings": "Apri le impostazioni",
+  "@profileOpenSettings": {
+    "description": "Etichetta di accessibilità dell'ingranaggio del Profilo."
+  },
+  "settingsTitle": "Impostazioni",
+  "@settingsTitle": {
+    "description": "Titolo della schermata Impostazioni."
+  },
+  "settingsSyncLabel": "Sync cloud",
+  "@settingsSyncLabel": {
+    "description": "Riga delle Impostazioni con lo stato della sincronizzazione cloud."
+  },
+  "settingsSyncOff": "Non attivo",
+  "@settingsSyncOff": {
+    "description": "Stato della sincronizzazione cloud finché non esiste (segnaposto fino a PLU-24)."
+  },
+  "settingsRemindersLabel": "Notifiche promemoria",
+  "@settingsRemindersLabel": {
+    "description": "Riga delle Impostazioni con gli orari dei promemoria."
+  },
+  "settingsRemindersValue": "08:00, 20:00",
+  "@settingsRemindersValue": {
+    "description": "Orari dei promemoria mostrati nelle Impostazioni (segnaposto fino a PLU-23)."
+  },
+  "creditsTitle": "Crediti",
+  "@creditsTitle": {
+    "description": "Titolo della sezione Crediti nelle Impostazioni."
+  },
+  "creditsIcons": "Icone: Streamline (https://github.com/webalys-hq/streamline-vectors), licenza CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).",
+  "@creditsIcons": {
+    "description": "Attribuzione richiesta dalla licenza CC BY 4.0 delle icone Streamline."
+  },
+  "creditsFont": "Font: Space Mono, licenza SIL Open Font License 1.1 (https://openfontlicense.org).",
+  "@creditsFont": {
+    "description": "Attribuzione del font Space Mono."
+  },
+  "creditsLicenses": "Licenze open source",
+  "@creditsLicenses": {
+    "description": "Riga che apre la pagina con le licenze dei pacchetti usati."
   }
 }

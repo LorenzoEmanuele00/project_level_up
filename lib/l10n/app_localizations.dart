@@ -236,12 +236,6 @@ abstract class AppLocalizations {
   /// **'Chiudi'**
   String get sheetClose;
 
-  /// Nome della schermata segnaposto del profilo.
-  ///
-  /// In it, this message translates to:
-  /// **'Profilo'**
-  String get comingSoonProfile;
-
   /// Nome della schermata segnaposto della missione.
   ///
   /// In it, this message translates to:
@@ -991,6 +985,144 @@ abstract class AppLocalizations {
   /// In it, this message translates to:
   /// **'Vedi tutte →'**
   String get medalsSeeAll;
+
+  /// Nome dell'accento Terracotta nel selettore del Profilo.
+  ///
+  /// In it, this message translates to:
+  /// **'Terra'**
+  String get accentTerracotta;
+
+  /// Nome dell'accento Ambra nel selettore del Profilo.
+  ///
+  /// In it, this message translates to:
+  /// **'Ambra'**
+  String get accentAmber;
+
+  /// Nome dell'accento Salvia nel selettore del Profilo.
+  ///
+  /// In it, this message translates to:
+  /// **'Salvia'**
+  String get accentSage;
+
+  /// Nome dell'accento Ardesia nel selettore del Profilo.
+  ///
+  /// In it, this message translates to:
+  /// **'Ardesia'**
+  String get accentSlate;
+
+  /// Nome dell'accento Rosa nel selettore del Profilo.
+  ///
+  /// In it, this message translates to:
+  /// **'Rosa'**
+  String get accentRose;
+
+  /// Titolo della schermata Profilo.
+  ///
+  /// In it, this message translates to:
+  /// **'Profilo'**
+  String get profileTitle;
+
+  /// Riga sotto il nome nel Profilo: EXP del livello corrente e quanti ne mancano al prossimo.
+  ///
+  /// In it, this message translates to:
+  /// **'{exp} / {total} EXP · {missing} al livello {next}'**
+  String profileExpLine(int exp, int total, int missing, int next);
+
+  /// Etichetta della StatCard con tutti i completamenti mai fatti.
+  ///
+  /// In it, this message translates to:
+  /// **'Completamenti totali'**
+  String get profileStatTotal;
+
+  /// Etichetta della StatCard con il record di streak.
+  ///
+  /// In it, this message translates to:
+  /// **'Streak più lunga'**
+  String get profileStatBestStreak;
+
+  /// Etichetta della StatCard con il numero di habit non archiviate.
+  ///
+  /// In it, this message translates to:
+  /// **'Habit attive'**
+  String get profileStatActiveHabits;
+
+  /// Etichetta della StatCard con il numero di medaglie ottenute (ogni tier raggiunto conta una).
+  ///
+  /// In it, this message translates to:
+  /// **'Medaglie'**
+  String get profileStatMedals;
+
+  /// Titolo della sezione con i cinque colori d'accento.
+  ///
+  /// In it, this message translates to:
+  /// **'Accento'**
+  String get profileAccentTitle;
+
+  /// Riga con l'interruttore del tema scuro (Profilo e Impostazioni).
+  ///
+  /// In it, this message translates to:
+  /// **'Tema scuro'**
+  String get profileThemeDark;
+
+  /// Etichetta di accessibilità dell'ingranaggio del Profilo.
+  ///
+  /// In it, this message translates to:
+  /// **'Apri le impostazioni'**
+  String get profileOpenSettings;
+
+  /// Titolo della schermata Impostazioni.
+  ///
+  /// In it, this message translates to:
+  /// **'Impostazioni'**
+  String get settingsTitle;
+
+  /// Riga delle Impostazioni con lo stato della sincronizzazione cloud.
+  ///
+  /// In it, this message translates to:
+  /// **'Sync cloud'**
+  String get settingsSyncLabel;
+
+  /// Stato della sincronizzazione cloud finché non esiste (segnaposto fino a PLU-24).
+  ///
+  /// In it, this message translates to:
+  /// **'Non attivo'**
+  String get settingsSyncOff;
+
+  /// Riga delle Impostazioni con gli orari dei promemoria.
+  ///
+  /// In it, this message translates to:
+  /// **'Notifiche promemoria'**
+  String get settingsRemindersLabel;
+
+  /// Orari dei promemoria mostrati nelle Impostazioni (segnaposto fino a PLU-23).
+  ///
+  /// In it, this message translates to:
+  /// **'08:00, 20:00'**
+  String get settingsRemindersValue;
+
+  /// Titolo della sezione Crediti nelle Impostazioni.
+  ///
+  /// In it, this message translates to:
+  /// **'Crediti'**
+  String get creditsTitle;
+
+  /// Attribuzione richiesta dalla licenza CC BY 4.0 delle icone Streamline.
+  ///
+  /// In it, this message translates to:
+  /// **'Icone: Streamline (https://github.com/webalys-hq/streamline-vectors), licenza CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).'**
+  String get creditsIcons;
+
+  /// Attribuzione del font Space Mono.
+  ///
+  /// In it, this message translates to:
+  /// **'Font: Space Mono, licenza SIL Open Font License 1.1 (https://openfontlicense.org).'**
+  String get creditsFont;
+
+  /// Riga che apre la pagina con le licenze dei pacchetti usati.
+  ///
+  /// In it, this message translates to:
+  /// **'Licenze open source'**
+  String get creditsLicenses;
 }
 
 class _AppLocalizationsDelegate
