@@ -216,11 +216,19 @@ void main() {
 
       Future<void> settle() => Future<void>.delayed(Duration.zero);
 
+      /// Finishes the oldest save not finished yet (saves start in order,
+      /// each after the previous one), with [error] if given.
+      Future<void> finishNext({Object? error}) async {
+        await settle();
+        final gate = repo.calls.firstWhere((c) => !c.isCompleted);
+        error == null ? gate.complete() : gate.completeError(error);
+      }
+
       test('an earlier failure does not undo a later save', () async {
         final first = notifier().setAccent(AccentKey.rose);
         final second = notifier().setBrightness(Brightness.dark);
-        repo.calls[0].completeError(StateError('first fails'));
-        repo.calls[1].complete();
+        await finishNext(error: StateError('first fails'));
+        await finishNext();
         await Future.wait([first, second]);
         await settle();
 
@@ -230,11 +238,35 @@ void main() {
         expect(reported, hasLength(1));
       });
 
+      test(
+        'saves finishing in reverse order leave the latest choice',
+        () async {
+          final first = notifier().setAccent(AccentKey.rose);
+          final second = notifier().setBrightness(Brightness.dark);
+
+          // Always finish the most recent pending save first.
+          for (var round = 0; round < 5; round++) {
+            await settle();
+            final pending = repo.calls.where((c) => !c.isCompleted);
+            if (pending.isEmpty) break;
+            pending.last.complete();
+          }
+          await Future.wait([first, second]);
+          await settle();
+
+          final saved = (await repo.watchHero().first)!;
+          expect((saved.accent, saved.theme), (AccentKey.rose, ThemeKey.dark));
+          final settings = container.read(themeSettingsProvider);
+          expect(settings.accent, AccentKey.rose);
+          expect(settings.brightness, Brightness.dark);
+        },
+      );
+
       test('when both fail the saved values come back', () async {
         final first = notifier().setAccent(AccentKey.rose);
         final second = notifier().setBrightness(Brightness.dark);
-        repo.calls[0].completeError(StateError('first fails'));
-        repo.calls[1].completeError(StateError('second fails'));
+        await finishNext(error: StateError('first fails'));
+        await finishNext(error: StateError('second fails'));
         await Future.wait([first, second]);
         await settle();
 
@@ -260,7 +292,7 @@ void main() {
 
         expect(container.read(themeSettingsProvider).accent, AccentKey.rose);
 
-        repo.calls[0].complete();
+        await finishNext();
         await saving;
         await settle();
         expect(container.read(themeSettingsProvider).accent, AccentKey.rose);
@@ -270,9 +302,10 @@ void main() {
         'a save that fails after the container is gone is reported',
         () async {
           final saving = notifier().setAccent(AccentKey.rose);
+          await settle();
           container.dispose();
 
-          repo.calls[0].completeError(StateError('late failure'));
+          repo.calls.single.completeError(StateError('late failure'));
           await saving;
 
           expect(reported, hasLength(1));

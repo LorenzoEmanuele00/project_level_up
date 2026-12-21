@@ -51,8 +51,8 @@ class ThemeSettings {
 /// and is then saved; if the latest save fails the values saved on the hero
 /// come back and the error is reported.
 ///
-/// Changes may overlap: every save carries the whole settings, so only the
-/// latest one decides what stays. While a save is pending the choice is
+/// Changes may overlap: every save carries the whole settings and saves run
+/// in order, so only the latest one decides what stays. While a save is pending the choice is
 /// kept even if the hero changes for other reasons (e.g. EXP gained).
 ///
 /// With no hero (only before the first launch completes) a change lives in
@@ -63,6 +63,11 @@ class ThemeSettingsNotifier extends Notifier<ThemeSettings> {
 
   /// Counts the changes, to tell the latest one.
   int _latest = 0;
+
+  /// The end of the writes started so far. Writes run one after the other,
+  /// so the last one started is also the last one applied: each carries the
+  /// whole settings and an older one finishing late must not overwrite it.
+  Future<void> _writes = Future.value();
 
   @override
   ThemeSettings build() {
@@ -86,14 +91,18 @@ class ThemeSettingsNotifier extends Notifier<ThemeSettings> {
     _unsaved = next;
     final repository = ref.read(gameRepositoryProvider);
     final now = ref.read(clockProvider)();
-    var failed = false;
-    try {
-      await repository.updateHeroAppearance(
+    final write = _writes.then(
+      (_) => repository.updateHeroAppearance(
         heroId: hero.id,
         accent: next.accent,
         theme: next.themeKey,
         now: now,
-      );
+      ),
+    );
+    _writes = write.then<void>((_) {}, onError: (Object _) {});
+    var failed = false;
+    try {
+      await write;
     } on Object catch (error, stackTrace) {
       failed = true;
       _report(error, stackTrace);
