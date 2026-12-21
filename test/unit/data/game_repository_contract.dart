@@ -81,6 +81,70 @@ void runGameRepositoryContract(Future<GameRepository> Function() create) {
 
       expect((await updated)?.exp, 20);
     });
+
+    group('updateHeroAppearance', () {
+      test('changes accent and theme and streams the saved hero', () async {
+        final hero = await newHero();
+
+        final saved = await repo.updateHeroAppearance(
+          heroId: hero.id,
+          accent: AccentKey.rose,
+          theme: ThemeKey.dark,
+          now: _monday,
+        );
+
+        expect((saved.accent, saved.theme), (AccentKey.rose, ThemeKey.dark));
+        expect(await repo.watchHero().first, saved);
+      });
+
+      test('keeps the progress and the other fields', () async {
+        final hero = await newHero();
+        final habit = await newHabit(hero);
+        await complete(habit, _monday);
+        final before = (await repo.watchHero().first)!;
+
+        final saved = await repo.updateHeroAppearance(
+          heroId: hero.id,
+          accent: AccentKey.sage,
+          theme: ThemeKey.dark,
+          now: _monday,
+        );
+
+        expect(
+          saved,
+          before.copyWith(accent: AccentKey.sage, theme: ThemeKey.dark),
+        );
+      });
+
+      test('the stream follows the change', () async {
+        final hero = await newHero();
+        final changed = next(
+          repo.watchHero(),
+          (h) => h?.accent == AccentKey.amber,
+        );
+
+        await repo.updateHeroAppearance(
+          heroId: hero.id,
+          accent: AccentKey.amber,
+          theme: ThemeKey.light,
+          now: _monday,
+        );
+
+        expect((await changed)?.accent, AccentKey.amber);
+      });
+
+      test('fails for an unknown hero', () async {
+        expect(
+          repo.updateHeroAppearance(
+            heroId: 'missing',
+            accent: AccentKey.rose,
+            theme: ThemeKey.dark,
+            now: _monday,
+          ),
+          throwsA(isA<EntityNotFoundException>()),
+        );
+      });
+    });
   });
 
   group('habits', () {

@@ -164,6 +164,19 @@ class InMemoryGameRepository implements GameRepository {
     return hero;
   }
 
+  @override
+  Future<GameHero> updateHeroAppearance({
+    required String heroId,
+    required AccentKey accent,
+    required ThemeKey theme,
+    required DateTime now,
+  }) async {
+    final updated = _requireHero(heroId).copyWith(accent: accent, theme: theme);
+    _replaceHero(updated);
+    _notify();
+    return updated;
+  }
+
   GameHero _requireHero(String heroId) => _heroes
       .firstWhere(
         (h) => h.hero.id == heroId,

@@ -82,6 +82,17 @@ abstract interface class GameRepository {
     HeroClass? heroClass,
   });
 
+  /// Changes the accent and the theme of a hero and returns the saved hero.
+  ///
+  /// Level, EXP, reward points and every other field stay as they are.
+  /// Throws [EntityNotFoundException] for an unknown hero.
+  Future<GameHero> updateHeroAppearance({
+    required String heroId,
+    required AccentKey accent,
+    required ThemeKey theme,
+    required DateTime now,
+  });
+
   /// Creates a habit of [heroId] with an empty history and `createdAt: now`.
   /// Throws [EntityNotFoundException] for an unknown hero.
   Future<Habit> createHabit({

@@ -1,57 +1,284 @@
-import 'package:material_ui/material_ui.dart';
+import 'dart:async';
+
+import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:levelup/data/in_memory_game_repository.dart';
 import 'package:levelup/domain/enums.dart';
+import 'package:levelup/domain/models.dart';
+import 'package:levelup/state/game_providers.dart';
 import 'package:levelup/state/theme_settings.dart';
+import 'package:material_ui/material_ui.dart';
 
-ProviderContainer _container() {
-  final container = ProviderContainer();
+final _now = DateTime(2026, 12, 21, 9);
+
+class _FailingRepository extends InMemoryGameRepository {
+  @override
+  Future<GameHero> updateHeroAppearance({
+    required String heroId,
+    required AccentKey accent,
+    required ThemeKey theme,
+    required DateTime now,
+  }) => Future.error(StateError('disk full'));
+}
+
+/// Saves wait for the test: each call is a [Completer] to finish by hand,
+/// with success or with an error.
+class _ManualRepository extends InMemoryGameRepository {
+  final calls = <Completer<void>>[];
+
+  @override
+  Future<GameHero> updateHeroAppearance({
+    required String heroId,
+    required AccentKey accent,
+    required ThemeKey theme,
+    required DateTime now,
+  }) async {
+    final gate = Completer<void>();
+    calls.add(gate);
+    await gate.future;
+    return super.updateHeroAppearance(
+      heroId: heroId,
+      accent: accent,
+      theme: theme,
+      now: now,
+    );
+  }
+}
+
+ProviderContainer _container(InMemoryGameRepository repo) {
+  final container = ProviderContainer(
+    overrides: [
+      gameRepositoryProvider.overrideWithValue(repo),
+      clockProvider.overrideWithValue(() => _now),
+    ],
+  );
   addTearDown(container.dispose);
   return container;
 }
 
+Future<GameHero> _createHero(
+  InMemoryGameRepository repo, {
+  AccentKey accent = AccentKey.terracotta,
+  ThemeKey theme = ThemeKey.light,
+}) => repo.createHero(
+  avatarMode: AvatarMode.initial,
+  accent: accent,
+  theme: theme,
+  now: _now,
+);
+
+/// Reads the settings once the hero stream has been delivered.
+Future<ThemeSettings> _settings(ProviderContainer container) async {
+  container.listen(themeSettingsProvider, (_, _) {});
+  await container.read(heroProvider.future);
+  return container.read(themeSettingsProvider);
+}
+
 void main() {
   group('themeSettingsProvider', () {
-    test('starts with the light theme and the terracotta accent', () {
-      final container = _container();
+    test('starts light and terracotta while there is no hero', () async {
+      final container = _container(InMemoryGameRepository());
 
-      final settings = container.read(themeSettingsProvider);
+      final settings = await _settings(container);
 
       expect(settings.brightness, Brightness.light);
       expect(settings.accent, AccentKey.terracotta);
     });
 
-    test('setAccent updates only the accent', () {
-      final container = _container();
+    test('restores accent and theme saved on the hero', () async {
+      final repo = InMemoryGameRepository();
+      await _createHero(repo, accent: AccentKey.sage, theme: ThemeKey.dark);
+      final container = _container(repo);
 
-      container.read(themeSettingsProvider.notifier).setAccent(AccentKey.rose);
+      final settings = await _settings(container);
+
+      expect(settings.accent, AccentKey.sage);
+      expect(settings.brightness, Brightness.dark);
+    });
+
+    test('setAccent updates only the accent and saves it', () async {
+      final repo = InMemoryGameRepository();
+      final hero = await _createHero(repo);
+      final container = _container(repo);
+      await _settings(container);
+
+      await container
+          .read(themeSettingsProvider.notifier)
+          .setAccent(AccentKey.rose);
 
       final settings = container.read(themeSettingsProvider);
       expect(settings.accent, AccentKey.rose);
       expect(settings.brightness, Brightness.light);
+      final saved = (await repo.watchHero().first)!;
+      expect(
+        (saved.id, saved.accent, saved.theme),
+        (hero.id, AccentKey.rose, ThemeKey.light),
+      );
     });
 
-    test('setBrightness updates only the brightness', () {
-      final container = _container();
+    test('setBrightness updates only the brightness and saves it', () async {
+      final repo = InMemoryGameRepository();
+      await _createHero(repo, accent: AccentKey.amber);
+      final container = _container(repo);
+      await _settings(container);
 
-      container
+      await container
           .read(themeSettingsProvider.notifier)
           .setBrightness(Brightness.dark);
 
       final settings = container.read(themeSettingsProvider);
       expect(settings.brightness, Brightness.dark);
-      expect(settings.accent, AccentKey.terracotta);
+      expect(settings.accent, AccentKey.amber);
+      final saved = (await repo.watchHero().first)!;
+      expect((saved.accent, saved.theme), (AccentKey.amber, ThemeKey.dark));
     });
 
-    test('updates produce a new immutable value', () {
-      final container = _container();
-      final before = container.read(themeSettingsProvider);
+    test('a new container restores what the previous one saved', () async {
+      final repo = InMemoryGameRepository();
+      await _createHero(repo);
+      final first = _container(repo);
+      await _settings(first);
+      final notifier = first.read(themeSettingsProvider.notifier);
+      await notifier.setAccent(AccentKey.slate);
+      await notifier.setBrightness(Brightness.dark);
 
-      container.read(themeSettingsProvider.notifier).setAccent(AccentKey.amber);
+      final second = await _settings(_container(repo));
+
+      expect(second.accent, AccentKey.slate);
+      expect(second.brightness, Brightness.dark);
+    });
+
+    test('without a hero it changes the value in memory only', () async {
+      final container = _container(InMemoryGameRepository());
+      await _settings(container);
+
+      await container
+          .read(themeSettingsProvider.notifier)
+          .setAccent(AccentKey.rose);
+
+      expect(container.read(themeSettingsProvider).accent, AccentKey.rose);
+    });
+
+    test('updates produce a new immutable value', () async {
+      final container = _container(InMemoryGameRepository());
+      final before = await _settings(container);
+
+      await container
+          .read(themeSettingsProvider.notifier)
+          .setAccent(AccentKey.amber);
 
       final after = container.read(themeSettingsProvider);
       expect(after, isNot(same(before)));
       expect(before.accent, AccentKey.terracotta);
+    });
+
+    test('goes back to the previous value when saving fails', () async {
+      final repo = _FailingRepository();
+      await _createHero(repo);
+      final container = _container(repo);
+      await _settings(container);
+      final reported = <FlutterErrorDetails>[];
+      final previous = FlutterError.onError;
+      FlutterError.onError = reported.add;
+      addTearDown(() => FlutterError.onError = previous);
+
+      await container
+          .read(themeSettingsProvider.notifier)
+          .setAccent(AccentKey.rose);
+
+      expect(
+        container.read(themeSettingsProvider).accent,
+        AccentKey.terracotta,
+      );
+      expect(reported, hasLength(1));
+      expect(reported.single.exception, isA<StateError>());
+    });
+
+    group('overlapping saves', () {
+      late _ManualRepository repo;
+      late ProviderContainer container;
+      late List<FlutterErrorDetails> reported;
+
+      setUp(() async {
+        repo = _ManualRepository();
+        await _createHero(repo);
+        container = _container(repo);
+        await _settings(container);
+        reported = [];
+        final previous = FlutterError.onError;
+        FlutterError.onError = reported.add;
+        addTearDown(() => FlutterError.onError = previous);
+      });
+
+      ThemeSettingsNotifier notifier() =>
+          container.read(themeSettingsProvider.notifier);
+
+      Future<void> settle() => Future<void>.delayed(Duration.zero);
+
+      test('an earlier failure does not undo a later save', () async {
+        final first = notifier().setAccent(AccentKey.rose);
+        final second = notifier().setBrightness(Brightness.dark);
+        repo.calls[0].completeError(StateError('first fails'));
+        repo.calls[1].complete();
+        await Future.wait([first, second]);
+        await settle();
+
+        final settings = container.read(themeSettingsProvider);
+        expect(settings.accent, AccentKey.rose);
+        expect(settings.brightness, Brightness.dark);
+        expect(reported, hasLength(1));
+      });
+
+      test('when both fail the saved values come back', () async {
+        final first = notifier().setAccent(AccentKey.rose);
+        final second = notifier().setBrightness(Brightness.dark);
+        repo.calls[0].completeError(StateError('first fails'));
+        repo.calls[1].completeError(StateError('second fails'));
+        await Future.wait([first, second]);
+        await settle();
+
+        final settings = container.read(themeSettingsProvider);
+        expect(settings.accent, AccentKey.terracotta);
+        expect(settings.brightness, Brightness.light);
+        expect(reported, hasLength(2));
+      });
+
+      test('a hero change during a save does not undo the choice', () async {
+        final saving = notifier().setAccent(AccentKey.rose);
+        final habit = await repo.createHabit(
+          heroId: (await repo.watchHero().first)!.id,
+          name: 'Read',
+          icon: 'book',
+          difficulty: Difficulty.easy,
+          frequency: Frequency.daily,
+          hue: HabitHue.teal,
+          now: _now,
+        );
+        await repo.completeHabit(habit.id, _now);
+        await settle();
+
+        expect(container.read(themeSettingsProvider).accent, AccentKey.rose);
+
+        repo.calls[0].complete();
+        await saving;
+        await settle();
+        expect(container.read(themeSettingsProvider).accent, AccentKey.rose);
+      });
+
+      test(
+        'a save that fails after the container is gone is reported',
+        () async {
+          final saving = notifier().setAccent(AccentKey.rose);
+          container.dispose();
+
+          repo.calls[0].completeError(StateError('late failure'));
+          await saving;
+
+          expect(reported, hasLength(1));
+          expect(reported.single.exception, isA<StateError>());
+        },
+      );
     });
 
     test('ThemeSettings has value equality', () {

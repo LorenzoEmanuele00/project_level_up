@@ -5,6 +5,7 @@ import 'package:levelup/data/in_memory_game_repository.dart';
 import 'package:levelup/domain/enums.dart';
 import 'package:levelup/domain/models.dart';
 import 'package:levelup/state/game_providers.dart';
+import 'package:levelup/state/theme_settings.dart';
 
 class _BrokenRepository extends InMemoryGameRepository {
   @override
@@ -40,6 +41,25 @@ Future<Habit> _habitWithExpiredStreak(InMemoryGameRepository repo) async {
 }
 
 void main() {
+  test('the saved accent and theme are ready before the first frame', () async {
+    final repo = InMemoryGameRepository();
+    await repo.createHero(
+      avatarMode: AvatarMode.initial,
+      accent: AccentKey.rose,
+      theme: ThemeKey.dark,
+      now: DateTime(2026, 3, 2),
+    );
+
+    final container = await createAppContainer(
+      overrides: [gameRepositoryProvider.overrideWithValue(repo)],
+    );
+    addTearDown(container.dispose);
+
+    final settings = container.read(themeSettingsProvider);
+    expect(settings.accent, AccentKey.rose);
+    expect(settings.brightness, Brightness.dark);
+  });
+
   test('startup seeds the data and hands back a live container', () async {
     final repo = InMemoryGameRepository();
     var disposed = false;
