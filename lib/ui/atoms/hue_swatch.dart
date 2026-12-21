@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:levelup/domain/enums.dart';
 import 'package:levelup/theme/text.dart';
 import 'package:levelup/theme/theme.dart';

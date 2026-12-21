@@ -1,6 +1,6 @@
 import 'dart:ui' show ImageFilter;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:levelup/theme/overlay_colors.dart';
 import 'package:levelup/ui/l10n/l10n.dart';
 

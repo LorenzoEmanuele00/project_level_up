@@ -14,6 +14,10 @@ analyzer:
     - build/**
     - android/**
     - ios/**
+    # Generato da `flutter gen-l10n` (Flutter 3.50): emette ancora i delegate
+    # deprecati di flutter_localizations e non ha opzioni per evitarlo. Non si
+    # edita a mano; si toglie l'esclusione quando il generatore sarà aggiornato.
+    - lib/l10n/app_localizations.dart
 
 linter:
   # The lint rules applied to this project can be customized in the
