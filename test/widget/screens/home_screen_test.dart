@@ -18,6 +18,7 @@ import 'package:levelup/ui/overlays/level_up_overlay.dart';
 import 'package:levelup/ui/screens/all_habits_sheet.dart';
 import 'package:levelup/ui/screens/coming_soon_sheet.dart';
 import 'package:levelup/ui/screens/home_screen.dart';
+import 'package:levelup/ui/screens/profile_sheet.dart';
 import 'package:levelup/ui/screens/reward_shop_sheet.dart';
 
 final _now = DateTime(2026, 10, 29, 9);
@@ -380,7 +381,10 @@ void main() {
       final f = _fixture(tester);
       await f.seedHero();
       await f.pump();
-      await openAndExpect(tester, find.byType(Avatar), 'Profilo');
+      await tester.tap(find.byType(Avatar));
+      await tester.pumpAndSettle();
+      expect(find.byType(ProfileSheet), findsOneWidget);
+      expect(find.byType(ComingSoonSheet), findsNothing);
     });
 
     testWidgets('points pill opens the reward shop', (tester) async {
@@ -424,11 +428,11 @@ void main() {
       await tester.pump(const Duration(milliseconds: 50));
       await tester.tap(find.byType(Avatar), warnIfMissed: false);
       await tester.pumpAndSettle();
-      expect(find.byType(ComingSoonSheet), findsOneWidget);
+      expect(find.byType(ProfileSheet), findsOneWidget);
 
       await tester.tap(find.bySemanticsLabel('Chiudi'));
       await tester.pumpAndSettle();
-      expect(find.byType(ComingSoonSheet), findsNothing);
+      expect(find.byType(ProfileSheet), findsNothing);
       expect(find.byType(HomeScreen), findsOneWidget);
     });
 
@@ -455,7 +459,11 @@ void main() {
       final f = _fixture(tester);
       await f.seedHero();
       await f.pump();
-      await openAndExpect(tester, find.byType(Avatar), 'Profilo');
+      await openAndExpect(
+        tester,
+        find.byType(StatTile).first,
+        'Missione di oggi',
+      );
 
       await tester.tap(find.bySemanticsLabel('Chiudi'));
       await tester.pumpAndSettle();
@@ -468,7 +476,11 @@ void main() {
       final f = _fixture(tester);
       await f.seedHero();
       await f.pump(disableAnimations: true);
-      await openAndExpect(tester, find.byType(Avatar), 'Profilo');
+      await openAndExpect(
+        tester,
+        find.byType(StatTile).first,
+        'Missione di oggi',
+      );
     });
   });
 

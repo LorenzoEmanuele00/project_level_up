@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -7,13 +9,16 @@ import 'package:levelup/ui/screens/all_habits_sheet.dart';
 import 'package:levelup/ui/screens/coming_soon_sheet.dart';
 import 'package:levelup/ui/screens/habit_form_screen.dart';
 import 'package:levelup/ui/screens/home_screen.dart';
+import 'package:levelup/ui/screens/profile_sheet.dart';
 import 'package:levelup/ui/screens/reward_form_screen.dart';
 import 'package:levelup/ui/screens/reward_shop_sheet.dart';
+import 'package:levelup/ui/screens/settings_sheet.dart';
 
 /// Paths of the app routes.
 abstract final class AppRoutes {
   static const home = '/';
   static const profile = '/profile';
+  static const settings = '/settings';
   static const rewards = '/rewards';
   static const rewardNew = '/rewards/new';
 
@@ -62,7 +67,24 @@ final routerProvider = Provider<GoRouter>((ref) {
         path: AppRoutes.home,
         builder: (context, state) => const HomeScreen(),
       ),
-      _comingSoon(AppRoutes.profile, (c) => c.l10n.comingSoonProfile),
+      GoRoute(
+        path: AppRoutes.profile,
+        pageBuilder: (context, state) => risePage(
+          key: state.pageKey,
+          child: ProfileSheet(
+            onClose: () => _close(context),
+            onOpenSettings: () =>
+                unawaited(GoRouter.of(context).push(AppRoutes.settings)),
+          ),
+        ),
+      ),
+      GoRoute(
+        path: AppRoutes.settings,
+        pageBuilder: (context, state) => risePage(
+          key: state.pageKey,
+          child: SettingsSheet(onClose: () => _close(context)),
+        ),
+      ),
       GoRoute(
         path: AppRoutes.rewards,
         pageBuilder: (context, state) => risePage(

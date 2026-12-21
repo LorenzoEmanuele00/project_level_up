@@ -109,9 +109,6 @@ class AppLocalizationsIt extends AppLocalizations {
   String get sheetClose => 'Chiudi';
 
   @override
-  String get comingSoonProfile => 'Profilo';
-
-  @override
   String get comingSoonMission => 'Missione di oggi';
 
   @override
@@ -662,4 +659,77 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get medalsSeeAll => 'Vedi tutte →';
+
+  @override
+  String get accentTerracotta => 'Terra';
+
+  @override
+  String get accentAmber => 'Ambra';
+
+  @override
+  String get accentSage => 'Salvia';
+
+  @override
+  String get accentSlate => 'Ardesia';
+
+  @override
+  String get accentRose => 'Rosa';
+
+  @override
+  String get profileTitle => 'Profilo';
+
+  @override
+  String profileExpLine(int exp, int total, int missing, int next) {
+    return '$exp / $total EXP · $missing al livello $next';
+  }
+
+  @override
+  String get profileStatTotal => 'Completamenti totali';
+
+  @override
+  String get profileStatBestStreak => 'Streak più lunga';
+
+  @override
+  String get profileStatActiveHabits => 'Habit attive';
+
+  @override
+  String get profileStatMedals => 'Medaglie';
+
+  @override
+  String get profileAccentTitle => 'Accento';
+
+  @override
+  String get profileThemeDark => 'Tema scuro';
+
+  @override
+  String get profileOpenSettings => 'Apri le impostazioni';
+
+  @override
+  String get settingsTitle => 'Impostazioni';
+
+  @override
+  String get settingsSyncLabel => 'Sync cloud';
+
+  @override
+  String get settingsSyncOff => 'Non attivo';
+
+  @override
+  String get settingsRemindersLabel => 'Notifiche promemoria';
+
+  @override
+  String get settingsRemindersValue => '08:00, 20:00';
+
+  @override
+  String get creditsTitle => 'Crediti';
+
+  @override
+  String get creditsIcons =>
+      'Icone: Streamline (https://github.com/webalys-hq/streamline-vectors), licenza CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).';
+
+  @override
+  String get creditsFont =>
+      'Font: Space Mono, licenza SIL Open Font License 1.1 (https://openfontlicense.org).';
+
+  @override
+  String get creditsLicenses => 'Licenze open source';
 }

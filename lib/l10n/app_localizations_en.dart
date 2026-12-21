@@ -109,9 +109,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get sheetClose => 'Close';
 
   @override
-  String get comingSoonProfile => 'Profile';
-
-  @override
   String get comingSoonMission => 'Today\'s mission';
 
   @override
@@ -667,4 +664,77 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get medalsSeeAll => 'See all →';
+
+  @override
+  String get accentTerracotta => 'Terracotta';
+
+  @override
+  String get accentAmber => 'Amber';
+
+  @override
+  String get accentSage => 'Sage';
+
+  @override
+  String get accentSlate => 'Slate';
+
+  @override
+  String get accentRose => 'Rose';
+
+  @override
+  String get profileTitle => 'Profile';
+
+  @override
+  String profileExpLine(int exp, int total, int missing, int next) {
+    return '$exp / $total EXP · $missing to level $next';
+  }
+
+  @override
+  String get profileStatTotal => 'Total completions';
+
+  @override
+  String get profileStatBestStreak => 'Longest streak';
+
+  @override
+  String get profileStatActiveHabits => 'Active habits';
+
+  @override
+  String get profileStatMedals => 'Medals';
+
+  @override
+  String get profileAccentTitle => 'Accent';
+
+  @override
+  String get profileThemeDark => 'Dark theme';
+
+  @override
+  String get profileOpenSettings => 'Open settings';
+
+  @override
+  String get settingsTitle => 'Settings';
+
+  @override
+  String get settingsSyncLabel => 'Cloud sync';
+
+  @override
+  String get settingsSyncOff => 'Not active';
+
+  @override
+  String get settingsRemindersLabel => 'Reminders';
+
+  @override
+  String get settingsRemindersValue => '08:00, 20:00';
+
+  @override
+  String get creditsTitle => 'Credits';
+
+  @override
+  String get creditsIcons =>
+      'Icons: Streamline (https://github.com/webalys-hq/streamline-vectors), CC BY 4.0 license (https://creativecommons.org/licenses/by/4.0/).';
+
+  @override
+  String get creditsFont =>
+      'Font: Space Mono, SIL Open Font License 1.1 (https://openfontlicense.org).';
+
+  @override
+  String get creditsLicenses => 'Open source licences';
 }

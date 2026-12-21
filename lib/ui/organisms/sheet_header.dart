@@ -19,6 +19,7 @@ class SheetHeader extends StatelessWidget {
     required this.onClose,
     this.actionLabel,
     this.onAction,
+    this.actionIcon = _actionIcon,
     super.key,
   });
 
@@ -27,6 +28,9 @@ class SheetHeader extends StatelessWidget {
   final VoidCallback onClose;
   final String? actionLabel;
   final VoidCallback? onAction;
+
+  /// Icon key of the action; a plus by default.
+  final String actionIcon;
 
   @override
   Widget build(BuildContext context) {
@@ -56,7 +60,7 @@ class SheetHeader extends StatelessWidget {
           ),
           if (actionLabel != null && onAction != null)
             _IconButton(
-              icon: _actionIcon,
+              icon: actionIcon,
               color: colors.accent,
               label: actionLabel,
               onTap: onAction,

@@ -44,7 +44,6 @@ void main() {
   });
 
   test('coming soon sheets are named per section', () {
-    expect(it.comingSoonProfile, 'Profilo');
     expect(it.comingSoonMission, 'Missione di oggi');
     expect(it.comingSoonTitle, 'Prossimamente');
     expect(en.sheetClose, 'Close');

@@ -1,4 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:levelup/ui/atoms/app_icon.dart';
 import 'package:levelup/ui/organisms/sheet_header.dart';
 
 import '../../helpers/widget_host.dart';
@@ -30,6 +31,32 @@ void main() {
     );
 
     expect(find.bySemanticsLabel('Nuova'), findsNothing);
+  });
+
+  testWidgets('the action shows a plus unless another icon is given', (
+    tester,
+  ) async {
+    Future<void> pump({String? icon}) => tester.pumpWidget(
+      widgetHost(
+        SheetHeader(
+          title: 'Titolo',
+          closeLabel: 'Chiudi',
+          onClose: () {},
+          actionLabel: 'Azione',
+          onAction: () {},
+          actionIcon: icon ?? 'add',
+        ),
+      ),
+    );
+    Finder icon(String name) =>
+        find.byWidgetPredicate((w) => w is AppIcon && w.name == name);
+
+    await pump();
+    expect(icon('add'), findsOneWidget);
+
+    await pump(icon: 'cog');
+    expect(icon('cog'), findsOneWidget);
+    expect(icon('add'), findsNothing);
   });
 
   testWidgets('the action calls onAction', (tester) async {
