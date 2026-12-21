@@ -86,6 +86,9 @@ class InMemoryGameRepository implements GameRepository {
   );
 
   @override
+  Stream<int> watchCompletionCount() => _watch(() => _completions.length);
+
+  @override
   Stream<List<Redemption>> watchRedemptions() => _watch(
     () => [for (final stored in _redemptions) stored.redemption]
       ..sort((a, b) {

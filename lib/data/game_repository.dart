@@ -56,6 +56,10 @@ abstract interface class GameRepository {
   /// Completions of every habit in [from, to).
   Stream<List<Completion>> watchCompletionsBetween(DateTime from, DateTime to);
 
+  /// How many completions have ever been recorded, for every habit
+  /// (archived ones included).
+  Stream<int> watchCompletionCount();
+
   /// Completions of every habit made on the local calendar day of [day].
   Stream<List<Completion>> watchCompletionsOn(DateTime day);
 
