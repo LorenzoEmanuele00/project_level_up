@@ -85,6 +85,14 @@ class DriftGameRepository implements GameRepository {
   ).watch().map((rows) => rows.map(completionFromRow).toList());
 
   @override
+  Stream<int> watchCompletionCount() {
+    final count = _db.completions.id.count();
+    return (_db.selectOnly(
+      _db.completions,
+    )..addColumns([count])).map((row) => row.read(count) ?? 0).watchSingle();
+  }
+
+  @override
   Stream<List<Completion>> watchCompletionsOn(DateTime day) {
     final start = localDay(day);
     return watchCompletionsBetween(start, addLocalDays(start, 1));

@@ -536,6 +536,39 @@ void runGameRepositoryContract(Future<GameRepository> Function() create) {
       expect(last?.habit.streak, 4);
     }, skip: _hasDst ? false : _needsDst);
 
+    test('watchCompletionCount counts every completion ever made', () async {
+      final hero = await newHero();
+      final a = await newHabit(hero);
+      final b = await newHabit(hero);
+      expect(await repo.watchCompletionCount().first, 0);
+
+      await complete(a, _monday);
+      await complete(a, DateTime(2026, 3, 3, 9));
+      await complete(b, DateTime(2026, 4, 20, 9));
+
+      expect(await repo.watchCompletionCount().first, 3);
+    });
+
+    test('watchCompletionCount keeps the count of an archived habit', () async {
+      final hero = await newHero();
+      final habit = await newHabit(hero);
+      await complete(habit, _monday);
+
+      await repo.archiveHabit(habit.id, _monday);
+
+      expect(await repo.watchCompletionCount().first, 1);
+    });
+
+    test('the completion count updates when a habit is completed', () async {
+      final hero = await newHero();
+      final habit = await newHabit(hero);
+      final seen = next(repo.watchCompletionCount(), (n) => n == 1);
+
+      await complete(habit, _monday);
+
+      expect(await seen, 1);
+    });
+
     test('the today stream updates when a habit is completed', () async {
       final hero = await newHero();
       final habit = await newHabit(hero);

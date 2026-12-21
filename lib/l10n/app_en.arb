@@ -660,5 +660,133 @@
         "format": "decimalPattern"
       }
     }
+  },
+  "medalTierBronze": "Bronze",
+  "@medalTierBronze": {
+    "description": "Nome del tier bronzo di una medaglia."
+  },
+  "medalTierSilver": "Silver",
+  "@medalTierSilver": {
+    "description": "Nome del tier argento di una medaglia."
+  },
+  "medalTierGold": "Gold",
+  "@medalTierGold": {
+    "description": "Nome del tier oro di una medaglia."
+  },
+  "medalTrackStreak": "Streak",
+  "@medalTrackStreak": {
+    "description": "Nome della traccia medaglie sul record di streak."
+  },
+  "medalTrackTotal": "Completions",
+  "@medalTrackTotal": {
+    "description": "Nome della traccia medaglie sui completamenti totali."
+  },
+  "medalTrackLevel": "Level",
+  "@medalTrackLevel": {
+    "description": "Nome della traccia medaglie sul livello dell'eroe."
+  },
+  "medalTrackReward": "Rewards",
+  "@medalTrackReward": {
+    "description": "Nome della traccia medaglie sulle reward riscattate."
+  },
+  "medalValueStreak": "{count, plural, one{{count} day} other{{count} days}}",
+  "@medalValueStreak": {
+    "description": "Valore corrente della traccia streak, con unità.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "medalValueTotal": "{count, plural, one{{count} total} other{{count} total}}",
+  "@medalValueTotal": {
+    "description": "Valore corrente della traccia completamenti, con unità.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "medalValueLevel": "{count} lvl",
+  "@medalValueLevel": {
+    "description": "Valore corrente della traccia livello, con unità.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "medalValueReward": "{count, plural, one{{count} redeemed} other{{count} redeemed}}",
+  "@medalValueReward": {
+    "description": "Valore corrente della traccia ricompense, con unità.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "medalRemainingStreak": "{count, plural, one{{count} day to go} other{{count} days to go}}",
+  "@medalRemainingStreak": {
+    "description": "Quanto manca al prossimo tier della traccia streak.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "medalRemainingTotal": "{count, plural, one{{count} completion to go} other{{count} completions to go}}",
+  "@medalRemainingTotal": {
+    "description": "Quanto manca al prossimo tier della traccia completamenti.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "medalRemainingLevel": "{count, plural, one{{count} level to go} other{{count} levels to go}}",
+  "@medalRemainingLevel": {
+    "description": "Quanto manca al prossimo tier della traccia livello.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "medalRemainingReward": "{count, plural, one{{count} redemption to go} other{{count} redemptions to go}}",
+  "@medalRemainingReward": {
+    "description": "Quanto manca al prossimo tier della traccia ricompense.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "medalMaxReached": "Top milestone reached",
+  "@medalMaxReached": {
+    "description": "Testo della traccia medaglie quando l'oro è stato ottenuto."
+  },
+  "medalNone": "—",
+  "@medalNone": {
+    "description": "Segnaposto della striscia medaglie quando una traccia non ha ancora nessun tier."
+  },
+  "medalStateLocked": "locked",
+  "@medalStateLocked": {
+    "description": "Etichetta di una traccia medaglie senza ancora nessun tier, per l'accessibilità."
+  },
+  "medalsTitle": "Medals",
+  "@medalsTitle": {
+    "description": "Titolo della striscia delle medaglie."
+  },
+  "medalsSeeAll": "See all →",
+  "@medalsSeeAll": {
+    "description": "Link della striscia delle medaglie verso l'elenco completo."
   }
 }
