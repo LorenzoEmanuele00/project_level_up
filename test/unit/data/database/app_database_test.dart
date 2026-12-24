@@ -99,8 +99,17 @@ void main() {
     await db.into(db.completions).insert(_completion('c1', 'h1'));
   }
 
-  test('starts at schema version 1', () {
-    expect(db.schemaVersion, 1);
+  test('is at schema version 2', () {
+    expect(db.schemaVersion, 2);
+  });
+
+  test('keeps a single row of reminder settings', () async {
+    const insert =
+        'INSERT INTO reminder_settings (id, enabled, updated_at) VALUES ';
+    await db.customStatement('$insert(1, 1, 0)');
+
+    await expectLater(db.customStatement('$insert(2, 1, 0)'), _sqliteError);
+    await expectLater(db.customStatement('$insert(1, 0, 0)'), _sqliteError);
   });
 
   group('storage format', () {

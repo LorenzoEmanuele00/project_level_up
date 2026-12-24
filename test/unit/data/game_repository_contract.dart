@@ -48,6 +48,39 @@ void runGameRepositoryContract(Future<GameRepository> Function() create) {
     return result as Completed;
   }
 
+  group('reminder settings', () {
+    test('are disabled until saved', () async {
+      expect(await repo.watchReminderSettings().first, ReminderSettings.off);
+    });
+
+    test('keep the latest choice', () async {
+      await repo.updateReminderSettings(enabled: true, now: _monday);
+
+      expect(
+        await repo.watchReminderSettings().first,
+        const ReminderSettings(enabled: true),
+      );
+
+      await repo.updateReminderSettings(enabled: false, now: _monday);
+
+      expect(await repo.watchReminderSettings().first, ReminderSettings.off);
+    });
+
+    test('emit again after a change', () async {
+      final later = next(repo.watchReminderSettings(), (s) => s.enabled);
+
+      await repo.updateReminderSettings(enabled: true, now: _monday);
+
+      expect((await later).enabled, isTrue);
+    });
+
+    test('can be saved before there is a hero', () async {
+      await repo.updateReminderSettings(enabled: true, now: _monday);
+
+      expect(await repo.watchHero().first, isNull);
+    });
+  });
+
   group('createHeroWithHabits', () {
     const drafts = <NewHabit>[
       (

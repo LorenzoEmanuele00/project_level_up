@@ -31,6 +31,7 @@ class InMemoryGameRepository implements GameRepository {
   List<_StoredReward> _rewards = const [];
   List<_StoredRedemption> _redemptions = const [];
   List<Completion> _completions = const [];
+  ReminderSettings _reminderSettings = ReminderSettings.off;
 
   /// Closes the change controller. Streams already open stop updating; the
   /// repository itself keeps working.
@@ -84,6 +85,19 @@ class InMemoryGameRepository implements GameRepository {
         if (stored.redeemedAt == null) stored.reward,
     ]),
   );
+
+  @override
+  Stream<ReminderSettings> watchReminderSettings() =>
+      _watch(() => _reminderSettings);
+
+  @override
+  Future<void> updateReminderSettings({
+    required bool enabled,
+    required DateTime now,
+  }) async {
+    _reminderSettings = ReminderSettings(enabled: enabled);
+    _notify();
+  }
 
   @override
   Stream<int> watchCompletionCount() => _watch(() => _completions.length);
