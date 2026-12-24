@@ -770,4 +770,192 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get creditsLicenses => 'Licenze open source';
+
+  @override
+  String get registerBack => 'Indietro';
+
+  @override
+  String registerProgress(int step, int total) {
+    return 'Passo $step di $total';
+  }
+
+  @override
+  String get registerNext => 'Avanti';
+
+  @override
+  String get registerAlmostDone => 'Quasi fatto';
+
+  @override
+  String get registerNameEyebrow => 'Passo 1 · Il tuo eroe';
+
+  @override
+  String get registerNameTitle => 'Come ti chiami, eroe?';
+
+  @override
+  String get registerNameBody =>
+      'Il nome con cui salirai di livello. Facoltativo.';
+
+  @override
+  String get registerNameLabel => 'Nome eroe';
+
+  @override
+  String get registerNameHint => 'Il tuo nome eroe';
+
+  @override
+  String get registerLookEyebrow => 'Passo 2 · Aspetto';
+
+  @override
+  String get registerLookTitle => 'Dai un volto al tuo eroe';
+
+  @override
+  String get registerLookBody =>
+      'Iniziale o icona, e il colore del personaggio.';
+
+  @override
+  String get registerClassEyebrow => 'Passo 3 · Classe';
+
+  @override
+  String get registerClassTitle => 'Scegli la tua classe';
+
+  @override
+  String get registerClassBody =>
+      'Definisce lo stile e suggerisce le prime habit.';
+
+  @override
+  String get registerHabitsEyebrow => 'Passo 4 · Prime imprese';
+
+  @override
+  String get registerHabitsTitle => 'Le tue prime habit';
+
+  @override
+  String get registerHabitsBody => 'Attiva quelle che vuoi iniziare oggi.';
+
+  @override
+  String get registerAccountEyebrow => 'Passo 5 · Account';
+
+  @override
+  String get registerAccountTitle => 'Salva i tuoi progressi';
+
+  @override
+  String get registerAccountBody =>
+      'Per ora i progressi restano su questo telefono. Potrai creare un account più avanti.';
+
+  @override
+  String get registerSkip => 'Salta per ora';
+
+  @override
+  String get registerSaveError => 'Non è stato possibile salvare. Riprova.';
+
+  @override
+  String registerSelectedCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count selezionate',
+      one: '1 selezionata',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get starterHabitWorkout => 'Allenamento';
+
+  @override
+  String get starterHabitReading => 'Lettura 20 min';
+
+  @override
+  String get starterHabitMeditation => 'Meditazione';
+
+  @override
+  String get starterHabitCreative => 'Progetto creativo';
+
+  @override
+  String get starterHabitRun => 'Corsa';
+
+  @override
+  String get starterHabitWater => 'Bere acqua';
+
+  @override
+  String get starterHabitStudy => 'Studio 30 min';
+
+  @override
+  String get starterHabitSleep => 'Dormire presto';
+
+  @override
+  String get registerAvatarInitial => 'Iniziale';
+
+  @override
+  String get registerAvatarIcon => 'Icona';
+
+  @override
+  String get heroClassWarrior => 'Guerriero';
+
+  @override
+  String get heroClassScholar => 'Studioso';
+
+  @override
+  String get heroClassMonk => 'Monaco';
+
+  @override
+  String get heroClassCreator => 'Creatore';
+
+  @override
+  String get heroClassExplorer => 'Esploratore';
+
+  @override
+  String get heroClassWarriorTagline => 'Forza & fitness';
+
+  @override
+  String get heroClassScholarTagline => 'Mente & apprendimento';
+
+  @override
+  String get heroClassMonkTagline => 'Equilibrio & mindfulness';
+
+  @override
+  String get heroClassCreatorTagline => 'Creatività & progetti';
+
+  @override
+  String get heroClassExplorerTagline => 'Energia & avventura';
+
+  @override
+  String get onboardingHeader => 'Come funziona';
+
+  @override
+  String onboardingPosition(int position, int total) {
+    return '$position / $total';
+  }
+
+  @override
+  String get onboardingCompleteTitle => 'Completa le tue habit';
+
+  @override
+  String get onboardingCompleteBody =>
+      'Ogni habit che spunti vale un’EXP fissa in base alla difficoltà.';
+
+  @override
+  String get onboardingExpTitle => 'Accumula EXP e sali di livello';
+
+  @override
+  String get onboardingExpBody =>
+      'L’EXP riempie la tua barra. Più habit completi, più veloce cresci.';
+
+  @override
+  String get onboardingPointsTitle => 'Ogni livello ti dà reward points';
+
+  @override
+  String get onboardingPointsBody =>
+      'A ogni level up ricevi punti. È l’unica valuta del gioco.';
+
+  @override
+  String get onboardingRewardsTitle => 'Sblocca i premi che vuoi tu';
+
+  @override
+  String get onboardingRewardsBody =>
+      'Spendi i punti sulle ricompense reali che crei tu. Poi il ciclo ricomincia.';
+
+  @override
+  String get onboardingStart => 'Inizia ora';
+
+  @override
+  String get onboardingSkip => 'Salta';
 }

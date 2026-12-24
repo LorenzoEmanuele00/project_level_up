@@ -84,12 +84,15 @@ class _SegmentTab extends StatelessWidget {
           child: Center(
             heightFactor: 1,
             child: ExcludeSemantics(
-              child: Text(
-                label,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: AppText.label.copyWith(
-                  color: selected ? colors.text : colors.text2,
+              // A label too long for its segment shrinks instead of being cut.
+              child: FittedBox(
+                fit: BoxFit.scaleDown,
+                child: Text(
+                  label,
+                  maxLines: 1,
+                  style: AppText.label.copyWith(
+                    color: selected ? colors.text : colors.text2,
+                  ),
                 ),
               ),
             ),

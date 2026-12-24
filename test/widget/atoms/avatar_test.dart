@@ -3,6 +3,7 @@ import 'dart:math' as math;
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:levelup/domain/enums.dart' show AvatarMode;
 import 'package:levelup/theme/colors.dart';
 import 'package:levelup/theme/tokens.dart';
 import 'package:levelup/ui/atoms/avatar.dart';
@@ -151,6 +152,61 @@ void main() {
       expect(ring.color, colors.accent);
       expect(ring.trackColor, colors.elev);
       expect(tester.getSize(find.byType(Avatar)), const Size.square(46));
+    });
+  });
+
+  group('Avatar large', () {
+    testWidgets('is a 106 disc with no ring', (tester) async {
+      await tester.pumpWidget(
+        widgetHost(const Avatar(name: 'Ada', size: AvatarSize.large)),
+      );
+
+      expect(tester.getSize(_disc), const Size.square(106));
+      expect(find.byType(ProgressRing), findsNothing);
+      expect(find.byType(Pressable), findsNothing);
+      expect(tester.widget<Text>(_initialText).style!.fontSize, 42);
+    });
+
+    testWidgets('its initial does not follow the text scale', (tester) async {
+      await tester.pumpWidget(
+        widgetHost(
+          const Avatar(name: 'Ada', size: AvatarSize.large),
+          textScale: 2,
+        ),
+      );
+
+      expect(
+        tester.widget<Text>(_initialText).textScaler,
+        TextScaler.noScaling,
+      );
+    });
+
+    testWidgets('the small initial still follows the text scale', (
+      tester,
+    ) async {
+      await tester.pumpWidget(
+        widgetHost(const Avatar(name: 'Ada'), textScale: 2),
+      );
+
+      expect(tester.widget<Text>(_initialText).textScaler, isNull);
+    });
+
+    testWidgets('scales the icon with the disc', (tester) async {
+      await tester.pumpWidget(
+        widgetHost(
+          const Avatar(
+            name: 'Ada',
+            size: AvatarSize.large,
+            mode: AvatarMode.icon,
+            icon: 'rocket',
+          ),
+        ),
+      );
+
+      expect(
+        tester.getSize(find.byType(SvgPicture)).width,
+        closeTo(106 * .56, .01),
+      );
     });
   });
 

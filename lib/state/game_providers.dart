@@ -1,9 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:levelup/data/database/app_database.dart';
-import 'package:levelup/data/dev_seed.dart';
 import 'package:levelup/data/drift_game_repository.dart';
 import 'package:levelup/data/game_repository.dart';
-import 'package:levelup/domain/enums.dart';
 import 'package:levelup/domain/models.dart';
 
 /// How the app database is opened. Tests override it with an in-memory one.
@@ -37,13 +35,3 @@ final heroProvider = StreamProvider<GameHero?>(
 final activeHabitsProvider = StreamProvider<List<Habit>>(
   (ref) => ref.watch(gameRepositoryProvider).watchHabits(),
 );
-
-/// TEMPORARY (removed by PLU-22): creates the development hero and habits on
-/// the first launch, in the light theme.
-final devSeedProvider = FutureProvider<void>((ref) {
-  return seedDevelopmentData(
-    ref.read(gameRepositoryProvider),
-    now: ref.read(clockProvider)(),
-    theme: ThemeKey.light,
-  );
-});

@@ -196,7 +196,7 @@ Dettaglio completo in `#viste`. Riepilogo:
 - *sheet full*: route a schermo intero con transizione dal basso (`rise`, 380ms), fondo `canvas`, header `LuSheetHeader` con chevron giù.
 - *bottom sheet*: `showModalBottomSheet`, scrim α.55, raggio 26 in alto, handle 40×5.
 - *modale*: route full screen, fondo `bg`, `LuFormHeader` (Annulla · titolo · Salva).
-- *overlay*: `OverlayEntry` sopra tutto, sempre scuro, uno alla volta.
+- *overlay*: sopra tutto, uno alla volta. Quelli di feedback (12–14, toast) sono sempre scuri; l'onboarding (02) invece segue il tema: fondo traslucido e blur 22 sulla Home (`theme/onboarding_style.dart`).
 
 ---
 
@@ -205,18 +205,44 @@ Dettaglio completo in `#viste`. Riepilogo:
 ### F1 · Primo avvio → registrazione → onboarding
 ```
 Avvio ──(nessun Hero salvato)──▶ /register
-  Passo 1 Nome           (facoltativo, fallback "Eroe")
-  Passo 2 Aspetto        Iniziale | Icona + colore personaggio (5 palette)
-  Passo 3 Classe         facoltativa; selezionarla preseleziona le habit della classe
-                         e imposta l'accento se l'utente non l'ha scelto a mano
+  Passo 1 Nome           (facoltativo, max 24 caratteri, fallback "Eroe")
+  Passo 2 Aspetto        Iniziale | Icona (default target) + colore personaggio (5 palette)
+  Passo 3 Classe         facoltativa; un secondo tap la toglie
   Passo 4 Prime habit    multi-selezione dal catalogo (8)
-  Passo 5 Account        Apple / Google / email+password · "Salta per ora"
-  ──▶ crea Hero(level 1, exp 0, rp 0), habit selezionate (se nessuna: le prime 3 del catalogo)
+  Passo 5 Account        solo "Salta per ora" (Apple / Google / email arrivano con PLU-24)
+  ──▶ crea Hero(level 1, exp 0, rp 0) e le habit scelte (se nessuna: le prime 3 del catalogo)
   ──▶ OnboardingOverlay (4 card: Completa → EXP → Reward points → Premi)
   ──▶ Home
 ```
-- Back visibile dal passo 2. Segmenti progressivi in accento.
-- CTA: "Avanti" (1–3), "Quasi fatto" (4), "Crea account ed entra" (5).
+- Guardia (`app/router.dart`): senza Hero ogni percorso porta a `/register`; con un Hero non ci si rientra. Mentre l'Hero è in caricamento o in errore non si reindirizza.
+- Nulla viene salvato prima del passo 5: la bozza e l'onboarding stanno solo in memoria (chiudendo l'app si riparte dal passo 1, o dalla Home senza onboarding). Hero e habit si scrivono insieme (`GameRepository.createHeroWithHabits`, che rifiuta un secondo Hero).
+- Back (anche quello di Android) visibile dal passo 2. Segmenti progressivi in accento.
+- CTA: "Avanti" (1–3), "Quasi fatto" (4), "Salta per ora" (5). Se il salvataggio fallisce, messaggio e nuovo tentativo.
+- La classe imposta l'accento e preseleziona le habit solo se non sono stati scelti a mano; toglierla riporta Terra e nessuna habit.
+- Onboarding: "Salta" nelle card 1–3, ultima CTA "Inizia ora"; back = card precedente (nulla sulla prima); un tap fuori non chiude.
+
+**Catalogo delle prime habit** (in quest'ordine; il nome si salva nella lingua corrente):
+
+| # | Nome | Difficoltà | Frequenza | Icona | Hue |
+|---|---|---|---|---|---|
+| 1 | Allenamento | difficile | 3× | `gym` | red |
+| 2 | Lettura 20 min | facile | ogni giorno | `book` | blue |
+| 3 | Meditazione | facile | ogni giorno | `yoga` | green |
+| 4 | Progetto creativo | media | 3× | `paint` | gold |
+| 5 | Corsa | media | 3× | `run` | red |
+| 6 | Bere acqua | facile | ogni giorno | `water` | blue |
+| 7 | Studio 30 min | media | 5× | `pencil` | teal |
+| 8 | Dormire presto | facile | ogni giorno | `sleep` | teal |
+
+**Classi** (habit per numero di catalogo):
+
+| Classe | Descrizione | Icona | Habit | Accento |
+|---|---|---|---|---|
+| Guerriero (`warrior`) | Forza & fitness | `gym` | 1, 5 | `terracotta` |
+| Studioso (`scholar`) | Mente & apprendimento | `book` | 2, 7 | `slate` |
+| Monaco (`monk`) | Equilibrio & mindfulness | `yoga` | 3, 8 | `sage` |
+| Creatore (`creator`) | Creatività & progetti | `paint` | 4, 7 | `rose` |
+| Esploratore (`explorer`) | Energia & avventura | `run` | 5, 6 | `amber` |
 
 ### F2 · Completare una habit (ciclo principale)
 ```

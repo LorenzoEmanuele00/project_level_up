@@ -234,6 +234,39 @@ void main() {
           ),
         );
 
+    testWidgets('the large variant is 56 high, centred, label hidden', (
+      tester,
+    ) async {
+      final controller = TextEditingController();
+      addTearDown(controller.dispose);
+      await tester.pumpWidget(
+        widgetHost(
+          SizedBox(
+            width: 300,
+            child: FormTextField(
+              label: 'NOME',
+              hint: 'Nome',
+              controller: controller,
+              maxLength: 24,
+              large: true,
+            ),
+          ),
+        ),
+      );
+
+      expect(find.text('NOME'), findsNothing);
+      expect(find.bySemanticsLabel(RegExp('NOME')), findsOneWidget);
+      final box = find.ancestor(
+        of: find.byType(TextField),
+        matching: find.byType(DecoratedBox),
+      );
+      expect(tester.getSize(box.first).height, 56);
+      expect(
+        tester.widget<TextField>(find.byType(TextField)).textAlign,
+        TextAlign.center,
+      );
+    });
+
     testWidgets('shows the label and the hint', (tester) async {
       final controller = TextEditingController();
       addTearDown(controller.dispose);

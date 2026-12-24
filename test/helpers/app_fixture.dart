@@ -13,7 +13,8 @@ final fixtureNow = DateTime(2026, 12, 17, 9);
 /// Runs the whole app on an in-memory repository, for tests that open sheets
 /// and follow routes.
 class AppFixture {
-  AppFixture(this.tester) : repo = InMemoryGameRepository();
+  AppFixture(this.tester, {InMemoryGameRepository? repository})
+    : repo = repository ?? InMemoryGameRepository();
 
   final WidgetTester tester;
   final InMemoryGameRepository repo;
@@ -87,6 +88,7 @@ class AppFixture {
   Future<void> pump({
     Locale locale = const Locale('it'),
     bool disableAnimations = false,
+    bool settle = true,
   }) async {
     tester.platformDispatcher.localesTestValue = [locale];
     addTearDown(tester.platformDispatcher.clearLocalesTestValue);
@@ -106,6 +108,6 @@ class AppFixture {
         child: const LevelUpApp(),
       ),
     );
-    await tester.pumpAndSettle();
+    if (settle) await tester.pumpAndSettle();
   }
 }

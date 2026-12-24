@@ -12,6 +12,7 @@ import 'package:levelup/theme/tokens.dart';
 import 'package:levelup/ui/atoms/avatar.dart';
 import 'package:levelup/ui/atoms/points_pill.dart';
 import 'package:levelup/ui/atoms/progress_bar.dart';
+import 'package:levelup/ui/l10n/hero_labels.dart';
 import 'package:levelup/ui/l10n/home_date.dart';
 import 'package:levelup/ui/l10n/l10n.dart';
 import 'package:levelup/ui/molecules/stat_tile.dart';
@@ -51,7 +52,7 @@ class HeroBlock extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final name = _heroName(hero, l10n);
+    final name = hero.shownName(l10n);
     final line = l10n.heroMissionProgress(
       summary.doneCount,
       summary.dueCount,
@@ -83,11 +84,6 @@ class HeroBlock extends StatelessWidget {
   }
 }
 
-String _heroName(GameHero hero, AppLocalizations l10n) {
-  final trimmed = hero.name?.trim() ?? '';
-  return trimmed.isEmpty ? l10n.heroFallbackName : trimmed;
-}
-
 class _Header extends StatelessWidget {
   const _Header({
     required this.hero,
@@ -117,10 +113,7 @@ class _Header extends StatelessWidget {
       children: [
         Avatar(
           name: name,
-          mode: switch (hero.avatarMode) {
-            domain.AvatarMode.initial => AvatarMode.initial,
-            domain.AvatarMode.icon => AvatarMode.icon,
-          },
+          mode: hero.avatarMode,
           icon: hero.avatarIcon,
           expProgress: _levelProgress(hero),
           onTap: onProfile,

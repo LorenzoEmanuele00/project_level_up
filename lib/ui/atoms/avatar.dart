@@ -1,24 +1,41 @@
 import 'dart:math' as math;
 
 import 'package:flutter/widgets.dart';
+import 'package:levelup/domain/enums.dart' show AvatarMode;
 import 'package:levelup/theme/text.dart';
 import 'package:levelup/theme/theme.dart';
 import 'package:levelup/ui/atoms/app_icon.dart';
 import 'package:levelup/ui/atoms/progress_ring.dart';
 import 'package:levelup/ui/motion/pressable.dart';
 
-const _size = 46.0;
 const _ringWidth = 3.0;
 const _discBorderWidth = 3.0;
 const _iconRatio = .56;
 const _gradientAngle = 155 * math.pi / 180;
 const _fallbackInitial = 'E';
 
-/// What the avatar disc shows: the user's initial or a picked icon.
-enum AvatarMode { initial, icon }
+/// The two sizes of the avatar.
+enum AvatarSize {
+  /// 46 px, with room for the EXP ring around a 40 px disc.
+  small(box: 46, disc: 40, initial: AppText.label),
 
-/// Round profile picture (small, 46 px): gradient disc with the initial or an
-/// icon, and an optional EXP ring around it. Taps are optional.
+  /// The 106 px preview of the registration: the disc alone.
+  large(box: 106, disc: 106, initial: AppText.levelXl);
+
+  const AvatarSize({
+    required this.box,
+    required this.disc,
+    required this.initial,
+  });
+
+  final double box;
+  final double disc;
+  final TextStyle initial;
+}
+
+/// Round profile picture: gradient disc with the initial or an icon. The
+/// small one can have an EXP ring around it and can be tapped; the large one
+/// is a plain picture.
 class Avatar extends StatelessWidget {
   const Avatar({
     required this.name,
@@ -27,8 +44,14 @@ class Avatar extends StatelessWidget {
     this.expProgress,
     this.onTap,
     this.semanticLabel,
+    this.size = AvatarSize.small,
     super.key,
-  });
+  }) : assert(
+         size == AvatarSize.small || (expProgress == null && onTap == null),
+         'the large avatar has no ring and no tap',
+       );
+
+  final AvatarSize size;
 
   final String name;
   final AvatarMode mode;
@@ -44,19 +67,20 @@ class Avatar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colors = context.colors;
-    final disc = _Disc(content: _content(colors.onAccent));
+    final disc = _Disc(side: size.disc, content: _content(colors.onAccent));
+    if (size == AvatarSize.large) return disc;
     final progress = expProgress;
     return Pressable(
       onTap: onTap,
       semanticLabel: semanticLabel,
       child: progress == null
           ? SizedBox.square(
-              dimension: _size,
+              dimension: size.box,
               child: Center(child: disc),
             )
           : ProgressRing(
               value: progress,
-              size: _size,
+              size: size.box,
               strokeWidth: _ringWidth,
               color: colors.accent,
               trackColor: colors.elev,
@@ -68,13 +92,16 @@ class Avatar extends StatelessWidget {
   Widget _content(Color color) {
     final iconKey = icon;
     if (mode == AvatarMode.icon && iconKey != null) {
-      return AppIcon(iconKey, size: _discSide * _iconRatio, color: color);
+      return AppIcon(iconKey, size: size.disc * _iconRatio, color: color);
     }
-    return Text(_initial(name), style: AppText.label.copyWith(color: color));
+    return Text(
+      _initial(name),
+      style: size.initial.copyWith(color: color),
+      // The large initial already fills the disc.
+      textScaler: size == AvatarSize.large ? TextScaler.noScaling : null,
+    );
   }
 }
-
-const _discSide = _size - 2 * _ringWidth;
 
 String _initial(String name) {
   final trimmed = name.trim();
@@ -83,15 +110,16 @@ String _initial(String name) {
 }
 
 class _Disc extends StatelessWidget {
-  const _Disc({required this.content});
+  const _Disc({required this.side, required this.content});
 
+  final double side;
   final Widget content;
 
   @override
   Widget build(BuildContext context) {
     final colors = context.colors;
     return SizedBox.square(
-      dimension: _discSide,
+      dimension: side,
       child: DecoratedBox(
         decoration: BoxDecoration(
           shape: BoxShape.circle,

@@ -46,6 +46,30 @@ void main() {
     expect(find.text('20 / 100 EXP · 80 al livello 2'), findsOneWidget);
   });
 
+  testWidgets('a blank name falls back to the localized one', (tester) async {
+    final f = AppFixture(tester);
+    await tester.runAsync(
+      () => f.repo.createHero(
+        avatarMode: AvatarMode.initial,
+        accent: AccentKey.terracotta,
+        theme: ThemeKey.light,
+        now: fixtureNow,
+        name: '   ',
+      ),
+    );
+    await f.pump();
+    await tester.tap(find.bySemanticsLabel(RegExp('Apri il profilo')));
+    await tester.pumpAndSettle();
+
+    expect(
+      find.descendant(
+        of: find.byType(ProfileSheet),
+        matching: find.text('Eroe'),
+      ),
+      findsOneWidget,
+    );
+  });
+
   testWidgets('shows the four stats', (tester) async {
     await _openProfile(
       tester,

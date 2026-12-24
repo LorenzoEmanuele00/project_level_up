@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:levelup/app/app.dart';
 import 'package:levelup/data/in_memory_game_repository.dart';
+import 'package:levelup/domain/enums.dart';
 import 'package:levelup/l10n/app_localizations.dart';
 import 'package:levelup/state/game_providers.dart';
 import 'package:levelup/ui/screens/home_screen.dart';
@@ -14,11 +15,19 @@ Future<Locale> _pumpWithDeviceLocales(
   tester.platformDispatcher.localesTestValue = locales;
   addTearDown(tester.platformDispatcher.clearLocalesTestValue);
 
+  final repo = InMemoryGameRepository();
+  await tester.runAsync(
+    () => repo.createHero(
+      avatarMode: AvatarMode.initial,
+      accent: AccentKey.terracotta,
+      theme: ThemeKey.light,
+      now: DateTime(2026, 12, 1),
+    ),
+  );
+
   await tester.pumpWidget(
     ProviderScope(
-      overrides: [
-        gameRepositoryProvider.overrideWithValue(InMemoryGameRepository()),
-      ],
+      overrides: [gameRepositoryProvider.overrideWithValue(repo)],
       child: const LevelUpApp(),
     ),
   );

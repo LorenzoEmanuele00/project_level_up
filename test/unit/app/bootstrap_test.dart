@@ -1,4 +1,5 @@
 import 'package:flutter/foundation.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:levelup/app/bootstrap.dart';
 import 'package:levelup/data/in_memory_game_repository.dart';
@@ -9,7 +10,7 @@ import 'package:levelup/state/theme_settings.dart';
 
 class _BrokenRepository extends InMemoryGameRepository {
   @override
-  Stream<GameHero?> watchHero() => Stream.error(StateError('disk failure'));
+  Stream<GameHero?> watchHero() => Stream.error(Exception('disk failure'));
 }
 
 class _RefreshFailsRepository extends InMemoryGameRepository {
@@ -60,7 +61,7 @@ void main() {
     expect(settings.brightness, Brightness.dark);
   });
 
-  test('startup seeds the data and hands back a live container', () async {
+  test('startup creates nothing and hands back a live container', () async {
     final repo = InMemoryGameRepository();
     var disposed = false;
 
@@ -74,29 +75,33 @@ void main() {
     );
     addTearDown(container.dispose);
 
-    expect(await repo.watchHero().first, isNotNull);
-    expect(await repo.watchHabits().first, hasLength(3));
+    expect(await repo.watchHero().first, isNull);
+    expect(await repo.watchHabits().first, isEmpty);
+    expect(container.read(heroProvider).hasValue, isTrue);
     expect(disposed, isFalse, reason: 'the app still needs the container');
-    expect(container.read(gameRepositoryProvider), same(repo));
   });
 
-  test('a seeding failure is surfaced and the container disposed', () async {
-    var disposed = false;
+  test(
+    'a storage failure is surfaced at once and the container disposed',
+    () async {
+      var disposed = false;
 
-    await expectLater(
-      createAppContainer(
-        overrides: [
-          gameRepositoryProvider.overrideWith((ref) {
-            ref.onDispose(() => disposed = true);
-            return _BrokenRepository();
-          }),
-        ],
-      ),
-      throwsA(isA<StateError>()),
-    );
+      await expectLater(
+        createAppContainer(
+          overrides: [
+            gameRepositoryProvider.overrideWith((ref) {
+              ref.onDispose(() => disposed = true);
+              return _BrokenRepository();
+            }),
+          ],
+        ),
+        throwsA(isA<Exception>()),
+      );
 
-    expect(disposed, isTrue);
-  });
+      expect(disposed, isTrue);
+    },
+    timeout: const Timeout(Duration(seconds: 5)),
+  );
 
   test(
     'startup resets the streaks that expired while the app was off',
@@ -129,7 +134,6 @@ void main() {
     );
     addTearDown(container.dispose);
 
-    expect(await repo.watchHabits().first, hasLength(3), reason: 'seeded');
     expect(reported, hasLength(1));
     expect(reported.single.exception, isA<StateError>());
   });

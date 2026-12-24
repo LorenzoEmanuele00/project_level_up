@@ -4,11 +4,15 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:levelup/app/rise_page.dart';
+import 'package:levelup/domain/models.dart';
+import 'package:levelup/state/game_providers.dart';
+import 'package:levelup/state/onboarding_controller.dart';
 import 'package:levelup/ui/screens/all_habits_sheet.dart';
 import 'package:levelup/ui/screens/habit_form_screen.dart';
 import 'package:levelup/ui/screens/home_screen.dart';
 import 'package:levelup/ui/screens/mission_stats_sheet.dart';
 import 'package:levelup/ui/screens/profile_sheet.dart';
+import 'package:levelup/ui/screens/register/register_flow.dart';
 import 'package:levelup/ui/screens/reward_form_screen.dart';
 import 'package:levelup/ui/screens/reward_shop_sheet.dart';
 import 'package:levelup/ui/screens/settings_sheet.dart';
@@ -16,6 +20,7 @@ import 'package:levelup/ui/screens/settings_sheet.dart';
 /// Paths of the app routes.
 abstract final class AppRoutes {
   static const home = '/';
+  static const register = '/register';
   static const profile = '/profile';
   static const settings = '/settings';
   static const rewards = '/rewards';
@@ -44,14 +49,59 @@ abstract final class AppRoutes {
 void _close(BuildContext context) =>
     context.canPop() ? context.pop() : context.go(AppRoutes.home);
 
-/// App router: the Home on `/`, the sheets of its sections and the habit and
-/// reward forms (new and edit).
+/// Whether there is no hero yet; null while it is not known (loading or
+/// failed), when nothing is redirected.
+bool? _needsRegistration(AsyncValue<GameHero?> hero) => switch (hero) {
+  AsyncData(:final value) => value == null,
+  _ => null,
+};
+
+/// Without a hero every path leads to the registration; with one the
+/// registration cannot be entered again.
+String? _guard(bool? needsRegistration, String location) {
+  final registering = location == AppRoutes.register;
+  return switch (needsRegistration) {
+    true => registering ? null : AppRoutes.register,
+    false => registering ? AppRoutes.home : null,
+    null => null,
+  };
+}
+
+/// The Home. While the onboarding covers it, it cannot be popped: Android then
+/// hands "back" to the app (which moves the onboarding) instead of closing it.
+class _HomePage extends ConsumerWidget {
+  const _HomePage();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final onboarding = ref.watch(onboardingControllerProvider);
+    return PopScope(canPop: onboarding == null, child: const HomeScreen());
+  }
+}
+
+/// App router: the registration of the first launch, the Home on `/`, the
+/// sheets of its sections and the habit and reward forms (new and edit).
 final routerProvider = Provider<GoRouter>((ref) {
+  // The router is never rebuilt: it only re-runs the redirect when a hero
+  // appears or disappears.
+  final refresh = ValueNotifier<bool?>(null);
+  ref.onDispose(refresh.dispose);
+  ref.listen(
+    heroProvider.select(_needsRegistration),
+    (_, next) => refresh.value = next,
+    fireImmediately: true,
+  );
   final router = GoRouter(
+    refreshListenable: refresh,
+    redirect: (context, state) => _guard(refresh.value, state.matchedLocation),
     routes: [
       GoRoute(
+        path: AppRoutes.register,
+        builder: (context, state) => const RegisterFlow(),
+      ),
+      GoRoute(
         path: AppRoutes.home,
-        builder: (context, state) => const HomeScreen(),
+        builder: (context, state) => const _HomePage(),
       ),
       GoRoute(
         path: AppRoutes.profile,
