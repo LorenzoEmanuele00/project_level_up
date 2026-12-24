@@ -1,3 +1,4 @@
+import 'package:levelup/domain/models.dart';
 import 'package:levelup/domain/enums.dart';
 
 /// The four long-term achievement tracks. Each has one threshold per
@@ -127,3 +128,10 @@ List<MedalProgress> medalProgressFor(MedalMetrics metrics) => [
   for (final track in MedalTrack.values)
     medalProgress(track, metrics.valueOf(track)),
 ];
+
+/// The all-time record streak over [habits]; 0 without habits. Callers pass
+/// archived habits too: the record must survive archiving.
+int bestStreakOf(Iterable<Habit> habits) => habits.fold(
+  0,
+  (best, habit) => habit.bestStreak > best ? habit.bestStreak : best,
+);
