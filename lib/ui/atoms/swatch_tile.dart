@@ -71,11 +71,14 @@ class SwatchTile extends StatelessWidget {
             ),
           ),
           const SizedBox(height: Spacing.xs),
-          Text(
-            label,
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
-            style: AppText.tag.copyWith(color: colors.text2),
+          // Five swatches leave little room: a long name shrinks, not cut.
+          FittedBox(
+            fit: BoxFit.scaleDown,
+            child: Text(
+              label,
+              maxLines: 1,
+              style: AppText.tag.copyWith(color: colors.text2),
+            ),
           ),
         ],
       ),

@@ -1,8 +1,5 @@
 import 'package:levelup/domain/enums.dart';
 
-/// Name shown when the hero has none (or a blank one).
-const _defaultHeroName = 'Eroe';
-
 /// The player's character: identity, look and progression.
 ///
 /// Immutable. [copyWith] uses `??`, so it can change a nullable field but
@@ -33,12 +30,6 @@ class GameHero {
   final int exp;
   final int rewardPoints;
   final ThemeKey theme;
-
-  /// The name to show, falling back to "Eroe" when missing or blank.
-  String get displayName {
-    final trimmed = name?.trim() ?? '';
-    return trimmed.isEmpty ? _defaultHeroName : trimmed;
-  }
 
   GameHero copyWith({
     String? id,

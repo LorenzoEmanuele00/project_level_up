@@ -52,3 +52,9 @@ Habit newHabit({
   archived: false,
   createdAt: normalizeInstant(now),
 );
+
+/// The creation instant of habit [index] of [count] created together: 1 ms
+/// apart, the last one at [now], so that ordering by instant keeps the list
+/// order.
+DateTime batchInstant(DateTime now, int index, int count) =>
+    now.subtract(Duration(milliseconds: count - 1 - index));

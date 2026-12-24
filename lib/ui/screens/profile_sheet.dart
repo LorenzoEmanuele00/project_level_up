@@ -14,6 +14,7 @@ import 'package:levelup/theme/tokens.dart';
 import 'package:levelup/ui/atoms/accent_swatch.dart';
 import 'package:levelup/ui/atoms/progress_bar.dart';
 import 'package:levelup/ui/atoms/progress_ring.dart';
+import 'package:levelup/ui/l10n/hero_labels.dart';
 import 'package:levelup/ui/l10n/accent_labels.dart';
 import 'package:levelup/ui/l10n/l10n.dart';
 import 'package:levelup/ui/molecules/medal_progress_row.dart';
@@ -131,7 +132,7 @@ class _LevelBlock extends StatelessWidget {
         ),
         const SizedBox(height: Spacing.md),
         Text(
-          hero.name ?? l10n.heroFallbackName,
+          hero.shownName(l10n),
           maxLines: 1,
           overflow: TextOverflow.ellipsis,
           style: AppText.title.copyWith(color: colors.onCanvas),

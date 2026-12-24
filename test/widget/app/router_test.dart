@@ -18,12 +18,18 @@ import 'package:levelup/ui/screens/reward_shop_sheet.dart';
 
 void main() {
   late ProviderContainer container;
+  late InMemoryGameRepository repo;
 
-  setUp(() {
+  setUp(() async {
+    repo = InMemoryGameRepository();
+    await repo.createHero(
+      avatarMode: AvatarMode.initial,
+      accent: AccentKey.terracotta,
+      theme: ThemeKey.light,
+      now: DateTime(2026, 12, 1),
+    );
     container = ProviderContainer(
-      overrides: [
-        gameRepositoryProvider.overrideWithValue(InMemoryGameRepository()),
-      ],
+      overrides: [gameRepositoryProvider.overrideWithValue(repo)],
     );
     addTearDown(container.dispose);
   });
@@ -40,6 +46,7 @@ void main() {
       topLevelPaths(),
       unorderedEquals([
         '/',
+        '/register',
         '/profile',
         '/settings',
         '/rewards',
@@ -56,6 +63,7 @@ void main() {
   test('AppRoutes names match the declared paths', () {
     expect({
       AppRoutes.home,
+      AppRoutes.register,
       AppRoutes.profile,
       AppRoutes.settings,
       AppRoutes.rewards,
@@ -70,9 +78,7 @@ void main() {
 
   testWidgets('the mission route builds the mission sheet', (tester) async {
     final own = ProviderContainer(
-      overrides: [
-        gameRepositoryProvider.overrideWithValue(InMemoryGameRepository()),
-      ],
+      overrides: [gameRepositoryProvider.overrideWithValue(repo)],
     );
     final ownRouter = own.read(routerProvider);
     ownRouter.go(AppRoutes.mission);
@@ -187,9 +193,7 @@ void main() {
     tester,
   ) async {
     final own = ProviderContainer(
-      overrides: [
-        gameRepositoryProvider.overrideWithValue(InMemoryGameRepository()),
-      ],
+      overrides: [gameRepositoryProvider.overrideWithValue(repo)],
     );
     final ownRouter = own.read(routerProvider);
     ownRouter.go(AppRoutes.profile);

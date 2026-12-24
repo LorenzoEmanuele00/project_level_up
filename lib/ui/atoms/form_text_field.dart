@@ -5,7 +5,11 @@ import 'package:levelup/theme/theme.dart';
 import 'package:levelup/theme/tokens.dart';
 
 const _fieldHeight = 52.0;
+const _largeFieldHeight = 56.0;
 const _haloWidth = 3.0;
+
+/// Beyond this the placeholder of the large field no longer fits a phone.
+const _maxLargeTextScale = 1.5;
 
 /// Cuts the text to [maxRunes] characters, counting a character outside the
 /// BMP (an emoji) as one, like `cleanHabitName` does when the habit is saved.
@@ -30,6 +34,9 @@ class RuneLimitingFormatter extends TextInputFormatter {
 
 /// Single-line text field with its [label] above. With the focus it takes an
 /// accent border and a soft halo. The text is cut to [maxLength] characters.
+///
+/// The [large] variant is taller and centres the text; its [label] is only
+/// read by screen readers, the screen title already asks the question.
 class FormTextField extends StatefulWidget {
   const FormTextField({
     required this.label,
@@ -37,6 +44,7 @@ class FormTextField extends StatefulWidget {
     required this.maxLength,
     this.hint,
     this.onChanged,
+    this.large = false,
     super.key,
   });
 
@@ -45,6 +53,7 @@ class FormTextField extends StatefulWidget {
   final int maxLength;
   final String? hint;
   final ValueChanged<String>? onChanged;
+  final bool large;
 
   @override
   State<FormTextField> createState() => _FormTextFieldState();
@@ -74,11 +83,13 @@ class _FormTextFieldState extends State<FormTextField> {
     final colors = context.colors;
     final focused = _focusNode.hasFocus;
     final hint = widget.hint;
-    return Column(
+    final field = Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(widget.label, style: AppText.tag.copyWith(color: colors.text2)),
-        const SizedBox(height: Spacing.sm),
+        if (!widget.large) ...[
+          Text(widget.label, style: AppText.tag.copyWith(color: colors.text2)),
+          const SizedBox(height: Spacing.sm),
+        ],
         DecoratedBox(
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(AppRadius.field),
@@ -92,7 +103,9 @@ class _FormTextFieldState extends State<FormTextField> {
                 : const [],
           ),
           child: ConstrainedBox(
-            constraints: const BoxConstraints(minHeight: _fieldHeight),
+            constraints: BoxConstraints(
+              minHeight: widget.large ? _largeFieldHeight : _fieldHeight,
+            ),
             child: DecoratedBox(
               decoration: BoxDecoration(
                 color: colors.surface,
@@ -114,6 +127,12 @@ class _FormTextFieldState extends State<FormTextField> {
                       focusNode: _focusNode,
                       onChanged: widget.onChanged,
                       maxLines: 1,
+                      textAlign: widget.large
+                          ? TextAlign.center
+                          : TextAlign.start,
+                      textCapitalization: widget.large
+                          ? TextCapitalization.words
+                          : TextCapitalization.none,
                       inputFormatters: [
                         RuneLimitingFormatter(widget.maxLength),
                       ],
@@ -134,6 +153,11 @@ class _FormTextFieldState extends State<FormTextField> {
           ),
         ),
       ],
+    );
+    if (!widget.large) return field;
+    return MediaQuery.withClampedTextScaling(
+      maxScaleFactor: _maxLargeTextScale,
+      child: field,
     );
   }
 }

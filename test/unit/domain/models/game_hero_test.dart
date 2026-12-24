@@ -23,18 +23,6 @@ void main() {
       expect(hero.heroClass, isNull);
     });
 
-    test('displayName falls back to "Eroe" without a name', () {
-      expect(makeHero().displayName, 'Eroe');
-    });
-
-    test('displayName falls back to "Eroe" for a blank name', () {
-      expect(makeHero().copyWith(name: '   ').displayName, 'Eroe');
-    });
-
-    test('displayName returns the name when set', () {
-      expect(makeHero().copyWith(name: 'Lorenzo').displayName, 'Lorenzo');
-    });
-
     test('copyWith replaces every field', () {
       final copy = makeHero().copyWith(
         id: 'h2',

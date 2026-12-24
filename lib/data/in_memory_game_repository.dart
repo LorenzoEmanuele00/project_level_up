@@ -165,6 +165,49 @@ class InMemoryGameRepository implements GameRepository {
   }
 
   @override
+  Future<GameHero> createHeroWithHabits({
+    required AvatarMode avatarMode,
+    required AccentKey accent,
+    required ThemeKey theme,
+    required DateTime now,
+    required List<NewHabit> habits,
+    String? name,
+    String? avatarIcon,
+    HeroClass? heroClass,
+  }) async {
+    if (_heroes.isNotEmpty) throw const HeroAlreadyExistsException();
+    // Everything is built before anything is stored: all or nothing.
+    final hero = newHero(
+      id: _newId(),
+      name: name,
+      avatarMode: avatarMode,
+      avatarIcon: avatarIcon,
+      accent: accent,
+      heroClass: heroClass,
+      theme: theme,
+    );
+    final created = <_StoredHabit>[
+      for (final (index, draft) in habits.indexed)
+        (
+          habit: newHabit(
+            id: _newId(),
+            name: draft.name,
+            icon: draft.icon,
+            difficulty: draft.difficulty,
+            frequency: draft.frequency,
+            hue: draft.hue,
+            now: batchInstant(now, index, habits.length),
+          ),
+          heroId: hero.id,
+        ),
+    ];
+    _heroes = [(hero: hero, createdAt: normalizeInstant(now))];
+    _habits = [..._habits, ...created];
+    _notify();
+    return hero;
+  }
+
+  @override
   Future<GameHero> updateHeroAppearance({
     required String heroId,
     required AccentKey accent,

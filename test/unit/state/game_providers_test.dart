@@ -131,17 +131,4 @@ void main() {
       expect(await container.read(activeHabitsProvider.future), [keep]);
     });
   });
-
-  group('devSeedProvider', () {
-    test('seeds an empty repository with the theme currently in use', () async {
-      final repo = InMemoryGameRepository();
-      final container = _container(repo);
-
-      await container.read(devSeedProvider.future);
-
-      final hero = await repo.watchHero().first;
-      expect(hero?.theme, ThemeKey.light);
-      expect(await repo.watchHabits().first, hasLength(3));
-    });
-  });
 }

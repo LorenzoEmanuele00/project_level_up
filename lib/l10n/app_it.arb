@@ -928,5 +928,250 @@
   "creditsLicenses": "Licenze open source",
   "@creditsLicenses": {
     "description": "Riga che apre la pagina con le licenze dei pacchetti usati."
+  },
+  "registerBack": "Indietro",
+  "@registerBack": {
+    "description": "Registrazione: tasto per tornare al passo precedente (accessibilità)."
+  },
+  "registerProgress": "Passo {step} di {total}",
+  "@registerProgress": {
+    "description": "Registrazione: avanzamento, letto dagli screen reader.",
+    "placeholders": {
+      "step": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "registerNext": "Avanti",
+  "@registerNext": {
+    "description": "Registrazione, passi 1-3: pulsante per continuare."
+  },
+  "registerAlmostDone": "Quasi fatto",
+  "@registerAlmostDone": {
+    "description": "Registrazione, passo 4: pulsante per continuare."
+  },
+  "registerNameEyebrow": "Passo 1 · Il tuo eroe",
+  "@registerNameEyebrow": {
+    "description": "Registrazione, passo 1: soprattitolo."
+  },
+  "registerNameTitle": "Come ti chiami, eroe?",
+  "@registerNameTitle": {
+    "description": "Registrazione, passo 1: titolo."
+  },
+  "registerNameBody": "Il nome con cui salirai di livello. Facoltativo.",
+  "@registerNameBody": {
+    "description": "Registrazione, passo 1: descrizione."
+  },
+  "registerNameLabel": "Nome eroe",
+  "@registerNameLabel": {
+    "description": "Registrazione, passo 1: etichetta di accessibilità del campo nome."
+  },
+  "registerNameHint": "Il tuo nome eroe",
+  "@registerNameHint": {
+    "description": "Registrazione, passo 1: segnaposto del campo nome."
+  },
+  "registerLookEyebrow": "Passo 2 · Aspetto",
+  "@registerLookEyebrow": {
+    "description": "Registrazione, passo 2: soprattitolo."
+  },
+  "registerLookTitle": "Dai un volto al tuo eroe",
+  "@registerLookTitle": {
+    "description": "Registrazione, passo 2: titolo."
+  },
+  "registerLookBody": "Iniziale o icona, e il colore del personaggio.",
+  "@registerLookBody": {
+    "description": "Registrazione, passo 2: descrizione."
+  },
+  "registerClassEyebrow": "Passo 3 · Classe",
+  "@registerClassEyebrow": {
+    "description": "Registrazione, passo 3: soprattitolo."
+  },
+  "registerClassTitle": "Scegli la tua classe",
+  "@registerClassTitle": {
+    "description": "Registrazione, passo 3: titolo."
+  },
+  "registerClassBody": "Definisce lo stile e suggerisce le prime habit.",
+  "@registerClassBody": {
+    "description": "Registrazione, passo 3: descrizione."
+  },
+  "registerHabitsEyebrow": "Passo 4 · Prime imprese",
+  "@registerHabitsEyebrow": {
+    "description": "Registrazione, passo 4: soprattitolo."
+  },
+  "registerHabitsTitle": "Le tue prime habit",
+  "@registerHabitsTitle": {
+    "description": "Registrazione, passo 4: titolo."
+  },
+  "registerHabitsBody": "Attiva quelle che vuoi iniziare oggi.",
+  "@registerHabitsBody": {
+    "description": "Registrazione, passo 4: descrizione."
+  },
+  "registerAccountEyebrow": "Passo 5 · Account",
+  "@registerAccountEyebrow": {
+    "description": "Registrazione, passo 5: soprattitolo."
+  },
+  "registerAccountTitle": "Salva i tuoi progressi",
+  "@registerAccountTitle": {
+    "description": "Registrazione, passo 5: titolo."
+  },
+  "registerAccountBody": "Per ora i progressi restano su questo telefono. Potrai creare un account più avanti.",
+  "@registerAccountBody": {
+    "description": "Registrazione, passo 5: descrizione."
+  },
+  "registerSkip": "Salta per ora",
+  "@registerSkip": {
+    "description": "Registrazione, passo 5: crea l'eroe senza account."
+  },
+  "registerSaveError": "Non è stato possibile salvare. Riprova.",
+  "@registerSaveError": {
+    "description": "Registrazione, passo 5: salvataggio dell'eroe fallito."
+  },
+  "registerSelectedCount": "{count, plural, =1{1 selezionata} other{{count} selezionate}}",
+  "@registerSelectedCount": {
+    "description": "Registrazione, passo 4: quante habit sono scelte.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "starterHabitWorkout": "Allenamento",
+  "@starterHabitWorkout": {
+    "description": "Catalogo delle prime habit: allenamento."
+  },
+  "starterHabitReading": "Lettura 20 min",
+  "@starterHabitReading": {
+    "description": "Catalogo delle prime habit: lettura."
+  },
+  "starterHabitMeditation": "Meditazione",
+  "@starterHabitMeditation": {
+    "description": "Catalogo delle prime habit: meditazione."
+  },
+  "starterHabitCreative": "Progetto creativo",
+  "@starterHabitCreative": {
+    "description": "Catalogo delle prime habit: progetto creativo."
+  },
+  "starterHabitRun": "Corsa",
+  "@starterHabitRun": {
+    "description": "Catalogo delle prime habit: corsa."
+  },
+  "starterHabitWater": "Bere acqua",
+  "@starterHabitWater": {
+    "description": "Catalogo delle prime habit: acqua."
+  },
+  "starterHabitStudy": "Studio 30 min",
+  "@starterHabitStudy": {
+    "description": "Catalogo delle prime habit: studio."
+  },
+  "starterHabitSleep": "Dormire presto",
+  "@starterHabitSleep": {
+    "description": "Catalogo delle prime habit: sonno."
+  },
+  "registerAvatarInitial": "Iniziale",
+  "@registerAvatarInitial": {
+    "description": "Registrazione, passo 2: l'avatar mostra l'iniziale."
+  },
+  "registerAvatarIcon": "Icona",
+  "@registerAvatarIcon": {
+    "description": "Registrazione, passo 2: l'avatar mostra un'icona."
+  },
+  "heroClassWarrior": "Guerriero",
+  "@heroClassWarrior": {
+    "description": "Nome della classe guerriero."
+  },
+  "heroClassScholar": "Studioso",
+  "@heroClassScholar": {
+    "description": "Nome della classe studioso."
+  },
+  "heroClassMonk": "Monaco",
+  "@heroClassMonk": {
+    "description": "Nome della classe monaco."
+  },
+  "heroClassCreator": "Creatore",
+  "@heroClassCreator": {
+    "description": "Nome della classe creatore."
+  },
+  "heroClassExplorer": "Esploratore",
+  "@heroClassExplorer": {
+    "description": "Nome della classe esploratore."
+  },
+  "heroClassWarriorTagline": "Forza & fitness",
+  "@heroClassWarriorTagline": {
+    "description": "Descrizione breve della classe guerriero."
+  },
+  "heroClassScholarTagline": "Mente & apprendimento",
+  "@heroClassScholarTagline": {
+    "description": "Descrizione breve della classe studioso."
+  },
+  "heroClassMonkTagline": "Equilibrio & mindfulness",
+  "@heroClassMonkTagline": {
+    "description": "Descrizione breve della classe monaco."
+  },
+  "heroClassCreatorTagline": "Creatività & progetti",
+  "@heroClassCreatorTagline": {
+    "description": "Descrizione breve della classe creatore."
+  },
+  "heroClassExplorerTagline": "Energia & avventura",
+  "@heroClassExplorerTagline": {
+    "description": "Descrizione breve della classe esploratore."
+  },
+  "onboardingHeader": "Come funziona",
+  "@onboardingHeader": {
+    "description": "Onboarding dopo la registrazione: intestazione."
+  },
+  "onboardingPosition": "{position} / {total}",
+  "@onboardingPosition": {
+    "description": "Onboarding: card corrente sul totale.",
+    "placeholders": {
+      "position": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "onboardingCompleteTitle": "Completa le tue habit",
+  "@onboardingCompleteTitle": {
+    "description": "Onboarding, card 1: titolo."
+  },
+  "onboardingCompleteBody": "Ogni habit che spunti vale un’EXP fissa in base alla difficoltà.",
+  "@onboardingCompleteBody": {
+    "description": "Onboarding, card 1: testo."
+  },
+  "onboardingExpTitle": "Accumula EXP e sali di livello",
+  "@onboardingExpTitle": {
+    "description": "Onboarding, card 2: titolo."
+  },
+  "onboardingExpBody": "L’EXP riempie la tua barra. Più habit completi, più veloce cresci.",
+  "@onboardingExpBody": {
+    "description": "Onboarding, card 2: testo."
+  },
+  "onboardingPointsTitle": "Ogni livello ti dà reward points",
+  "@onboardingPointsTitle": {
+    "description": "Onboarding, card 3: titolo."
+  },
+  "onboardingPointsBody": "A ogni level up ricevi punti. È l’unica valuta del gioco.",
+  "@onboardingPointsBody": {
+    "description": "Onboarding, card 3: testo."
+  },
+  "onboardingRewardsTitle": "Sblocca i premi che vuoi tu",
+  "@onboardingRewardsTitle": {
+    "description": "Onboarding, card 4: titolo."
+  },
+  "onboardingRewardsBody": "Spendi i punti sulle ricompense reali che crei tu. Poi il ciclo ricomincia.",
+  "@onboardingRewardsBody": {
+    "description": "Onboarding, card 4: testo."
+  },
+  "onboardingStart": "Inizia ora",
+  "@onboardingStart": {
+    "description": "Onboarding: pulsante dell'ultima card."
+  },
+  "onboardingSkip": "Salta",
+  "@onboardingSkip": {
+    "description": "Onboarding: chiude senza leggere il resto."
   }
 }

@@ -1177,6 +1177,342 @@ abstract class AppLocalizations {
   /// In it, this message translates to:
   /// **'Licenze open source'**
   String get creditsLicenses;
+
+  /// Registrazione: tasto per tornare al passo precedente (accessibilità).
+  ///
+  /// In it, this message translates to:
+  /// **'Indietro'**
+  String get registerBack;
+
+  /// Registrazione: avanzamento, letto dagli screen reader.
+  ///
+  /// In it, this message translates to:
+  /// **'Passo {step} di {total}'**
+  String registerProgress(int step, int total);
+
+  /// Registrazione, passi 1-3: pulsante per continuare.
+  ///
+  /// In it, this message translates to:
+  /// **'Avanti'**
+  String get registerNext;
+
+  /// Registrazione, passo 4: pulsante per continuare.
+  ///
+  /// In it, this message translates to:
+  /// **'Quasi fatto'**
+  String get registerAlmostDone;
+
+  /// Registrazione, passo 1: soprattitolo.
+  ///
+  /// In it, this message translates to:
+  /// **'Passo 1 · Il tuo eroe'**
+  String get registerNameEyebrow;
+
+  /// Registrazione, passo 1: titolo.
+  ///
+  /// In it, this message translates to:
+  /// **'Come ti chiami, eroe?'**
+  String get registerNameTitle;
+
+  /// Registrazione, passo 1: descrizione.
+  ///
+  /// In it, this message translates to:
+  /// **'Il nome con cui salirai di livello. Facoltativo.'**
+  String get registerNameBody;
+
+  /// Registrazione, passo 1: etichetta di accessibilità del campo nome.
+  ///
+  /// In it, this message translates to:
+  /// **'Nome eroe'**
+  String get registerNameLabel;
+
+  /// Registrazione, passo 1: segnaposto del campo nome.
+  ///
+  /// In it, this message translates to:
+  /// **'Il tuo nome eroe'**
+  String get registerNameHint;
+
+  /// Registrazione, passo 2: soprattitolo.
+  ///
+  /// In it, this message translates to:
+  /// **'Passo 2 · Aspetto'**
+  String get registerLookEyebrow;
+
+  /// Registrazione, passo 2: titolo.
+  ///
+  /// In it, this message translates to:
+  /// **'Dai un volto al tuo eroe'**
+  String get registerLookTitle;
+
+  /// Registrazione, passo 2: descrizione.
+  ///
+  /// In it, this message translates to:
+  /// **'Iniziale o icona, e il colore del personaggio.'**
+  String get registerLookBody;
+
+  /// Registrazione, passo 3: soprattitolo.
+  ///
+  /// In it, this message translates to:
+  /// **'Passo 3 · Classe'**
+  String get registerClassEyebrow;
+
+  /// Registrazione, passo 3: titolo.
+  ///
+  /// In it, this message translates to:
+  /// **'Scegli la tua classe'**
+  String get registerClassTitle;
+
+  /// Registrazione, passo 3: descrizione.
+  ///
+  /// In it, this message translates to:
+  /// **'Definisce lo stile e suggerisce le prime habit.'**
+  String get registerClassBody;
+
+  /// Registrazione, passo 4: soprattitolo.
+  ///
+  /// In it, this message translates to:
+  /// **'Passo 4 · Prime imprese'**
+  String get registerHabitsEyebrow;
+
+  /// Registrazione, passo 4: titolo.
+  ///
+  /// In it, this message translates to:
+  /// **'Le tue prime habit'**
+  String get registerHabitsTitle;
+
+  /// Registrazione, passo 4: descrizione.
+  ///
+  /// In it, this message translates to:
+  /// **'Attiva quelle che vuoi iniziare oggi.'**
+  String get registerHabitsBody;
+
+  /// Registrazione, passo 5: soprattitolo.
+  ///
+  /// In it, this message translates to:
+  /// **'Passo 5 · Account'**
+  String get registerAccountEyebrow;
+
+  /// Registrazione, passo 5: titolo.
+  ///
+  /// In it, this message translates to:
+  /// **'Salva i tuoi progressi'**
+  String get registerAccountTitle;
+
+  /// Registrazione, passo 5: descrizione.
+  ///
+  /// In it, this message translates to:
+  /// **'Per ora i progressi restano su questo telefono. Potrai creare un account più avanti.'**
+  String get registerAccountBody;
+
+  /// Registrazione, passo 5: crea l'eroe senza account.
+  ///
+  /// In it, this message translates to:
+  /// **'Salta per ora'**
+  String get registerSkip;
+
+  /// Registrazione, passo 5: salvataggio dell'eroe fallito.
+  ///
+  /// In it, this message translates to:
+  /// **'Non è stato possibile salvare. Riprova.'**
+  String get registerSaveError;
+
+  /// Registrazione, passo 4: quante habit sono scelte.
+  ///
+  /// In it, this message translates to:
+  /// **'{count, plural, =1{1 selezionata} other{{count} selezionate}}'**
+  String registerSelectedCount(int count);
+
+  /// Catalogo delle prime habit: allenamento.
+  ///
+  /// In it, this message translates to:
+  /// **'Allenamento'**
+  String get starterHabitWorkout;
+
+  /// Catalogo delle prime habit: lettura.
+  ///
+  /// In it, this message translates to:
+  /// **'Lettura 20 min'**
+  String get starterHabitReading;
+
+  /// Catalogo delle prime habit: meditazione.
+  ///
+  /// In it, this message translates to:
+  /// **'Meditazione'**
+  String get starterHabitMeditation;
+
+  /// Catalogo delle prime habit: progetto creativo.
+  ///
+  /// In it, this message translates to:
+  /// **'Progetto creativo'**
+  String get starterHabitCreative;
+
+  /// Catalogo delle prime habit: corsa.
+  ///
+  /// In it, this message translates to:
+  /// **'Corsa'**
+  String get starterHabitRun;
+
+  /// Catalogo delle prime habit: acqua.
+  ///
+  /// In it, this message translates to:
+  /// **'Bere acqua'**
+  String get starterHabitWater;
+
+  /// Catalogo delle prime habit: studio.
+  ///
+  /// In it, this message translates to:
+  /// **'Studio 30 min'**
+  String get starterHabitStudy;
+
+  /// Catalogo delle prime habit: sonno.
+  ///
+  /// In it, this message translates to:
+  /// **'Dormire presto'**
+  String get starterHabitSleep;
+
+  /// Registrazione, passo 2: l'avatar mostra l'iniziale.
+  ///
+  /// In it, this message translates to:
+  /// **'Iniziale'**
+  String get registerAvatarInitial;
+
+  /// Registrazione, passo 2: l'avatar mostra un'icona.
+  ///
+  /// In it, this message translates to:
+  /// **'Icona'**
+  String get registerAvatarIcon;
+
+  /// Nome della classe guerriero.
+  ///
+  /// In it, this message translates to:
+  /// **'Guerriero'**
+  String get heroClassWarrior;
+
+  /// Nome della classe studioso.
+  ///
+  /// In it, this message translates to:
+  /// **'Studioso'**
+  String get heroClassScholar;
+
+  /// Nome della classe monaco.
+  ///
+  /// In it, this message translates to:
+  /// **'Monaco'**
+  String get heroClassMonk;
+
+  /// Nome della classe creatore.
+  ///
+  /// In it, this message translates to:
+  /// **'Creatore'**
+  String get heroClassCreator;
+
+  /// Nome della classe esploratore.
+  ///
+  /// In it, this message translates to:
+  /// **'Esploratore'**
+  String get heroClassExplorer;
+
+  /// Descrizione breve della classe guerriero.
+  ///
+  /// In it, this message translates to:
+  /// **'Forza & fitness'**
+  String get heroClassWarriorTagline;
+
+  /// Descrizione breve della classe studioso.
+  ///
+  /// In it, this message translates to:
+  /// **'Mente & apprendimento'**
+  String get heroClassScholarTagline;
+
+  /// Descrizione breve della classe monaco.
+  ///
+  /// In it, this message translates to:
+  /// **'Equilibrio & mindfulness'**
+  String get heroClassMonkTagline;
+
+  /// Descrizione breve della classe creatore.
+  ///
+  /// In it, this message translates to:
+  /// **'Creatività & progetti'**
+  String get heroClassCreatorTagline;
+
+  /// Descrizione breve della classe esploratore.
+  ///
+  /// In it, this message translates to:
+  /// **'Energia & avventura'**
+  String get heroClassExplorerTagline;
+
+  /// Onboarding dopo la registrazione: intestazione.
+  ///
+  /// In it, this message translates to:
+  /// **'Come funziona'**
+  String get onboardingHeader;
+
+  /// Onboarding: card corrente sul totale.
+  ///
+  /// In it, this message translates to:
+  /// **'{position} / {total}'**
+  String onboardingPosition(int position, int total);
+
+  /// Onboarding, card 1: titolo.
+  ///
+  /// In it, this message translates to:
+  /// **'Completa le tue habit'**
+  String get onboardingCompleteTitle;
+
+  /// Onboarding, card 1: testo.
+  ///
+  /// In it, this message translates to:
+  /// **'Ogni habit che spunti vale un’EXP fissa in base alla difficoltà.'**
+  String get onboardingCompleteBody;
+
+  /// Onboarding, card 2: titolo.
+  ///
+  /// In it, this message translates to:
+  /// **'Accumula EXP e sali di livello'**
+  String get onboardingExpTitle;
+
+  /// Onboarding, card 2: testo.
+  ///
+  /// In it, this message translates to:
+  /// **'L’EXP riempie la tua barra. Più habit completi, più veloce cresci.'**
+  String get onboardingExpBody;
+
+  /// Onboarding, card 3: titolo.
+  ///
+  /// In it, this message translates to:
+  /// **'Ogni livello ti dà reward points'**
+  String get onboardingPointsTitle;
+
+  /// Onboarding, card 3: testo.
+  ///
+  /// In it, this message translates to:
+  /// **'A ogni level up ricevi punti. È l’unica valuta del gioco.'**
+  String get onboardingPointsBody;
+
+  /// Onboarding, card 4: titolo.
+  ///
+  /// In it, this message translates to:
+  /// **'Sblocca i premi che vuoi tu'**
+  String get onboardingRewardsTitle;
+
+  /// Onboarding, card 4: testo.
+  ///
+  /// In it, this message translates to:
+  /// **'Spendi i punti sulle ricompense reali che crei tu. Poi il ciclo ricomincia.'**
+  String get onboardingRewardsBody;
+
+  /// Onboarding: pulsante dell'ultima card.
+  ///
+  /// In it, this message translates to:
+  /// **'Inizia ora'**
+  String get onboardingStart;
+
+  /// Onboarding: chiude senza leggere il resto.
+  ///
+  /// In it, this message translates to:
+  /// **'Salta'**
+  String get onboardingSkip;
 }
 
 class _AppLocalizationsDelegate

@@ -30,4 +30,33 @@ void main() {
     expect(seen, [false]);
     expect(hero.level, 1);
   });
+
+  test('createHeroWithHabits writes nothing when it fails half way', () async {
+    var ids = 0;
+    final repo = InMemoryGameRepository(
+      newId: () => ++ids > 2 ? throw StateError('no more ids') : '$ids',
+    );
+    addTearDown(repo.dispose);
+    const draft = (
+      name: 'Run',
+      icon: 'run',
+      difficulty: Difficulty.easy,
+      frequency: Frequency.daily,
+      hue: HabitHue.red,
+    );
+
+    await expectLater(
+      repo.createHeroWithHabits(
+        avatarMode: AvatarMode.initial,
+        accent: AccentKey.sage,
+        theme: ThemeKey.light,
+        now: DateTime(2026, 3, 2),
+        habits: const [draft, draft],
+      ),
+      throwsStateError,
+    );
+
+    expect(await repo.watchHero().first, isNull);
+    expect(await repo.watchHabits().first, isEmpty);
+  });
 }

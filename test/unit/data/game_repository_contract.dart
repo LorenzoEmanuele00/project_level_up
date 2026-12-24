@@ -48,6 +48,130 @@ void runGameRepositoryContract(Future<GameRepository> Function() create) {
     return result as Completed;
   }
 
+  group('createHeroWithHabits', () {
+    const drafts = <NewHabit>[
+      (
+        name: 'Allenamento',
+        icon: 'gym',
+        difficulty: Difficulty.hard,
+        frequency: Frequency.x3,
+        hue: HabitHue.red,
+      ),
+      (
+        name: 'Lettura',
+        icon: 'book',
+        difficulty: Difficulty.easy,
+        frequency: Frequency.daily,
+        hue: HabitHue.blue,
+      ),
+      (
+        name: 'Meditazione',
+        icon: 'yoga',
+        difficulty: Difficulty.easy,
+        frequency: Frequency.daily,
+        hue: HabitHue.green,
+      ),
+    ];
+
+    Future<GameHero> register({
+      List<NewHabit> habits = drafts,
+      String? name = 'Ada',
+    }) => repo.createHeroWithHabits(
+      name: name,
+      avatarMode: AvatarMode.icon,
+      avatarIcon: 'rocket',
+      accent: AccentKey.sage,
+      heroClass: HeroClass.monk,
+      theme: ThemeKey.dark,
+      now: _monday,
+      habits: habits,
+    );
+
+    test('stores a level 1 hero with the given look', () async {
+      final hero = await register();
+
+      expect(hero.id, isNotEmpty);
+      expect(hero.userId, isNull);
+      expect((hero.level, hero.exp, hero.rewardPoints), (1, 0, 0));
+      expect(
+        (hero.name, hero.avatarMode, hero.avatarIcon),
+        ('Ada', AvatarMode.icon, 'rocket'),
+      );
+      expect(
+        (hero.accent, hero.heroClass, hero.theme),
+        (AccentKey.sage, HeroClass.monk, ThemeKey.dark),
+      );
+      expect(await repo.watchHero().first, hero);
+    });
+
+    test('stores the habits in the given order, with no history', () async {
+      await register();
+
+      final habits = await repo.watchHabits().first;
+
+      expect(habits.map((h) => h.name), [
+        'Allenamento',
+        'Lettura',
+        'Meditazione',
+      ]);
+      expect(
+        (habits.first.icon, habits.first.difficulty, habits.first.frequency),
+        ('gym', Difficulty.hard, Frequency.x3),
+      );
+      expect(habits.first.hue, HabitHue.red);
+      expect(habits.map((h) => h.streak + h.totalCompletions), [0, 0, 0]);
+      expect(habits.map((h) => h.id).toSet(), hasLength(3));
+    });
+
+    test('spaces the creation instants by 1 ms, the last one at now', () async {
+      await register();
+
+      final habits = await repo.watchHabits().first;
+      final now = _monday.toUtc();
+
+      expect(habits.map((h) => h.createdAt), [
+        now.subtract(const Duration(milliseconds: 2)),
+        now.subtract(const Duration(milliseconds: 1)),
+        now,
+      ]);
+    });
+
+    test('accepts an empty habit list', () async {
+      final hero = await register(habits: const []);
+
+      expect(await repo.watchHero().first, hero);
+      expect(await repo.watchHabits().first, isEmpty);
+    });
+
+    test('fails when a hero already exists and writes nothing', () async {
+      final existing = await newHero();
+
+      await expectLater(register(), throwsA(isA<HeroAlreadyExistsException>()));
+
+      expect(await repo.watchHero().first, existing);
+      expect(await repo.watchHabits().first, isEmpty);
+    });
+
+    test('of two concurrent calls only one writes', () async {
+      final first = register(name: 'Ada');
+      final second = register(name: 'Bob');
+
+      await expectLater(second, throwsA(isA<HeroAlreadyExistsException>()));
+      expect((await first).name, 'Ada');
+      expect(await repo.watchHabits().first, hasLength(3));
+    });
+
+    test('the streams follow', () async {
+      final hero = next(repo.watchHero(), (h) => h != null);
+      final habits = next(repo.watchHabits(), (h) => h.length == 3);
+
+      await register();
+
+      expect((await hero)?.name, 'Ada');
+      expect(await habits, hasLength(3));
+    });
+  });
+
   group('hero', () {
     test('streams null while no hero exists', () async {
       expect(await repo.watchHero().first, isNull);

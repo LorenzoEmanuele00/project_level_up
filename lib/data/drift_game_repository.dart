@@ -139,6 +139,42 @@ class DriftGameRepository implements GameRepository {
   }
 
   @override
+  Future<GameHero> createHeroWithHabits({
+    required AvatarMode avatarMode,
+    required AccentKey accent,
+    required ThemeKey theme,
+    required DateTime now,
+    required List<NewHabit> habits,
+    String? name,
+    String? avatarIcon,
+    HeroClass? heroClass,
+  }) => _db.transaction(() async {
+    final existing = await (_db.select(_db.heroes)..limit(1)).get();
+    if (existing.isNotEmpty) throw const HeroAlreadyExistsException();
+    final hero = await createHero(
+      avatarMode: avatarMode,
+      accent: accent,
+      theme: theme,
+      now: now,
+      name: name,
+      avatarIcon: avatarIcon,
+      heroClass: heroClass,
+    );
+    for (final (index, draft) in habits.indexed) {
+      await createHabit(
+        heroId: hero.id,
+        name: draft.name,
+        icon: draft.icon,
+        difficulty: draft.difficulty,
+        frequency: draft.frequency,
+        hue: draft.hue,
+        now: batchInstant(now, index, habits.length),
+      );
+    }
+    return hero;
+  });
+
+  @override
   Future<Habit> createHabit({
     required String heroId,
     required String name,

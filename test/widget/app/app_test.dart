@@ -10,14 +10,22 @@ import 'package:levelup/theme/colors.dart';
 import 'package:levelup/theme/palettes.dart';
 import 'package:levelup/ui/screens/home_screen.dart';
 
-/// Pumps the app on an in-memory repository (the day refresher reads it).
+/// Pumps the app on an in-memory repository with a hero, so it opens on the
+/// Home.
 /// The scope lives in the widget tree, so its timers go away with the test.
 Future<ProviderContainer> _pumpApp(WidgetTester tester) async {
+  final repo = InMemoryGameRepository();
+  await tester.runAsync(
+    () => repo.createHero(
+      avatarMode: AvatarMode.initial,
+      accent: AccentKey.terracotta,
+      theme: ThemeKey.light,
+      now: DateTime(2026, 12, 1),
+    ),
+  );
   await tester.pumpWidget(
     ProviderScope(
-      overrides: [
-        gameRepositoryProvider.overrideWithValue(InMemoryGameRepository()),
-      ],
+      overrides: [gameRepositoryProvider.overrideWithValue(repo)],
       child: const LevelUpApp(),
     ),
   );

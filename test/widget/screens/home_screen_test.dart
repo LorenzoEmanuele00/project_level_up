@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -28,6 +30,11 @@ class _FailingRepository extends InMemoryGameRepository {
   @override
   Stream<List<Habit>> watchHabits({bool includeArchived = false}) =>
       Stream.error(StateError('boom'));
+}
+
+class _SilentHeroRepository extends InMemoryGameRepository {
+  @override
+  Stream<GameHero?> watchHero() => StreamController<GameHero?>().stream;
 }
 
 class _Fixture {
@@ -562,10 +569,10 @@ void main() {
       expect(find.byType(HabitTile), findsNothing);
     });
 
-    testWidgets('shows nothing but the background while the hero is missing', (
+    testWidgets('shows nothing but the background while the hero loads', (
       tester,
     ) async {
-      final f = _fixture(tester);
+      final f = _fixture(tester, _SilentHeroRepository());
       await f.pump();
 
       expect(find.byType(HomeScreen), findsOneWidget);
