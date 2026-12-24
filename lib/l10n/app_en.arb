@@ -984,5 +984,17 @@
   "onboardingRewardsTitle": "Unlock the rewards you want",
   "onboardingRewardsBody": "Spend your points on real rewards you create. Then the loop starts again.",
   "onboardingStart": "Start now",
-  "onboardingSkip": "Skip"
+  "onboardingSkip": "Skip",
+  "reminderMorningTitle": "Today’s mission is waiting",
+  "reminderMorningBody": "Open LevelUp and pick your first habit.",
+  "reminderEveningTitle": "Today’s mission is still open",
+  "reminderEveningBody": "There’s still time: finish your remaining habits and earn EXP.",
+  "reminderChannelName": "Daily reminders",
+  "reminderDenied": "LevelUp notifications are blocked. Turn them on in your phone settings.",
+  "reminderOpenSettings": "Open phone settings",
+  "reminderSaveError": "Could not save. Try again.",
+  "reminderInviteTitle": "Would you like a morning and evening reminder?",
+  "reminderInviteAccept": "Turn on",
+  "reminderInviteLater": "Not now",
+  "reminderTurnOff": "Turn off reminders"
 }

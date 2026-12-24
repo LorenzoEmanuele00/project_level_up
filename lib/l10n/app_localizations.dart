@@ -1148,7 +1148,7 @@ abstract class AppLocalizations {
   /// **'Notifiche promemoria'**
   String get settingsRemindersLabel;
 
-  /// Orari dei promemoria mostrati nelle Impostazioni (segnaposto fino a PLU-23).
+  /// Orari fissi dei promemoria, mostrati sotto lo switch nelle Impostazioni.
   ///
   /// In it, this message translates to:
   /// **'08:00, 20:00'**
@@ -1513,6 +1513,78 @@ abstract class AppLocalizations {
   /// In it, this message translates to:
   /// **'Salta'**
   String get onboardingSkip;
+
+  /// Title of the morning reminder notification
+  ///
+  /// In it, this message translates to:
+  /// **'La missione di oggi ti aspetta'**
+  String get reminderMorningTitle;
+
+  /// Body of the morning reminder notification
+  ///
+  /// In it, this message translates to:
+  /// **'Apri LevelUp e scegli da quale habit partire.'**
+  String get reminderMorningBody;
+
+  /// Title of the evening reminder notification
+  ///
+  /// In it, this message translates to:
+  /// **'Missione di oggi ancora aperta'**
+  String get reminderEveningTitle;
+
+  /// Body of the evening reminder notification
+  ///
+  /// In it, this message translates to:
+  /// **'C’è ancora tempo: completa le habit rimaste e guadagna EXP.'**
+  String get reminderEveningBody;
+
+  /// Name of the Android notification channel of the reminders
+  ///
+  /// In it, this message translates to:
+  /// **'Promemoria giornalieri'**
+  String get reminderChannelName;
+
+  /// Note in the settings when reminders are wanted but the system blocks notifications
+  ///
+  /// In it, this message translates to:
+  /// **'Le notifiche di LevelUp sono bloccate. Attivale nelle impostazioni del telefono.'**
+  String get reminderDenied;
+
+  /// Button that opens the notification settings of the system
+  ///
+  /// In it, this message translates to:
+  /// **'Apri le impostazioni del telefono'**
+  String get reminderOpenSettings;
+
+  /// Shown in the settings when the reminder switch cannot be saved
+  ///
+  /// In it, this message translates to:
+  /// **'Non è stato possibile salvare. Riprova.'**
+  String get reminderSaveError;
+
+  /// Question of the dialog after the onboarding
+  ///
+  /// In it, this message translates to:
+  /// **'Vuoi un promemoria mattina e sera?'**
+  String get reminderInviteTitle;
+
+  /// Accepts the reminders
+  ///
+  /// In it, this message translates to:
+  /// **'Attiva'**
+  String get reminderInviteAccept;
+
+  /// Declines the reminders for now
+  ///
+  /// In it, this message translates to:
+  /// **'Non ora'**
+  String get reminderInviteLater;
+
+  /// Button under the blocked notifications note that gives the reminders up
+  ///
+  /// In it, this message translates to:
+  /// **'Disattiva i promemoria'**
+  String get reminderTurnOff;
 }
 
 class _AppLocalizationsDelegate

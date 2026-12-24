@@ -10,7 +10,7 @@ Costituzione del repo: regole che Claude Code e chiunque contribuisca devono ris
 
 ## Stack
 
-Flutter, piattaforme solo iOS e Android. `go_router` · Riverpod (stato) · drift/SQLite (persistenza locale) · Supabase (auth Apple/Google/email + sync cloud) · `flutter_local_notifications` + `timezone` (promemoria locali). Font Space Mono, icone SVG Streamline (line).
+Flutter, piattaforme solo iOS e Android. `go_router` · Riverpod (stato) · drift/SQLite (persistenza locale) · Supabase (auth Apple/Google/email + sync cloud) · `flutter_local_notifications` + `timezone` + `app_settings` (promemoria locali). Font Space Mono, icone SVG Streamline (line).
 
 ID app `com.lorenzoemanuele.levelup` (pacchetto Dart `levelup`) — immutabile dopo la pubblicazione.
 
