@@ -6,6 +6,7 @@ import 'package:levelup/notifications/local_notification_gateway.dart';
 import 'package:levelup/notifications/notification_gateway.dart';
 
 const _channel = MethodChannel('dexterous.com/flutter/local_notifications');
+const _clockChannel = MethodChannel('levelup/reminder_clock');
 const _settingsChannel = MethodChannel('com.spencerccf.app_settings/methods');
 
 /// Far enough ahead that the plugin accepts it as future.
@@ -30,13 +31,19 @@ void main() {
   setUp(() {
     calls = [];
     failing = {};
-    answers = {'initialize': true};
+    answers = {'initialize': true, 'timeZoneName': 'Asia/Tokyo'};
     messenger.setMockMethodCallHandler(_channel, (call) async {
       calls.add(call);
       if (failing.contains(call.method)) throw PlatformException(code: 'x');
       return answers[call.method];
     });
+    messenger.setMockMethodCallHandler(_clockChannel, (call) async {
+      calls.add(call);
+      if (failing.contains(call.method)) throw PlatformException(code: 'x');
+      return answers[call.method];
+    });
     addTearDown(() {
+      messenger.setMockMethodCallHandler(_clockChannel, null);
       messenger.setMockMethodCallHandler(_channel, null);
       debugDefaultTargetPlatformOverride = null;
     });
@@ -86,18 +93,17 @@ void main() {
     expect(calls.where((c) => c.method == 'initialize'), hasLength(2));
   });
 
-  test('schedules the instant as UTC, inexact, on the channel', () async {
+  test('schedules the wall time of the device zone on Android', () async {
     await on(TargetPlatform.android).schedule(_note());
 
     final sent = args('zonedSchedule');
     expect(sent['id'], 7);
     expect(sent['title'], 'Title');
     expect(sent['body'], 'Body');
-    expect(sent['timeZoneName'], 'Etc/UTC');
-    expect(
-      sent['scheduledDateTime'],
-      _at.toUtc().toIso8601String().split('.').first,
-    );
+    expect(sent['timeZoneName'], 'Asia/Tokyo');
+    expect(sent['scheduledDateTime'], '2100-06-01T08:00:00');
+    // Tells the native side the entry holds a wall time.
+    expect(sent['payload'], 'wall-clock');
     expect(sent, isNot(contains('matchDateTimeComponents')));
     final android = sent['platformSpecifics']! as Map<Object?, Object?>;
     expect(android['channelId'], 'daily_reminders');
@@ -111,11 +117,12 @@ void main() {
     await gateway.schedule(_note());
     await gateway.schedule(_note());
 
-    expect(calls.map((c) => c.method).where((m) => m != 'initialize'), [
-      'createNotificationChannel',
-      'zonedSchedule',
-      'zonedSchedule',
-    ]);
+    expect(
+      calls
+          .map((c) => c.method)
+          .where((m) => m != 'initialize' && m != 'timeZoneName'),
+      ['createNotificationChannel', 'zonedSchedule', 'zonedSchedule'],
+    );
     final channel = args('createNotificationChannel');
     expect(channel['id'], 'daily_reminders');
     expect(channel['name'], 'Daily');
@@ -154,6 +161,61 @@ void main() {
     final sent = args('zonedSchedule');
     expect(sent['scheduledDateTimeISO8601'], _at.toUtc().toIso8601String());
     expect(sent['timeZoneName'], 'Etc/UTC');
+  });
+
+  test('reads the device zone at every schedule on Android', () async {
+    final gateway = on(TargetPlatform.android);
+    await gateway.schedule(_note());
+    calls.clear();
+    answers['timeZoneName'] = 'America/New_York';
+
+    await gateway.schedule(_note());
+
+    expect(args('zonedSchedule')['timeZoneName'], 'America/New_York');
+    expect(args('zonedSchedule')['scheduledDateTime'], '2100-06-01T08:00:00');
+  });
+
+  test('schedules nothing without the device zone', () async {
+    final gateway = on(TargetPlatform.android);
+    failing.add('timeZoneName');
+
+    await expectLater(
+      gateway.schedule(_note()),
+      throwsA(isA<PlatformException>()),
+    );
+
+    expect(calls.map((c) => c.method), isNot(contains('zonedSchedule')));
+  });
+
+  test(
+    'frees the pending ones from their zone after scheduling on iOS',
+    () async {
+      await on(TargetPlatform.iOS).schedule(_note());
+
+      expect(calls.map((c) => c.method).where((m) => m != 'initialize'), [
+        'zonedSchedule',
+        'floatPendingReminders',
+      ]);
+    },
+  );
+
+  test('a failure to free them on iOS is not swallowed', () async {
+    final gateway = on(TargetPlatform.iOS);
+    failing.add('floatPendingReminders');
+
+    await expectLater(
+      gateway.schedule(_note()),
+      throwsA(isA<PlatformException>()),
+    );
+  });
+
+  test('has nothing to free on Android', () async {
+    await on(TargetPlatform.android).schedule(_note());
+
+    expect(
+      calls.map((c) => c.method),
+      isNot(contains('floatPendingReminders')),
+    );
   });
 
   test('cancels by id and reads the pending ones', () async {

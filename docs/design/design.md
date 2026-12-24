@@ -305,6 +305,10 @@ Due notifiche al giorno alle **08:00** e **20:00** (ora locale, non configurabil
 
 - **Quando arrivano**: per ogni giorno e orario futuro, solo se almeno una habit attiva è dovuta quel giorno (`isDueOn`) e non ancora completata (`isDoneOn`). Senza Hero o senza habit: nessuna.
 - **Pianificazione**: finestra mobile di 28 giorni di notifiche singole (al massimo 56, sotto il limite iOS di 64), senza ripetizione giornaliera; si riallinea all'avvio, al rientro in app, al cambio di giorno e a ogni modifica di habit, completamenti o lingua. Ciò che non è più voluto viene annullato; a promemoria attivi e permessi una notifica con orario passato non si annulla mai (l’allarme inesatto può non essere ancora scattato; l’orario si ricava dall’id), mentre da spenti o negati si annulla tutto. Al rientro in app si riprova ciò che era fallito. Senza aprire l'app per 28 giorni i promemoria finiscono.
+- **Cambio di fuso**: 08:00 e 20:00 restano l’ora locale del dispositivo anche ad app chiusa. Il codice nativo dipende dagli interni di `flutter_local_notifications`, fissata alla 23.2.0 (un test fallisce se cambia).
+  - *iOS*: dopo ogni programmazione il trigger in attesa viene riscritto senza fuso né calendario nei componenti (anche `Calendar.current` porta con sé un fuso e lo bloccherebbe): `ios/Runner/ReminderClock.swift`.
+  - *Android*: il plugin salva ora di parete e nome del fuso del dispositivo; `ReminderZoneReceiver` (cambio di fuso, riavvio, aggiornamento dell’app) sostituisce il fuso e riarma gli allarmi. Un promemoria già scaduto non viene spostato; se l’ora di parete nel nuovo fuso è già passata viene annullato (su iOS semplicemente non scatta).
+  - *Programmati dalla build precedente (UTC)*: su Android vengono convertiti all’aggiornamento, nel fuso di quel momento; su iOS restano legati al fuso vecchio finché l’app non viene aperta.
 - **Android**: allarmi inesatti (nessun permesso per allarmi esatti): la consegna può tardare rispetto all’orario; sull’emulatore API 37 la finestra assegnata era di un’ora.
 - **Permesso**: si salva il desiderio dell'utente (tabella locale `reminder_settings`, esclusa dal futuro sync); il permesso del sistema (su Android anche il canale bloccato dall’utente, che conta come negato) si legge all'avvio e a ogni rientro, e non si chiede mai all'avvio.
 - **Impostazioni**: switch «Notifiche promemoria». Attivarlo salva il desiderio e chiede il permesso; se è negato lo switch appare spento, con una nota, il pulsante «Apri le impostazioni del telefono» e «Disattiva i promemoria» per ritirare il desiderio. Concedendolo lì, al rientro i promemoria partono.
@@ -316,7 +320,7 @@ Due notifiche al giorno alle **08:00** e **20:00** (ora locale, non configurabil
 | Mattina | La missione di oggi ti aspetta | Apri LevelUp e scegli da quale habit partire. |
 | Sera | Missione di oggi ancora aperta | C’è ancora tempo: completa le habit rimaste e guadagna EXP. |
 
-Codice: `lib/domain/reminder_plan.dart` (regola pura), `lib/notifications/` (gateway verso i plugin, unico a importarli, e scheduler), `lib/state/reminder_providers.dart`, `lib/app/reminder_syncer.dart`.
+Codice: `lib/domain/reminder_plan.dart` (regola pura), `lib/notifications/` (gateway verso i plugin, unico a importarli, e scheduler), il canale nativo `levelup/reminder_clock` (`MainActivity.kt`, `ReminderZone*.kt`, `ReminderClock.swift`; test JUnit in `android/app/src/test/` e XCTest in `ios/RunnerTests/`), `lib/state/reminder_providers.dart`, `lib/app/reminder_syncer.dart`.
 
 ---
 

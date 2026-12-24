@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:app_settings/app_settings.dart';
 import 'package:flutter/foundation.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:levelup/notifications/notification_gateway.dart';
 import 'package:timezone/timezone.dart' as tz;
@@ -9,6 +10,14 @@ import 'package:timezone/timezone.dart' as tz;
 /// Drawable of the status bar icon (kept in release by `res/raw/keep.xml`).
 const _androidIcon = 'ic_notification';
 const _androidChannelId = 'daily_reminders';
+
+/// Our own native code (`ReminderZoneReceiver`, `ReminderClock.swift`), which
+/// keeps the reminders at their local time when the time zone changes.
+const _clock = MethodChannel('levelup/reminder_clock');
+
+/// Payload of an Android entry that holds a wall time and the zone of the
+/// device; the native code reads it.
+const _wallClockPayload = 'wall-clock';
 
 /// [NotificationGateway] on the plugins of Android and iOS.
 class LocalNotificationGateway implements NotificationGateway {
@@ -92,17 +101,26 @@ class LocalNotificationGateway implements NotificationGateway {
     ];
   }
 
-  /// The instant goes to the system as UTC, so no time zone database is
-  /// needed: the local time was already turned into an instant.
+  /// A reminder is a wall clock time and must stay one in any time zone, with
+  /// the app closed too. No time zone database is needed:
+  ///
+  /// - Android keeps the wall time with the name of the device zone, which the
+  ///   native receiver replaces when the zone changes;
+  /// - iOS is given the instant as UTC, then the native code removes the zone
+  ///   from the pending trigger.
   @override
   Future<void> schedule(ReminderNotification notification) async {
     await _ready();
     await _ensureChannel(notification.channelName);
+    final isAndroid = defaultTargetPlatform == TargetPlatform.android;
     await _plugin.zonedSchedule(
       id: notification.id,
       title: notification.title,
       body: notification.body,
-      scheduledDate: tz.TZDateTime.from(notification.at, tz.UTC),
+      scheduledDate: isAndroid
+          ? await _inDeviceZone(notification.at)
+          : tz.TZDateTime.from(notification.at, tz.UTC),
+      payload: isAndroid ? _wallClockPayload : null,
       // Inexact: no permission for exact alarms.
       androidScheduleMode: AndroidScheduleMode.inexactAllowWhileIdle,
       notificationDetails: NotificationDetails(
@@ -112,6 +130,28 @@ class LocalNotificationGateway implements NotificationGateway {
         ),
         iOS: const DarwinNotificationDetails(),
       ),
+    );
+    if (defaultTargetPlatform == TargetPlatform.iOS) {
+      await _clock.invokeMethod<void>('floatPendingReminders');
+    }
+  }
+
+  /// The wall time of [at] under the name of the device zone. The offset only
+  /// serves the check of the plugin that the time is still to come.
+  Future<tz.TZDateTime> _inDeviceZone(DateTime at) async {
+    final name = (await _clock.invokeMethod<String>('timeZoneName'))!;
+    final offset = tz.TimeZone(
+      at.timeZoneOffset,
+      isDst: false,
+      abbreviation: name,
+    );
+    return tz.TZDateTime(
+      tz.Location(name, [tz.minTime], [0], [offset]),
+      at.year,
+      at.month,
+      at.day,
+      at.hour,
+      at.minute,
     );
   }
 
