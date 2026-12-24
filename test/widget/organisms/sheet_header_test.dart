@@ -1,3 +1,4 @@
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:levelup/ui/atoms/app_icon.dart';
 import 'package:levelup/ui/organisms/sheet_header.dart';
@@ -76,5 +77,27 @@ void main() {
     await tester.tap(find.bySemanticsLabel('Nuova'));
 
     expect(actions, 1);
+  });
+
+  testWidgets('keeps one line unless asked to wrap the title', (tester) async {
+    for (final wrap in [false, true]) {
+      await tester.pumpWidget(
+        widgetHost(
+          SizedBox(
+            width: 200,
+            child: SheetHeader(
+              title: 'Un titolo molto lungo',
+              closeLabel: 'Chiudi',
+              onClose: () {},
+              wrapTitle: wrap,
+            ),
+          ),
+        ),
+      );
+
+      final title = tester.widget<Text>(find.text('Un titolo molto lungo'));
+      expect(title.maxLines, wrap ? isNull : 1);
+      expect(title.overflow, wrap ? isNull : TextOverflow.ellipsis);
+    }
   });
 }

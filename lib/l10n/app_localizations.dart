@@ -218,29 +218,83 @@ abstract class AppLocalizations {
   /// **'Apri la missione di oggi'**
   String get homeOpenMission;
 
-  /// Titolo delle schermate segnaposto.
-  ///
-  /// In it, this message translates to:
-  /// **'Prossimamente'**
-  String get comingSoonTitle;
-
-  /// Testo delle schermate segnaposto.
-  ///
-  /// In it, this message translates to:
-  /// **'Questa sezione arriva presto.'**
-  String get comingSoonBody;
-
   /// Etichetta di accessibilità del pulsante che chiude uno sheet a tutta altezza.
   ///
   /// In it, this message translates to:
   /// **'Chiudi'**
   String get sheetClose;
 
-  /// Nome della schermata segnaposto della missione.
+  /// Titolo dello sheet della missione di oggi.
   ///
   /// In it, this message translates to:
   /// **'Missione di oggi'**
-  String get comingSoonMission;
+  String get missionTitle;
+
+  /// Habit dovute completate, sotto la percentuale nel ring della missione.
+  ///
+  /// In it, this message translates to:
+  /// **'{done} di {due}'**
+  String missionRingCount(int done, int due);
+
+  /// Riga sotto il ring quando tutte le habit dovute sono fatte.
+  ///
+  /// In it, this message translates to:
+  /// **'Missione completata'**
+  String get missionCompleted;
+
+  /// Messaggio quando il caricamento delle statistiche fallisce.
+  ///
+  /// In it, this message translates to:
+  /// **'Impossibile caricare le statistiche'**
+  String get missionLoadError;
+
+  /// Metrica della missione: EXP guadagnati oggi.
+  ///
+  /// In it, this message translates to:
+  /// **'EXP oggi'**
+  String get missionStatExpToday;
+
+  /// Metrica della missione: record di streak di sempre.
+  ///
+  /// In it, this message translates to:
+  /// **'Streak più lunga'**
+  String get missionStatBestStreak;
+
+  /// Metrica della missione: completamenti di oggi e dei sei giorni prima.
+  ///
+  /// In it, this message translates to:
+  /// **'Completate 7 giorni'**
+  String get missionStatLast7Days;
+
+  /// Metrica della missione: quota settimanale già fatta.
+  ///
+  /// In it, this message translates to:
+  /// **'Tasso settimanale'**
+  String get missionStatWeeklyRate;
+
+  /// Titolo del grafico dei completamenti della settimana.
+  ///
+  /// In it, this message translates to:
+  /// **'Completate questa settimana'**
+  String get missionChartCompletions;
+
+  /// Titolo del grafico degli EXP della settimana.
+  ///
+  /// In it, this message translates to:
+  /// **'EXP questa settimana'**
+  String get missionChartExp;
+
+  /// Titolo dell'elenco della costanza settimanale delle habit dovute oggi.
+  ///
+  /// In it, this message translates to:
+  /// **'Costanza per habit'**
+  String get missionConsistencyTitle;
+
+  /// Stato di accessibilità di una riga di costanza: habit già completata oggi.
+  ///
+  /// In it, this message translates to:
+  /// **'Completata oggi'**
+  String get missionConsistencyDoneToday;
 
   /// Sopratitolo dell'overlay che appare dopo aver completato una habit.
   ///

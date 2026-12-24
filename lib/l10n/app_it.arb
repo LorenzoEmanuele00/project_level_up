@@ -129,21 +129,67 @@
   "@homeOpenMission": {
     "description": "Etichetta di accessibilità dell'area statistiche nella Home."
   },
-  "comingSoonTitle": "Prossimamente",
-  "@comingSoonTitle": {
-    "description": "Titolo delle schermate segnaposto."
-  },
-  "comingSoonBody": "Questa sezione arriva presto.",
-  "@comingSoonBody": {
-    "description": "Testo delle schermate segnaposto."
-  },
   "sheetClose": "Chiudi",
   "@sheetClose": {
     "description": "Etichetta di accessibilità del pulsante che chiude uno sheet a tutta altezza."
   },
-  "comingSoonMission": "Missione di oggi",
-  "@comingSoonMission": {
-    "description": "Nome della schermata segnaposto della missione."
+  "missionTitle": "Missione di oggi",
+  "@missionTitle": {
+    "description": "Titolo dello sheet della missione di oggi."
+  },
+  "missionRingCount": "{done} di {due}",
+  "@missionRingCount": {
+    "description": "Habit dovute completate, sotto la percentuale nel ring della missione.",
+    "placeholders": {
+      "done": {
+        "type": "int",
+        "format": "decimalPattern"
+      },
+      "due": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "missionCompleted": "Missione completata",
+  "@missionCompleted": {
+    "description": "Riga sotto il ring quando tutte le habit dovute sono fatte."
+  },
+  "missionLoadError": "Impossibile caricare le statistiche",
+  "@missionLoadError": {
+    "description": "Messaggio quando il caricamento delle statistiche fallisce."
+  },
+  "missionStatExpToday": "EXP oggi",
+  "@missionStatExpToday": {
+    "description": "Metrica della missione: EXP guadagnati oggi."
+  },
+  "missionStatBestStreak": "Streak più lunga",
+  "@missionStatBestStreak": {
+    "description": "Metrica della missione: record di streak di sempre."
+  },
+  "missionStatLast7Days": "Completate 7 giorni",
+  "@missionStatLast7Days": {
+    "description": "Metrica della missione: completamenti di oggi e dei sei giorni prima."
+  },
+  "missionStatWeeklyRate": "Tasso settimanale",
+  "@missionStatWeeklyRate": {
+    "description": "Metrica della missione: quota settimanale già fatta."
+  },
+  "missionChartCompletions": "Completate questa settimana",
+  "@missionChartCompletions": {
+    "description": "Titolo del grafico dei completamenti della settimana."
+  },
+  "missionChartExp": "EXP questa settimana",
+  "@missionChartExp": {
+    "description": "Titolo del grafico degli EXP della settimana."
+  },
+  "missionConsistencyTitle": "Costanza per habit",
+  "@missionConsistencyTitle": {
+    "description": "Titolo dell'elenco della costanza settimanale delle habit dovute oggi."
+  },
+  "missionConsistencyDoneToday": "Completata oggi",
+  "@missionConsistencyDoneToday": {
+    "description": "Stato di accessibilità di una riga di costanza: habit già completata oggi."
   },
   "overlayExpTitle": "Habit completata",
   "@overlayExpTitle": {

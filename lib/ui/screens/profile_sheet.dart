@@ -20,6 +20,7 @@ import 'package:levelup/ui/molecules/medal_progress_row.dart';
 import 'package:levelup/ui/molecules/section_header.dart';
 import 'package:levelup/ui/molecules/settings_card.dart';
 import 'package:levelup/ui/molecules/stat_card.dart';
+import 'package:levelup/ui/molecules/two_column_grid.dart';
 import 'package:levelup/ui/organisms/sheet_header.dart';
 import 'package:levelup/ui/organisms/theme_switch_row.dart';
 import 'package:material_ui/material_ui.dart';
@@ -195,23 +196,7 @@ class _StatGrid extends ConsumerWidget {
         label: l10n.profileStatMedals,
       ),
     ];
-    return Column(
-      children: [
-        for (var row = 0; row < cards.length; row += 2) ...[
-          if (row > 0) const SizedBox(height: Spacing.gridGap),
-          IntrinsicHeight(
-            child: Row(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                Expanded(child: cards[row]),
-                const SizedBox(width: Spacing.gridGap),
-                Expanded(child: cards[row + 1]),
-              ],
-            ),
-          ),
-        ],
-      ],
-    );
+    return TwoColumnGrid(children: cards);
   }
 }
 

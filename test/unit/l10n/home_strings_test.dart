@@ -43,9 +43,15 @@ void main() {
     expect(en.statExp, 'EXP');
   });
 
-  test('coming soon sheets are named per section', () {
-    expect(it.comingSoonMission, 'Missione di oggi');
-    expect(it.comingSoonTitle, 'Prossimamente');
+  test('the mission sheet strings exist in both languages', () {
+    expect(it.missionTitle, 'Missione di oggi');
+    expect(en.missionTitle, "Today's mission");
+    expect(it.missionRingCount(4, 6), '4 di 6');
+    expect(en.missionRingCount(4, 6), '4 of 6');
+    expect(it.missionCompleted, 'Missione completata');
+    expect(en.missionCompleted, 'Mission complete');
+    expect(it.missionLoadError, isNotEmpty);
+    expect(en.missionLoadError, isNotEmpty);
     expect(en.sheetClose, 'Close');
   });
 

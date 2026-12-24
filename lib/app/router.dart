@@ -4,11 +4,10 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:levelup/app/rise_page.dart';
-import 'package:levelup/ui/l10n/l10n.dart';
 import 'package:levelup/ui/screens/all_habits_sheet.dart';
-import 'package:levelup/ui/screens/coming_soon_sheet.dart';
 import 'package:levelup/ui/screens/habit_form_screen.dart';
 import 'package:levelup/ui/screens/home_screen.dart';
+import 'package:levelup/ui/screens/mission_stats_sheet.dart';
 import 'package:levelup/ui/screens/profile_sheet.dart';
 import 'package:levelup/ui/screens/reward_form_screen.dart';
 import 'package:levelup/ui/screens/reward_shop_sheet.dart';
@@ -40,26 +39,13 @@ abstract final class AppRoutes {
   static const habitEditPattern = '/habits/:id/edit';
 }
 
-typedef _SectionName = String Function(BuildContext context);
-
 /// Closes a sheet; when it is the only page (opened with `go` or a link) it
 /// goes to the Home instead of popping an empty stack.
 void _close(BuildContext context) =>
     context.canPop() ? context.pop() : context.go(AppRoutes.home);
 
-/// A placeholder sheet that rises from the bottom; replaced route by route
-/// by the cards that build the real sheets.
-GoRoute _comingSoon(String path, _SectionName section) => GoRoute(
-  path: path,
-  pageBuilder: (context, state) => risePage(
-    key: state.pageKey,
-    child: ComingSoonSheet(section: section, onClose: () => _close(context)),
-  ),
-);
-
-/// App router: the Home on `/`, the all-habits sheet, the habit and reward
-/// forms (new and edit) and the placeholder sheets of the sections not built
-/// yet.
+/// App router: the Home on `/`, the sheets of its sections and the habit and
+/// reward forms (new and edit).
 final routerProvider = Provider<GoRouter>((ref) {
   final router = GoRouter(
     routes: [
@@ -109,7 +95,13 @@ final routerProvider = Provider<GoRouter>((ref) {
           ),
         ),
       ),
-      _comingSoon(AppRoutes.mission, (c) => c.l10n.comingSoonMission),
+      GoRoute(
+        path: AppRoutes.mission,
+        pageBuilder: (context, state) => risePage(
+          key: state.pageKey,
+          child: MissionStatsSheet(onClose: () => _close(context)),
+        ),
+      ),
       GoRoute(
         path: AppRoutes.habits,
         pageBuilder: (context, state) => risePage(

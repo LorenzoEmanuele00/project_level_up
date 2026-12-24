@@ -18,8 +18,9 @@ enum SectionSize {
 }
 
 /// Heading of a section with an optional action on the right ("see all").
-/// The action is shown only with [actionLabel]; without [onAction] it is
-/// inert. A long title takes one line and is cut with an ellipsis; a long
+/// [actionLabel] is a button only with [onAction]; without it, it is plain
+/// text. A long title takes one line and is cut with an ellipsis, unless
+/// [wrapTitle] lets it take more lines; a long
 /// action shrinks to fit at most half of the row (keeping its 44 px tap area).
 class SectionHeader extends StatelessWidget {
   const SectionHeader({
@@ -27,6 +28,7 @@ class SectionHeader extends StatelessWidget {
     this.size = SectionSize.lg,
     this.actionLabel,
     this.onAction,
+    this.wrapTitle = false,
     super.key,
   });
 
@@ -34,6 +36,7 @@ class SectionHeader extends StatelessWidget {
   final SectionSize size;
   final String? actionLabel;
   final VoidCallback? onAction;
+  final bool wrapTitle;
 
   @override
   Widget build(BuildContext context) {
@@ -47,8 +50,8 @@ class SectionHeader extends StatelessWidget {
               header: true,
               child: Text(
                 title,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
+                maxLines: wrapTitle ? null : 1,
+                overflow: wrapTitle ? null : TextOverflow.ellipsis,
                 style: size.style.copyWith(color: colors.onCanvas),
               ),
             ),
@@ -58,32 +61,42 @@ class SectionHeader extends StatelessWidget {
               constraints: BoxConstraints(
                 maxWidth: constraints.maxWidth * _actionMaxShare,
               ),
-              child: Pressable(
-                onTap: onAction,
-                child: ConstrainedBox(
-                  constraints: const BoxConstraints(
-                    minWidth: AppSizes.minTapTarget,
-                    minHeight: AppSizes.minTapTarget,
-                  ),
-                  child: Center(
-                    widthFactor: 1,
-                    child: FittedBox(
-                      fit: BoxFit.scaleDown,
-                      child: Text(
-                        actionLabel,
-                        maxLines: 1,
-                        style: AppText.caption.copyWith(
-                          fontWeight: FontWeight.w700,
-                          color: colors.onCanvas2,
-                        ),
-                      ),
-                    ),
-                  ),
-                ),
-              ),
+              child: _Action(label: actionLabel, onTap: onAction),
             ),
         ],
       ),
     );
+  }
+}
+
+class _Action extends StatelessWidget {
+  const _Action({required this.label, required this.onTap});
+
+  final String label;
+  final VoidCallback? onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final content = ConstrainedBox(
+      constraints: const BoxConstraints(
+        minWidth: AppSizes.minTapTarget,
+        minHeight: AppSizes.minTapTarget,
+      ),
+      child: Center(
+        widthFactor: 1,
+        child: FittedBox(
+          fit: BoxFit.scaleDown,
+          child: Text(
+            label,
+            maxLines: 1,
+            style: AppText.caption.copyWith(
+              fontWeight: FontWeight.w700,
+              color: context.colors.onCanvas2,
+            ),
+          ),
+        ),
+      ),
+    );
+    return onTap == null ? content : Pressable(onTap: onTap, child: content);
   }
 }

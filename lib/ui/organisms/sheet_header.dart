@@ -20,6 +20,7 @@ class SheetHeader extends StatelessWidget {
     this.actionLabel,
     this.onAction,
     this.actionIcon = _actionIcon,
+    this.wrapTitle = false,
     super.key,
   });
 
@@ -31,6 +32,9 @@ class SheetHeader extends StatelessWidget {
 
   /// Icon key of the action; a plus by default.
   final String actionIcon;
+
+  /// Lets a long [title] take more lines instead of cutting it.
+  final bool wrapTitle;
 
   @override
   Widget build(BuildContext context) {
@@ -53,8 +57,8 @@ class SheetHeader extends StatelessWidget {
           Expanded(
             child: Text(
               title,
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
+              maxLines: wrapTitle ? null : 1,
+              overflow: wrapTitle ? null : TextOverflow.ellipsis,
               style: AppText.sheetTitle.copyWith(color: colors.onCanvas),
             ),
           ),
