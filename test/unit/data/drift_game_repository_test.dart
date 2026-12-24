@@ -108,6 +108,35 @@ void main() {
       },
     );
 
+    test(
+      'createHeroWithHabits rolls back hero and habits when a write fails',
+      () async {
+        // Every id is the same: the second habit hits the primary key.
+        forcedId = 'same';
+        const draft = (
+          name: 'Run',
+          icon: 'run',
+          difficulty: Difficulty.easy,
+          frequency: Frequency.daily,
+          hue: HabitHue.red,
+        );
+
+        await expectLater(
+          repo.createHeroWithHabits(
+            avatarMode: AvatarMode.initial,
+            accent: AccentKey.sage,
+            theme: ThemeKey.light,
+            now: _monday,
+            habits: const [draft, draft],
+          ),
+          throwsA(isA<SqliteException>()),
+        );
+
+        expect(await db.select(db.heroes).get(), isEmpty);
+        expect(await db.select(db.habits).get(), isEmpty);
+      },
+    );
+
     Future<(GameHero, Reward)> richHeroWithReward(
       Habit habit,
       GameHero hero, {

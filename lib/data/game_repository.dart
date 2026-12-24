@@ -17,6 +17,23 @@ class EntityNotFoundException implements Exception {
   String toString() => 'EntityNotFoundException: no $entity with id "$id"';
 }
 
+/// Thrown when registering while a hero is already stored.
+class HeroAlreadyExistsException implements Exception {
+  const HeroAlreadyExistsException();
+
+  @override
+  String toString() => 'HeroAlreadyExistsException: a hero already exists';
+}
+
+/// A habit still to be created, as chosen at registration.
+typedef NewHabit = ({
+  String name,
+  String icon,
+  Difficulty difficulty,
+  Frequency frequency,
+  HabitHue hue,
+});
+
 /// Thrown when redeeming a reward that was already redeemed.
 class RewardAlreadyRedeemedException implements Exception {
   const RewardAlreadyRedeemedException(this.rewardId);
@@ -77,6 +94,21 @@ abstract interface class GameRepository {
     required ThemeKey theme,
     required DateTime now,
     String? userId,
+    String? name,
+    String? avatarIcon,
+    HeroClass? heroClass,
+  });
+
+  /// Creates the first hero (as [createHero]) together with its [habits], all
+  /// or nothing. The habits keep their order: each is created 1 ms after the
+  /// one before it, the last at [now]. Throws [HeroAlreadyExistsException],
+  /// writing nothing, when any hero is already stored.
+  Future<GameHero> createHeroWithHabits({
+    required AvatarMode avatarMode,
+    required AccentKey accent,
+    required ThemeKey theme,
+    required DateTime now,
+    required List<NewHabit> habits,
     String? name,
     String? avatarIcon,
     HeroClass? heroClass,
