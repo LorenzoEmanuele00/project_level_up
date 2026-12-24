@@ -16,8 +16,8 @@ import 'package:levelup/ui/motion/entrance.dart';
 import 'package:levelup/ui/overlays/exp_overlay.dart';
 import 'package:levelup/ui/overlays/level_up_overlay.dart';
 import 'package:levelup/ui/screens/all_habits_sheet.dart';
-import 'package:levelup/ui/screens/coming_soon_sheet.dart';
 import 'package:levelup/ui/screens/home_screen.dart';
+import 'package:levelup/ui/screens/mission_stats_sheet.dart';
 import 'package:levelup/ui/screens/profile_sheet.dart';
 import 'package:levelup/ui/screens/reward_shop_sheet.dart';
 
@@ -360,12 +360,12 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(find.byType(LevelUpOverlay), findsNothing);
-      expect(find.byType(ComingSoonSheet), findsNothing);
+      expect(find.byType(MissionStatsSheet), findsNothing);
       expect(find.byType(HomeScreen), findsOneWidget);
     });
   });
 
-  group('navigation to placeholder sheets', () {
+  group('navigation to the sheets', () {
     Future<void> openAndExpect(
       WidgetTester tester,
       Finder trigger,
@@ -373,7 +373,7 @@ void main() {
     ) async {
       await tester.tap(trigger);
       await tester.pumpAndSettle();
-      expect(find.byType(ComingSoonSheet), findsOneWidget);
+      expect(find.byType(MissionStatsSheet), findsOneWidget);
       expect(find.text(section), findsOneWidget);
     }
 
@@ -384,7 +384,6 @@ void main() {
       await tester.tap(find.byType(Avatar));
       await tester.pumpAndSettle();
       expect(find.byType(ProfileSheet), findsOneWidget);
-      expect(find.byType(ComingSoonSheet), findsNothing);
     });
 
     testWidgets('points pill opens the reward shop', (tester) async {
@@ -468,7 +467,7 @@ void main() {
       await tester.tap(find.bySemanticsLabel('Chiudi'));
       await tester.pumpAndSettle();
 
-      expect(find.byType(ComingSoonSheet), findsNothing);
+      expect(find.byType(MissionStatsSheet), findsNothing);
       expect(find.byType(HomeScreen), findsOneWidget);
     });
 

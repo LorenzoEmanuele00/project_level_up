@@ -100,16 +100,54 @@ class AppLocalizationsIt extends AppLocalizations {
   String get homeOpenMission => 'Apri la missione di oggi';
 
   @override
-  String get comingSoonTitle => 'Prossimamente';
-
-  @override
-  String get comingSoonBody => 'Questa sezione arriva presto.';
-
-  @override
   String get sheetClose => 'Chiudi';
 
   @override
-  String get comingSoonMission => 'Missione di oggi';
+  String get missionTitle => 'Missione di oggi';
+
+  @override
+  String missionRingCount(int done, int due) {
+    final intl.NumberFormat doneNumberFormat = intl.NumberFormat.decimalPattern(
+      localeName,
+    );
+    final String doneString = doneNumberFormat.format(done);
+    final intl.NumberFormat dueNumberFormat = intl.NumberFormat.decimalPattern(
+      localeName,
+    );
+    final String dueString = dueNumberFormat.format(due);
+
+    return '$doneString di $dueString';
+  }
+
+  @override
+  String get missionCompleted => 'Missione completata';
+
+  @override
+  String get missionLoadError => 'Impossibile caricare le statistiche';
+
+  @override
+  String get missionStatExpToday => 'EXP oggi';
+
+  @override
+  String get missionStatBestStreak => 'Streak più lunga';
+
+  @override
+  String get missionStatLast7Days => 'Completate 7 giorni';
+
+  @override
+  String get missionStatWeeklyRate => 'Tasso settimanale';
+
+  @override
+  String get missionChartCompletions => 'Completate questa settimana';
+
+  @override
+  String get missionChartExp => 'EXP questa settimana';
+
+  @override
+  String get missionConsistencyTitle => 'Costanza per habit';
+
+  @override
+  String get missionConsistencyDoneToday => 'Completata oggi';
 
   @override
   String get overlayExpTitle => 'Habit completata';

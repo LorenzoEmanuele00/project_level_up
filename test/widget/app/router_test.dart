@@ -10,9 +10,9 @@ import 'package:levelup/l10n/app_localizations.dart';
 import 'package:levelup/state/game_providers.dart';
 import 'package:levelup/theme/theme.dart';
 import 'package:levelup/ui/screens/all_habits_sheet.dart';
-import 'package:levelup/ui/screens/coming_soon_sheet.dart';
 import 'package:levelup/ui/screens/habit_form_screen.dart';
 import 'package:levelup/ui/screens/home_screen.dart';
+import 'package:levelup/ui/screens/mission_stats_sheet.dart';
 import 'package:levelup/ui/screens/profile_sheet.dart';
 import 'package:levelup/ui/screens/reward_shop_sheet.dart';
 
@@ -35,7 +35,7 @@ void main() {
       if (route is GoRoute) route.path,
   ];
 
-  test('declares the home, the lists, the forms and the placeholders', () {
+  test('declares the home, the sheets and the forms', () {
     expect(
       topLevelPaths(),
       unorderedEquals([
@@ -68,28 +68,34 @@ void main() {
     }, topLevelPaths().toSet());
   });
 
-  testWidgets('each placeholder route builds a coming soon sheet', (
-    tester,
-  ) async {
-    for (final path in ['/mission']) {
-      router().go(path);
-      await tester.pumpWidget(
-        UncontrolledProviderScope(
-          container: container,
-          child: MaterialApp.router(
-            routerConfig: router(),
-            theme: buildTheme(Brightness.light, AccentKey.terracotta),
-            locale: const Locale('it'),
-            localizationsDelegates: appLocalizationsDelegates,
-            supportedLocales: AppLocalizations.supportedLocales,
-          ),
+  testWidgets('the mission route builds the mission sheet', (tester) async {
+    final own = ProviderContainer(
+      overrides: [
+        gameRepositoryProvider.overrideWithValue(InMemoryGameRepository()),
+      ],
+    );
+    final ownRouter = own.read(routerProvider);
+    ownRouter.go(AppRoutes.mission);
+    await tester.pumpWidget(
+      UncontrolledProviderScope(
+        container: own,
+        child: MaterialApp.router(
+          routerConfig: ownRouter,
+          theme: buildTheme(Brightness.light, AccentKey.terracotta),
+          locale: const Locale('it'),
+          localizationsDelegates: appLocalizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
         ),
-      );
-      await tester.pumpAndSettle();
-      expect(find.byType(ComingSoonSheet), findsOneWidget, reason: path);
-      await tester.pumpWidget(const SizedBox());
-    }
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.byType(MissionStatsSheet), findsOneWidget);
     expect(find.byType(HomeScreen), findsNothing);
+
+    // The midnight timer of the day provider must not outlive the body.
+    await tester.pumpWidget(const SizedBox());
+    own.dispose();
   });
 
   testWidgets('the profile route builds the Profile', (tester) async {
@@ -109,7 +115,6 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.byType(ProfileSheet), findsOneWidget);
-    expect(find.byType(ComingSoonSheet), findsNothing);
     await tester.pumpWidget(const SizedBox());
   });
 
@@ -135,7 +140,6 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.byType(RewardShopSheet), findsOneWidget);
-    expect(find.byType(ComingSoonSheet), findsNothing);
   });
 
   testWidgets('the habit form routes build the habit form', (tester) async {

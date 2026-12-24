@@ -262,7 +262,16 @@ Home › area statistiche HeroBlock → Missione di oggi
   ring % · 4 MetricCard (EXP oggi, streak max, completate 7gg, tasso settimanale)
   2 WeeklyBarChart (completate, EXP) · ConsistencyRow per habit dovuta
 ```
-I grafici leggono lo storico `Completion` (Lun→Dom; oggi evidenziato, giorni futuri vuoti).
+I grafici leggono lo storico `Completion` (Lun→Dom anche in inglese; oggi evidenziato, giorni passati sfumati, giorni futuri senza valore).
+
+Definizioni delle metriche (`lib/domain/mission_stats.dart`):
+- **Ring**: habit dovute oggi completate / dovute oggi; 100% se nulla è dovuto (la riga diventa "Tutto fatto per oggi" e la sezione costanza è nascosta).
+- **EXP oggi**: somma degli EXP dei completamenti di oggi, habit archiviate comprese.
+- **Streak più lunga**: record di sempre, `max(bestStreak)` su tutte le habit, archiviate comprese (0 se non ce ne sono).
+- **Completate 7 giorni**: finestra mobile, oggi e i 6 giorni precedenti, habit archiviate comprese.
+- **Tasso settimanale**: `sum(min(fatte, quota)) / sum(quota)` sulle habit attive nella settimana corrente; la quota è quella dell'intera settimana (`effectiveQuota`, frequenza attuale). Escluse le habit create dopo oggi; 0% senza habit attive.
+- **Grafici**: completamenti ed EXP per giorno di calendario (i giorni di 23 o 25 ore valgono come gli altri), archiviate comprese; il totale è quello della settimana.
+- **Costanza per habit**: `min(fatte, quota) / quota` per ogni habit dovuta oggi, nello stesso ordine della Home; barra accent piena se completata oggi, α.5 altrimenti.
 
 ---
 

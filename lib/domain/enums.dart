@@ -57,3 +57,6 @@ enum ThemeKey { light, dark }
 
 /// Part of the day the Home greeting refers to.
 enum GreetingPeriod { morning, afternoon, evening }
+
+/// Where a day of the week stands compared with today.
+enum DayPhase { past, today, future }

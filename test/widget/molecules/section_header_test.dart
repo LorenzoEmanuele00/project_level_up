@@ -3,6 +3,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:levelup/theme/colors.dart';
 import 'package:levelup/theme/tokens.dart';
 import 'package:levelup/ui/molecules/section_header.dart';
+import 'package:levelup/ui/motion/pressable.dart';
 
 import '../../helpers/widget_host.dart';
 
@@ -96,6 +97,26 @@ void main() {
         lessThanOrEqualTo(tester.getRect(find.byType(SectionHeader)).right),
       );
     });
+
+    testWidgets('wraps a long title when asked to', (tester) async {
+      await tester.pumpWidget(
+        _host(
+          SectionHeader(
+            title: 'Un titolo molto molto lungo ' * 3,
+            actionLabel: '160',
+            wrapTitle: true,
+          ),
+        ),
+      );
+
+      final title = tester.widget<Text>(find.textContaining('Un titolo'));
+      expect(title.maxLines, isNull);
+      expect(title.overflow, isNull);
+      expect(
+        tester.getSize(find.textContaining('Un titolo')).height,
+        greaterThan(tester.getSize(find.text('160')).height * 2),
+      );
+    });
   });
 
   group('SectionHeader action', () {
@@ -132,19 +153,21 @@ void main() {
       expect(taps, 1);
     });
 
-    testWidgets('without onAction the label shows but is inert', (
+    testWidgets('without onAction the label is plain text, not a button', (
       tester,
     ) async {
+      final handle = tester.ensureSemantics();
       await tester.pumpWidget(
-        _host(const SectionHeader(title: 'Oggi', actionLabel: 'Tutte')),
+        _host(const SectionHeader(title: 'Oggi', actionLabel: '160')),
       );
 
-      await tester.startGesture(tester.getCenter(find.text('Tutte')));
-      await tester.pump();
-
-      final scale = tester.widget<AnimatedScale>(find.byType(AnimatedScale));
-      expect(find.text('Tutte'), findsOneWidget);
-      expect(scale.scale, 1);
+      expect(find.byType(Pressable), findsNothing);
+      expect(
+        tester.getSemantics(find.text('160')),
+        matchesSemantics(label: '160'),
+      );
+      expect(_title(tester, '160').style!.color, _colors(tester).onCanvas2);
+      handle.dispose();
     });
 
     testWidgets('has a touch area of at least 44', (tester) async {
