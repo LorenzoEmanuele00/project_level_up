@@ -11,6 +11,9 @@ import 'package:levelup/domain/models.dart';
 import 'package:levelup/domain/results.dart';
 import 'package:uuid/uuid.dart';
 
+/// The id of the only row of the reminder settings.
+const _reminderSettingsId = 1;
+
 /// The [GameRepository] backed by the local SQLite database (drift).
 ///
 /// Errors from the database propagate to the caller. Writes that touch more
@@ -63,6 +66,30 @@ class DriftGameRepository implements GameRepository {
           ]))
           .watch()
           .map((rows) => rows.map(redemptionFromRow).toList());
+
+  @override
+  Stream<ReminderSettings> watchReminderSettings() => _db
+      .select(_db.reminderSettingsTable)
+      .watchSingleOrNull()
+      .map(
+        (row) => row == null
+            ? ReminderSettings.off
+            : ReminderSettings(enabled: row.enabled),
+      );
+
+  @override
+  Future<void> updateReminderSettings({
+    required bool enabled,
+    required DateTime now,
+  }) => _db
+      .into(_db.reminderSettingsTable)
+      .insertOnConflictUpdate(
+        ReminderSettingsTableCompanion.insert(
+          id: const Value(_reminderSettingsId),
+          enabled: enabled,
+          updatedAt: normalizeInstant(now),
+        ),
+      );
 
   SimpleSelectStatement<$CompletionsTable, CompletionRow> _completionsIn(
     DateTime from,

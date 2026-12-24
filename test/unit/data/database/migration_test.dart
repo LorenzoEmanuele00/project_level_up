@@ -10,7 +10,7 @@ import '../../../generated_migrations/schema.dart';
 /// `SchemaVerifier.migrateAndValidate` cannot catch a table changed in code
 /// but not re-exported (it only compares the exported schema with itself when
 /// no migration runs), so the schema of the code is compared directly with the
-/// database built from `drift_schemas/drift_schema_v1.json`: the normalised
+/// database built from the latest `drift_schemas/drift_schema_v*.json`: the normalised
 /// `CREATE` statements (CHECKs, defaults, ON DELETE), columns, keys with their
 /// actions, and indexes. After changing a
 /// table: bump `schemaVersion`, run `dart run drift_dev schema dump ...` and
@@ -71,8 +71,8 @@ void main() {
 
   setUpAll(() => verifier = SchemaVerifier(GeneratedHelper()));
 
-  test('the schema declared in code matches the exported v1 schema', () async {
-    final exported = await verifier.schemaAt(1);
+  test('the schema declared in code matches the exported v2 schema', () async {
+    final exported = await verifier.schemaAt(2);
     addTearDown(exported.rawDatabase.close);
     final db = AppDatabase(NativeDatabase.memory());
     addTearDown(db.close);
@@ -90,5 +90,36 @@ void main() {
 
     expect(fromCode, isNotEmpty);
     expect(fromCode, fromExport);
+  });
+
+  test('v1 to v2 adds the reminder settings and keeps the rows', () async {
+    final schema = await verifier.schemaAt(1);
+    addTearDown(schema.rawDatabase.close);
+    schema.rawDatabase
+      ..execute(
+        'INSERT INTO heroes (id, avatar_mode, accent, level, exp, '
+        'reward_points, theme, created_at, updated_at) VALUES '
+        "('h', 'initial', 'sage', 3, 40, 10, 'dark', 1, 2)",
+      )
+      ..execute(
+        'INSERT INTO habits (id, hero_id, name, icon, difficulty, frequency, '
+        'hue, streak, best_streak, total_completions, archived, created_at, '
+        "updated_at) VALUES ('a', 'h', 'Run', 'run', 'easy', 'daily', 'red', "
+        '1, 2, 3, 0, 1, 2)',
+      )
+      ..execute(
+        'INSERT INTO completions (id, habit_id, at, exp, frequency, '
+        "updated_at) VALUES ('c', 'a', 5, 10, 'daily', 5)",
+      );
+    final db = AppDatabase(schema.newConnection());
+    addTearDown(db.close);
+
+    await verifier.migrateAndValidate(db, 2);
+
+    final hero = await db.select(db.heroes).getSingle();
+    expect((hero.id, hero.level, hero.exp), ('h', 3, 40));
+    expect(await db.select(db.habits).get(), hasLength(1));
+    expect(await db.select(db.completions).get(), hasLength(1));
+    expect(await db.select(db.reminderSettingsTable).get(), isEmpty);
   });
 }

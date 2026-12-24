@@ -17,18 +17,30 @@ const _databaseName = 'levelup';
 /// Regenerate it with `dart run build_runner build --delete-conflicting-outputs`
 /// and, after any schema change, bump [schemaVersion] and export the schema
 /// with `dart run drift_dev schema dump`.
-@DriftDatabase(tables: [Heroes, Habits, Rewards, Redemptions, Completions])
+@DriftDatabase(
+  tables: [
+    Heroes,
+    Habits,
+    Rewards,
+    Redemptions,
+    Completions,
+    ReminderSettingsTable,
+  ],
+)
 class AppDatabase extends _$AppDatabase {
   /// Opens the real on-device database, or [executor] when given (tests).
   AppDatabase([QueryExecutor? executor])
     : super(executor ?? driftDatabase(name: _databaseName));
 
   @override
-  int get schemaVersion => 1;
+  int get schemaVersion => 2;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
     onCreate: (m) => m.createAll(),
+    onUpgrade: (m, from, to) async {
+      if (from < 2) await m.createTable(reminderSettingsTable);
+    },
     beforeOpen: (details) async {
       await customStatement('PRAGMA foreign_keys = ON');
     },

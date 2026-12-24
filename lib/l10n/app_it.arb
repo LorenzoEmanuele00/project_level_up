@@ -911,7 +911,7 @@
   },
   "settingsRemindersValue": "08:00, 20:00",
   "@settingsRemindersValue": {
-    "description": "Orari dei promemoria mostrati nelle Impostazioni (segnaposto fino a PLU-23)."
+    "description": "Orari fissi dei promemoria, mostrati sotto lo switch nelle Impostazioni."
   },
   "creditsTitle": "Crediti",
   "@creditsTitle": {
@@ -1173,5 +1173,53 @@
   "onboardingSkip": "Salta",
   "@onboardingSkip": {
     "description": "Onboarding: chiude senza leggere il resto."
+  },
+  "reminderMorningTitle": "La missione di oggi ti aspetta",
+  "@reminderMorningTitle": {
+    "description": "Title of the morning reminder notification"
+  },
+  "reminderMorningBody": "Apri LevelUp e scegli da quale habit partire.",
+  "@reminderMorningBody": {
+    "description": "Body of the morning reminder notification"
+  },
+  "reminderEveningTitle": "Missione di oggi ancora aperta",
+  "@reminderEveningTitle": {
+    "description": "Title of the evening reminder notification"
+  },
+  "reminderEveningBody": "C’è ancora tempo: completa le habit rimaste e guadagna EXP.",
+  "@reminderEveningBody": {
+    "description": "Body of the evening reminder notification"
+  },
+  "reminderChannelName": "Promemoria giornalieri",
+  "@reminderChannelName": {
+    "description": "Name of the Android notification channel of the reminders"
+  },
+  "reminderDenied": "Le notifiche di LevelUp sono bloccate. Attivale nelle impostazioni del telefono.",
+  "@reminderDenied": {
+    "description": "Note in the settings when reminders are wanted but the system blocks notifications"
+  },
+  "reminderOpenSettings": "Apri le impostazioni del telefono",
+  "@reminderOpenSettings": {
+    "description": "Button that opens the notification settings of the system"
+  },
+  "reminderSaveError": "Non è stato possibile salvare. Riprova.",
+  "@reminderSaveError": {
+    "description": "Shown in the settings when the reminder switch cannot be saved"
+  },
+  "reminderInviteTitle": "Vuoi un promemoria mattina e sera?",
+  "@reminderInviteTitle": {
+    "description": "Question of the dialog after the onboarding"
+  },
+  "reminderInviteAccept": "Attiva",
+  "@reminderInviteAccept": {
+    "description": "Accepts the reminders"
+  },
+  "reminderInviteLater": "Non ora",
+  "@reminderInviteLater": {
+    "description": "Declines the reminders for now"
+  },
+  "reminderTurnOff": "Disattiva i promemoria",
+  "@reminderTurnOff": {
+    "description": "Button under the blocked notifications note that gives the reminders up"
   }
 }

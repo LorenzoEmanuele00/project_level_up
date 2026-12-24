@@ -164,6 +164,8 @@ void main() {
     expect(find.text('1 / 4'), findsOneWidget);
 
     await _tap(tester, 'Salta');
+    // The reminder invitation follows the onboarding.
+    await _tap(tester, 'Non ora');
     expect(handlesBack.last, isFalse);
   });
 

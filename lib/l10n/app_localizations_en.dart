@@ -961,4 +961,43 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get onboardingSkip => 'Skip';
+
+  @override
+  String get reminderMorningTitle => 'Today’s mission is waiting';
+
+  @override
+  String get reminderMorningBody => 'Open LevelUp and pick your first habit.';
+
+  @override
+  String get reminderEveningTitle => 'Today’s mission is still open';
+
+  @override
+  String get reminderEveningBody =>
+      'There’s still time: finish your remaining habits and earn EXP.';
+
+  @override
+  String get reminderChannelName => 'Daily reminders';
+
+  @override
+  String get reminderDenied =>
+      'LevelUp notifications are blocked. Turn them on in your phone settings.';
+
+  @override
+  String get reminderOpenSettings => 'Open phone settings';
+
+  @override
+  String get reminderSaveError => 'Could not save. Try again.';
+
+  @override
+  String get reminderInviteTitle =>
+      'Would you like a morning and evening reminder?';
+
+  @override
+  String get reminderInviteAccept => 'Turn on';
+
+  @override
+  String get reminderInviteLater => 'Not now';
+
+  @override
+  String get reminderTurnOff => 'Turn off reminders';
 }

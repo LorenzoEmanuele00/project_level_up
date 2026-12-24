@@ -153,6 +153,37 @@ void main() {
     });
   });
 
+  group('SettingsRow.toggle with a detail', () {
+    const row = 'Notifiche';
+
+    Widget toggle() => SettingsRow.toggle(
+      label: row,
+      detail: '08:00, 20:00',
+      value: false,
+      onChanged: (_) {},
+    );
+
+    testWidgets('shows it under the label', (tester) async {
+      await tester.pumpWidget(_host(toggle()));
+
+      expect(
+        tester.getTopLeft(find.text('08:00, 20:00')).dy,
+        greaterThan(tester.getTopLeft(find.text(row)).dy),
+      );
+    });
+
+    testWidgets('reads it together with the label', (tester) async {
+      final handle = tester.ensureSemantics();
+      await tester.pumpWidget(_host(toggle()));
+
+      expect(
+        tester.getSemantics(find.byType(SettingsRow)).label,
+        'Notifiche, 08:00, 20:00',
+      );
+      handle.dispose();
+    });
+  });
+
   testWidgets('every row is at least 44 high', (tester) async {
     await tester.pumpWidget(_host(const SettingsRow.value(label: 'Crediti')));
 
