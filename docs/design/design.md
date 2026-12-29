@@ -212,6 +212,7 @@ Avvio ──(nessun Hero salvato)──▶ /register
   Passo 5 Account        solo "Salta per ora" (Apple / Google / email arrivano con PLU-24)
   ──▶ crea Hero(level 1, exp 0, rp 0) e le habit scelte (se nessuna: le prime 3 del catalogo)
   ──▶ OnboardingOverlay (4 card: Completa → EXP → Reward points → Premi)
+  ──▶ invito ai promemoria (vedi F7)
   ──▶ Home
 ```
 - Guardia (`app/router.dart`): senza Hero ogni percorso porta a `/register`; con un Hero non ci si rientra. Mentre l'Hero è in caricamento o in errore non si reindirizza.
@@ -278,7 +279,7 @@ Reward Shop › RewardCard › Sblocca
 ### F5 · Profilo e impostazioni
 ```
 Home › Avatar → Profilo: ring livello, EXP, 4 StatCard, accento (5 swatch), medaglie per traccia, toggle tema
-Profilo › ingranaggio → Impostazioni: tema scuro, sync cloud (stato), notifiche (orari)
+Profilo › ingranaggio → Impostazioni: tema scuro, sync cloud (stato), promemoria (switch + orari, vedi F7)
 ```
 Cambiare accento o tema aggiorna subito l'intero `ThemeData`.
 
@@ -298,6 +299,28 @@ Definizioni delle metriche (`lib/domain/mission_stats.dart`):
 - **Tasso settimanale**: `sum(min(fatte, quota)) / sum(quota)` sulle habit attive nella settimana corrente; la quota è quella dell'intera settimana (`effectiveQuota`, frequenza attuale). Escluse le habit create dopo oggi; 0% senza habit attive.
 - **Grafici**: completamenti ed EXP per giorno di calendario (i giorni di 23 o 25 ore valgono come gli altri), archiviate comprese; il totale è quello della settimana.
 - **Costanza per habit**: `min(fatte, quota) / quota` per ogni habit dovuta oggi, nello stesso ordine della Home; barra accent piena se completata oggi, α.5 altrimenti.
+
+### F7 · Promemoria locali
+Due notifiche al giorno alle **08:00** e **20:00** (ora locale, non configurabili), **spente di default**.
+
+- **Quando arrivano**: per ogni giorno e orario futuro, solo se almeno una habit attiva è dovuta quel giorno (`isDueOn`) e non ancora completata (`isDoneOn`). Senza Hero o senza habit: nessuna.
+- **Pianificazione**: finestra mobile di 28 giorni di notifiche singole (al massimo 56, sotto il limite iOS di 64), senza ripetizione giornaliera; si riallinea all'avvio, al rientro in app, al cambio di giorno e a ogni modifica di habit, completamenti o lingua. Ciò che non è più voluto viene annullato; a promemoria attivi e permessi una notifica con orario passato non si annulla mai (l’allarme inesatto può non essere ancora scattato; l’orario si ricava dall’id), mentre da spenti o negati si annulla tutto. Al rientro in app si riprova ciò che era fallito. Senza aprire l'app per 28 giorni i promemoria finiscono.
+- **Cambio di fuso**: 08:00 e 20:00 restano l’ora locale del dispositivo anche ad app chiusa. Il codice nativo dipende dagli interni di `flutter_local_notifications`, fissata alla 23.2.0 (un test fallisce se cambia).
+  - *iOS*: dopo ogni programmazione il trigger in attesa viene riscritto senza fuso né calendario nei componenti (anche `Calendar.current` porta con sé un fuso e lo bloccherebbe): `ios/Runner/ReminderClock.swift`.
+  - *Android*: il plugin salva ora di parete e nome del fuso del dispositivo; `ReminderZoneReceiver` (cambio di fuso, riavvio, aggiornamento dell’app) sostituisce il fuso e riarma gli allarmi. Un promemoria già scaduto non viene spostato; se l’ora di parete nel nuovo fuso è già passata viene annullato (su iOS semplicemente non scatta).
+  - *Programmati dalla build precedente (UTC)*: su Android vengono convertiti all’aggiornamento, nel fuso di quel momento; su iOS restano legati al fuso vecchio finché l’app non viene aperta.
+- **Android**: allarmi inesatti (nessun permesso per allarmi esatti): la consegna può tardare rispetto all’orario; sull’emulatore API 37 la finestra assegnata era di un’ora.
+- **Permesso**: si salva il desiderio dell'utente (tabella locale `reminder_settings`, esclusa dal futuro sync); il permesso del sistema (su Android anche il canale bloccato dall’utente, che conta come negato) si legge all'avvio e a ogni rientro, e non si chiede mai all'avvio.
+- **Impostazioni**: switch «Notifiche promemoria». Attivarlo salva il desiderio e chiede il permesso; se è negato lo switch appare spento, con una nota, il pulsante «Apri le impostazioni del telefono» e «Disattiva i promemoria» per ritirare il desiderio. Concedendolo lì, al rientro i promemoria partono.
+- **Invito**: alla chiusura dell'onboarding, una volta sola: «Vuoi un promemoria mattina e sera?» · «Attiva» (come lo switch) / «Non ora» (nessun dialogo di sistema).
+- **Tap sulla notifica**: porta alla Home chiudendo sheet e dialoghi; un form habit o reward aperto resta, senza Hero si resta sulla registrazione.
+
+| Momento | Titolo | Testo |
+|---|---|---|
+| Mattina | La missione di oggi ti aspetta | Apri LevelUp e scegli da quale habit partire. |
+| Sera | Missione di oggi ancora aperta | C’è ancora tempo: completa le habit rimaste e guadagna EXP. |
+
+Codice: `lib/domain/reminder_plan.dart` (regola pura), `lib/notifications/` (gateway verso i plugin, unico a importarli, e scheduler), il canale nativo `levelup/reminder_clock` (`MainActivity.kt`, `ReminderZone*.kt`, `ReminderClock.swift`; test JUnit in `android/app/src/test/` e XCTest in `ios/RunnerTests/`), `lib/state/reminder_providers.dart`, `lib/app/reminder_syncer.dart`.
 
 ---
 
@@ -325,4 +348,4 @@ Animazioni nominate: `popIn`, `pop2`, `rise`, `floatUp`, `itemIn`, `blockUp`, `r
 - ~~Regola di azzeramento streak e calendario delle frequenze settimanali (`isDueOn`)~~ — risolto e implementato in PLU-11 (vedi §4)
 - Modifica reward (prevista nel modello, nessun accesso UI nel prototipo)
 - Login reale (Apple/Google/email) e contenuto di "Sync cloud"
-- Orari notifiche configurabili (nel prototipo sono fissi: 08:00, 20:00)
+- Orari notifiche configurabili: oggi fissi, 08:00 e 20:00 (PLU-23, vedi F7)

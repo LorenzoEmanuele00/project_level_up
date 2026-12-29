@@ -5,6 +5,7 @@ import 'package:levelup/ui/l10n/l10n.dart';
 import 'package:levelup/ui/molecules/section_header.dart';
 import 'package:levelup/ui/molecules/settings_card.dart';
 import 'package:levelup/ui/molecules/settings_row.dart';
+import 'package:levelup/ui/organisms/reminder_switch_row.dart';
 import 'package:levelup/ui/organisms/sheet_header.dart';
 import 'package:levelup/ui/organisms/theme_switch_row.dart';
 import 'package:material_ui/material_ui.dart';
@@ -17,8 +18,9 @@ const _bodyPadding = EdgeInsets.fromLTRB(
 );
 const _sectionGap = Spacing.x2;
 
-/// Full-height Settings: the dark theme switch, the cloud sync and reminders
-/// rows (placeholders until those features exist) and the Credits.
+/// Full-height Settings: the dark theme switch, the cloud sync row (a
+/// placeholder until that feature exists), the reminders switch and the
+/// Credits.
 class SettingsSheet extends StatelessWidget {
   const SettingsSheet({required this.onClose, super.key});
 
@@ -69,11 +71,7 @@ class _SettingsRows extends StatelessWidget {
             label: l10n.settingsSyncLabel,
             status: l10n.settingsSyncOff,
           ),
-          SettingsRow.value(
-            label: l10n.settingsRemindersLabel,
-            value: l10n.settingsRemindersValue,
-            divider: false,
-          ),
+          const ReminderSwitchRow(divider: false),
         ],
       ),
     );

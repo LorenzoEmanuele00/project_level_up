@@ -73,6 +73,15 @@ abstract interface class GameRepository {
   /// Completions of every habit in [from, to).
   Stream<List<Completion>> watchCompletionsBetween(DateTime from, DateTime to);
 
+  /// The wishes about the reminders; [ReminderSettings.off] until saved.
+  Stream<ReminderSettings> watchReminderSettings();
+
+  /// Saves whether the user wants the reminders.
+  Future<void> updateReminderSettings({
+    required bool enabled,
+    required DateTime now,
+  });
+
   /// How many completions have ever been recorded, for every habit
   /// (archived ones included).
   Stream<int> watchCompletionCount();

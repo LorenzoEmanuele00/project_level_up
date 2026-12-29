@@ -46,18 +46,11 @@ void main() {
     expect(saved?.theme, ThemeKey.dark);
   });
 
-  testWidgets('cloud sync and reminders are visible placeholders', (
-    tester,
-  ) async {
+  testWidgets('cloud sync is still a placeholder', (tester) async {
     await _openSettings(tester);
 
     expect(find.widgetWithText(SettingsRow, 'Sync cloud'), findsOneWidget);
     expect(find.text('Non attivo'), findsOneWidget);
-    expect(
-      find.widgetWithText(SettingsRow, 'Notifiche promemoria'),
-      findsOneWidget,
-    );
-    expect(find.text('08:00, 20:00'), findsOneWidget);
   });
 
   testWidgets('the credits credit Streamline and Space Mono', (tester) async {

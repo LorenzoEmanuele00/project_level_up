@@ -5,7 +5,9 @@ import 'package:levelup/app/app.dart';
 import 'package:levelup/data/in_memory_game_repository.dart';
 import 'package:levelup/domain/enums.dart';
 import 'package:levelup/domain/models.dart';
+import 'package:levelup/notifications/notification_gateway.dart';
 import 'package:levelup/state/game_providers.dart';
+import 'package:levelup/state/reminder_providers.dart';
 
 /// The clock of the app fixture: a Thursday morning.
 final fixtureNow = DateTime(2026, 12, 17, 9);
@@ -13,8 +15,14 @@ final fixtureNow = DateTime(2026, 12, 17, 9);
 /// Runs the whole app on an in-memory repository, for tests that open sheets
 /// and follow routes.
 class AppFixture {
-  AppFixture(this.tester, {InMemoryGameRepository? repository})
+  AppFixture(this.tester, {InMemoryGameRepository? repository, this.gateway})
     : repo = repository ?? InMemoryGameRepository();
+
+  /// The notifications of the system; the app does nothing with them if null.
+  final NotificationGateway? gateway;
+
+  /// The clock of the app, which tests may move.
+  DateTime now = fixtureNow;
 
   final WidgetTester tester;
   final InMemoryGameRepository repo;
@@ -103,7 +111,9 @@ class AppFixture {
       ProviderScope(
         overrides: [
           gameRepositoryProvider.overrideWithValue(repo),
-          clockProvider.overrideWithValue(() => fixtureNow),
+          clockProvider.overrideWithValue(() => now),
+          if (gateway case final gateway?)
+            notificationGatewayProvider.overrideWithValue(gateway),
         ],
         child: const LevelUpApp(),
       ),

@@ -39,6 +39,14 @@ void main() {
     });
     tearDown(() => db.close());
 
+    test('stamps the reminder settings with the given instant', () async {
+      await repo.updateReminderSettings(enabled: true, now: _monday);
+
+      final row = await db.select(db.reminderSettingsTable).getSingle();
+
+      expect(row.updatedAt, _monday.toUtc());
+    });
+
     Future<(GameHero, Habit)> heroWithHabit({
       Difficulty difficulty = Difficulty.medium,
     }) async {

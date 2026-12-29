@@ -147,7 +147,7 @@ class Heroes extends Table with TableInfo {
   }
 
   @override
-  List<String> get customConstraints => const ['PRIMARY KEY(id)'];
+  List<String> get customConstraints => const ['PRIMARY KEY (id)'];
   @override
   bool get dontWriteConstraints => true;
 }
@@ -171,7 +171,7 @@ class Habits extends Table with TableInfo {
     false,
     type: DriftSqlType.string,
     requiredDuringInsert: true,
-    $customConstraints: 'NOT NULL REFERENCES heroes(id)ON DELETE RESTRICT',
+    $customConstraints: 'NOT NULL REFERENCES heroes(id) ON DELETE RESTRICT',
   );
   late final GeneratedColumn<String> name = GeneratedColumn<String>(
     'name',
@@ -295,7 +295,7 @@ class Habits extends Table with TableInfo {
   }
 
   @override
-  List<String> get customConstraints => const ['PRIMARY KEY(id)'];
+  List<String> get customConstraints => const ['PRIMARY KEY (id)'];
   @override
   bool get dontWriteConstraints => true;
 }
@@ -319,7 +319,7 @@ class Rewards extends Table with TableInfo {
     false,
     type: DriftSqlType.string,
     requiredDuringInsert: true,
-    $customConstraints: 'NOT NULL REFERENCES heroes(id)ON DELETE RESTRICT',
+    $customConstraints: 'NOT NULL REFERENCES heroes(id) ON DELETE RESTRICT',
   );
   late final GeneratedColumn<String> name = GeneratedColumn<String>(
     'name',
@@ -398,7 +398,7 @@ class Rewards extends Table with TableInfo {
   }
 
   @override
-  List<String> get customConstraints => const ['PRIMARY KEY(id)'];
+  List<String> get customConstraints => const ['PRIMARY KEY (id)'];
   @override
   bool get dontWriteConstraints => true;
 }
@@ -422,7 +422,7 @@ class Redemptions extends Table with TableInfo {
     false,
     type: DriftSqlType.string,
     requiredDuringInsert: true,
-    $customConstraints: 'NOT NULL REFERENCES heroes(id)ON DELETE RESTRICT',
+    $customConstraints: 'NOT NULL REFERENCES heroes(id) ON DELETE RESTRICT',
   );
   late final GeneratedColumn<String> rewardName = GeneratedColumn<String>(
     'reward_name',
@@ -501,7 +501,7 @@ class Redemptions extends Table with TableInfo {
   }
 
   @override
-  List<String> get customConstraints => const ['PRIMARY KEY(id)'];
+  List<String> get customConstraints => const ['PRIMARY KEY (id)'];
   @override
   bool get dontWriteConstraints => true;
 }
@@ -525,7 +525,7 @@ class Completions extends Table with TableInfo {
     false,
     type: DriftSqlType.string,
     requiredDuringInsert: true,
-    $customConstraints: 'NOT NULL REFERENCES habits(id)ON DELETE RESTRICT',
+    $customConstraints: 'NOT NULL REFERENCES habits(id) ON DELETE RESTRICT',
   );
   late final GeneratedColumn<int> at = GeneratedColumn<int>(
     'at',
@@ -586,7 +586,7 @@ class Completions extends Table with TableInfo {
   }
 
   @override
-  List<String> get customConstraints => const ['PRIMARY KEY(id)'];
+  List<String> get customConstraints => const ['PRIMARY KEY (id)'];
   @override
   bool get dontWriteConstraints => true;
 }

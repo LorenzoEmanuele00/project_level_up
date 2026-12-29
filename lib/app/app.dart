@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:levelup/app/day_refresher.dart';
 import 'package:levelup/app/localization_delegates.dart';
+import 'package:levelup/app/reminder_syncer.dart';
 import 'package:levelup/app/router.dart';
 import 'package:levelup/l10n/app_localizations.dart';
 import 'package:levelup/state/theme_settings.dart';
@@ -24,8 +25,9 @@ class LevelUpApp extends ConsumerWidget {
         debugShowCheckedModeBanner: false,
         theme: buildTheme(settings.brightness, settings.accent),
         routerConfig: router,
-        builder: (context, child) =>
-            FeedbackOverlayHost(child: child ?? const SizedBox.shrink()),
+        builder: (context, child) => ReminderSyncer(
+          child: FeedbackOverlayHost(child: child ?? const SizedBox.shrink()),
+        ),
       ),
     );
   }

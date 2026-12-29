@@ -7,6 +7,8 @@ import 'package:levelup/app/rise_page.dart';
 import 'package:levelup/domain/models.dart';
 import 'package:levelup/state/game_providers.dart';
 import 'package:levelup/state/onboarding_controller.dart';
+import 'package:levelup/state/reminder_providers.dart';
+import 'package:levelup/ui/organisms/reminder_invite_dialog.dart';
 import 'package:levelup/ui/screens/all_habits_sheet.dart';
 import 'package:levelup/ui/screens/habit_form_screen.dart';
 import 'package:levelup/ui/screens/home_screen.dart';
@@ -44,6 +46,26 @@ abstract final class AppRoutes {
   static const habitEditPattern = '/habits/:id/edit';
 }
 
+/// Whether [location] is a habit or reward form, where the user may have
+/// unsaved work.
+bool _isForm(String location) =>
+    location == AppRoutes.habitNew ||
+    location == AppRoutes.rewardNew ||
+    location.endsWith('/edit');
+
+/// Where a tapped reminder leads: to the Home, closing what is over it. An
+/// open form stays, so nothing typed is lost; without a hero the guard keeps
+/// the registration.
+void openHome(GoRouter router) {
+  final shown = router.routerDelegate.currentConfiguration;
+  if (shown.isNotEmpty && _isForm(shown.last.matchedLocation)) return;
+  // Bottom sheets and dialogs are not pages: the router does not close them.
+  router.routerDelegate.navigatorKey.currentState?.popUntil(
+    (route) => route.settings is Page,
+  );
+  router.go(AppRoutes.home);
+}
+
 /// Closes a sheet; when it is the only page (opened with `go` or a link) it
 /// goes to the Home instead of popping an empty stack.
 void _close(BuildContext context) =>
@@ -67,6 +89,13 @@ String? _guard(bool? needsRegistration, String location) {
   };
 }
 
+/// Once the onboarding closes, offers the reminders. The onboarding only
+/// follows the registration, so this happens once.
+Future<void> _inviteToReminders(BuildContext context, WidgetRef ref) async {
+  final reminders = ref.read(reminderActionsProvider);
+  if (await showReminderInvite(context)) await reminders.setEnabled(true);
+}
+
 /// The Home. While the onboarding covers it, it cannot be popped: Android then
 /// hands "back" to the app (which moves the onboarding) instead of closing it.
 class _HomePage extends ConsumerWidget {
@@ -75,6 +104,11 @@ class _HomePage extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final onboarding = ref.watch(onboardingControllerProvider);
+    ref.listen(onboardingControllerProvider, (previous, next) {
+      if (previous != null && next == null) {
+        unawaited(_inviteToReminders(context, ref));
+      }
+    });
     return PopScope(canPop: onboarding == null, child: const HomeScreen());
   }
 }

@@ -15,7 +15,8 @@ const _trailingGap = Spacing.sm;
 /// switch, a status or a value. Rows are separated by a `line` divider and
 /// the whole row is tappable.
 ///
-/// Three kinds: [SettingsRow.toggle] (a switch), [SettingsRow.status] (a
+/// Three kinds: [SettingsRow.toggle] (a switch, with an optional detail under
+/// the label), [SettingsRow.status] (a
 /// read-only state, green when active) and [SettingsRow.value] (a value, or
 /// just a chevron, that opens something; plain information without
 /// `onTap`).
@@ -24,11 +25,12 @@ class SettingsRow extends StatelessWidget {
     required this.label,
     required bool value,
     required ValueChanged<bool> this._onChanged,
+    String? detail,
     this.divider = true,
     super.key,
   }) : _kind = _Kind.toggle,
        _toggled = value,
-       _text = null,
+       _text = detail,
        _active = false,
        _onTap = null;
 
@@ -86,12 +88,7 @@ class SettingsRow extends StatelessWidget {
           ),
           child: Row(
             children: [
-              Expanded(
-                child: Text(
-                  label,
-                  style: AppText.body.copyWith(color: colors.onCanvas),
-                ),
-              ),
+              Expanded(child: _title(context)),
               _trailing(context),
             ],
           ),
@@ -108,6 +105,27 @@ class SettingsRow extends StatelessWidget {
     };
   }
 
+  /// The text under the label of a switch row.
+  String? get _detail => _kind == _Kind.toggle ? _text : null;
+
+  Widget _title(BuildContext context) {
+    final colors = context.colors;
+    final title = Text(
+      label,
+      style: AppText.body.copyWith(color: colors.onCanvas),
+    );
+    final detail = _detail;
+    if (detail == null) return title;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        title,
+        Text(detail, style: AppText.caption.copyWith(color: colors.text2)),
+      ],
+    );
+  }
+
   Widget _toggleRow(Widget row) {
     final onChanged = _onChanged!;
     void flip() => onChanged(!_toggled);
@@ -116,7 +134,7 @@ class SettingsRow extends StatelessWidget {
       focusable: true,
       enabled: true,
       toggled: _toggled,
-      label: label,
+      label: [label, ?_detail].join(', '),
       onTap: flip,
       child: ExcludeSemantics(
         child: GestureDetector(

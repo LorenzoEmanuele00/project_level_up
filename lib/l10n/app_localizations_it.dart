@@ -958,4 +958,43 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get onboardingSkip => 'Salta';
+
+  @override
+  String get reminderMorningTitle => 'La missione di oggi ti aspetta';
+
+  @override
+  String get reminderMorningBody =>
+      'Apri LevelUp e scegli da quale habit partire.';
+
+  @override
+  String get reminderEveningTitle => 'Missione di oggi ancora aperta';
+
+  @override
+  String get reminderEveningBody =>
+      'C’è ancora tempo: completa le habit rimaste e guadagna EXP.';
+
+  @override
+  String get reminderChannelName => 'Promemoria giornalieri';
+
+  @override
+  String get reminderDenied =>
+      'Le notifiche di LevelUp sono bloccate. Attivale nelle impostazioni del telefono.';
+
+  @override
+  String get reminderOpenSettings => 'Apri le impostazioni del telefono';
+
+  @override
+  String get reminderSaveError => 'Non è stato possibile salvare. Riprova.';
+
+  @override
+  String get reminderInviteTitle => 'Vuoi un promemoria mattina e sera?';
+
+  @override
+  String get reminderInviteAccept => 'Attiva';
+
+  @override
+  String get reminderInviteLater => 'Non ora';
+
+  @override
+  String get reminderTurnOff => 'Disattiva i promemoria';
 }

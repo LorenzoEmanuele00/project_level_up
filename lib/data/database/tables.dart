@@ -114,3 +114,20 @@ class Completions extends Table {
   @override
   Set<Column> get primaryKey => {id};
 }
+
+/// The wishes about the daily reminders: one row at most (no row means off).
+///
+/// They belong to this device, so the future cloud sync (PLU-24) must leave
+/// this table out: a permission granted on one phone says nothing of another.
+@DataClassName('ReminderSettingsRow')
+class ReminderSettingsTable extends Table {
+  @override
+  String get tableName => 'reminder_settings';
+
+  IntColumn get id => integer().check(id.equals(1))();
+  BoolColumn get enabled => boolean()();
+  IntColumn get updatedAt => integer().map(const UtcMillisConverter())();
+
+  @override
+  Set<Column> get primaryKey => {id};
+}
