@@ -38,7 +38,7 @@ class CompletionController extends Notifier<Completed?> {
           exception: sanitizedError(error),
           stack: stackTrace,
           library: 'levelup',
-          context: ErrorDescription('while completing habit $habitId'),
+          context: ErrorDescription('while completing a habit'),
         ),
       );
     } finally {

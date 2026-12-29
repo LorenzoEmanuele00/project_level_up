@@ -193,7 +193,7 @@ class HabitFormController extends Notifier<HabitFormState> {
           exception: sanitizedError(error),
           stack: stackTrace,
           library: 'levelup',
-          context: ErrorDescription('while saving habit ${habitId ?? 'new'}'),
+          context: ErrorDescription('while saving a habit'),
         ),
       );
       return false;

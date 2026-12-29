@@ -220,7 +220,7 @@ class RewardFormController extends Notifier<RewardFormState> {
           exception: sanitizedError(error),
           stack: stackTrace,
           library: 'levelup',
-          context: ErrorDescription('while $what reward ${rewardId ?? 'new'}'),
+          context: ErrorDescription('while $what a reward'),
         ),
       );
       return false;

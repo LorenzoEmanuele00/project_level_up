@@ -71,7 +71,7 @@ class HabitActions {
           exception: sanitizedError(error),
           stack: stackTrace,
           library: 'levelup',
-          context: ErrorDescription('while $what habit $habitId'),
+          context: ErrorDescription('while $what a habit'),
         ),
       );
       return false;

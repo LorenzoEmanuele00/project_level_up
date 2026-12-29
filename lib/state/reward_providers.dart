@@ -60,7 +60,7 @@ class RewardRedeemController extends Notifier<Redeemed?> {
           exception: sanitizedError(error),
           stack: stackTrace,
           library: 'levelup',
-          context: ErrorDescription('while redeeming reward $rewardId'),
+          context: ErrorDescription('while redeeming a reward'),
         ),
       );
       return null;
