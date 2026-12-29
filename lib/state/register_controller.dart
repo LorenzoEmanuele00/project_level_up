@@ -206,7 +206,7 @@ class RegisterController extends Notifier<RegisterState> {
     } on HeroAlreadyExistsException {
       // There is nothing left to register: the router leaves this screen.
       saved = true;
-    } on Exception catch (error, stackTrace) {
+    } on Object catch (error, stackTrace) {
       FlutterError.reportError(
         FlutterErrorDetails(
           // The raw error can quote the hero name.
@@ -217,7 +217,7 @@ class RegisterController extends Notifier<RegisterState> {
         ),
       );
     } finally {
-      // Also after an `Error`, which is not caught: the button works again.
+      // The button works again after any failure.
       if (!saved && ref.mounted) {
         state = state.copyWith(saving: false, failed: true);
       }

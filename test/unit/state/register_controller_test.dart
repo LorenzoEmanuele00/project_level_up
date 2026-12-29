@@ -17,6 +17,9 @@ final _now = DateTime(2026, 12, 17, 9);
 class _FlakyRepository extends InMemoryGameRepository {
   int failures = 0;
 
+  /// Makes those failures throw an `Error` instead of an `Exception`.
+  bool failWithError = false;
+
   /// How many times a registration reached the repository.
   int calls = 0;
 
@@ -35,7 +38,8 @@ class _FlakyRepository extends InMemoryGameRepository {
     if (failures > 0) {
       failures--;
       // Like a database error, whose text carries the bound values.
-      return Future.error(Exception('disk full, parameters: $name'));
+      final text = 'disk full, parameters: $name';
+      return Future.error(failWithError ? StateError(text) : Exception(text));
     }
     return super.createHeroWithHabits(
       avatarMode: avatarMode,
@@ -326,6 +330,22 @@ void main() {
 
       expect(state().failed, isFalse);
       expect((await repo.watchHero().first)!.name, 'Ada');
+    });
+
+    test('an Error is reported without the data it quotes', () async {
+      final reported = <FlutterErrorDetails>[];
+      final previous = FlutterError.onError;
+      FlutterError.onError = reported.add;
+      addTearDown(() => FlutterError.onError = previous);
+      repo
+        ..failures = 1
+        ..failWithError = true;
+      controller().setName('Ada');
+
+      await register();
+
+      expect((state().saving, state().failed), (false, true));
+      expect('${reported.single.exception}', isNot(contains('Ada')));
     });
 
     test('an already existing hero is not shown as a failure', () async {
