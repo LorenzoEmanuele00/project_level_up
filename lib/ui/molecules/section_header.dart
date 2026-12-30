@@ -89,8 +89,7 @@ class _Action extends StatelessWidget {
           child: Text(
             label,
             maxLines: 1,
-            style: AppText.caption.copyWith(
-              fontWeight: FontWeight.w700,
+            style: AppText.captionBold.copyWith(
               color: context.colors.onCanvas2,
             ),
           ),

@@ -81,25 +81,29 @@ class _PopInState extends State<PopIn> with SingleTickerProviderStateMixin {
   Widget build(BuildContext context) {
     final reduced = Motion.reduced(context);
     final kind = widget.kind;
-    return AnimatedBuilder(
+    final animated = AnimatedBuilder(
       animation: _controller,
       child: widget.child,
       builder: (context, child) {
         final t = _controller.value;
-        if (reduced) return Opacity(opacity: t, child: child);
+        if (reduced) return child!;
         final scale = _blend(t, kind.from, kind.peak, 1);
         final turn = _blend(t, kind.turnFrom, kind.turnPeak, 0);
-        return Opacity(
-          opacity: math.min(1, t / kind.peakAt),
-          child: Transform(
-            alignment: Alignment.center,
-            transform: Matrix4.identity()
-              ..rotateZ(turn * math.pi / 180)
-              ..scaleByDouble(scale, scale, 1, 1),
-            child: child,
-          ),
+        return Transform(
+          alignment: Alignment.center,
+          transform: Matrix4.identity()
+            ..rotateZ(turn * math.pi / 180)
+            ..scaleByDouble(scale, scale, 1, 1),
+          child: child,
         );
       },
+    );
+    // A transition, not an Opacity: no layer is saved on each frame.
+    return FadeTransition(
+      opacity: reduced
+          ? _controller
+          : _controller.drive(CurveTween(curve: Interval(0, kind.peakAt))),
+      child: animated,
     );
   }
 }
@@ -135,12 +139,14 @@ class _FloatUpState extends State<FloatUp> with SingleTickerProviderStateMixin {
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
-    if (_started) return;
-    _started = true;
-    _controller.duration = Motion.reduced(context)
+    final duration = Motion.reduced(context)
         ? Motion.reducedFade
         : widget.delay + widget.duration;
-    _controller.forward();
+    if (_started && duration == _controller.duration) return;
+    _started = true;
+    _controller.duration = duration;
+    // Also restarts a running animation with the new duration.
+    if (!_controller.isCompleted) _controller.forward();
   }
 
   @override
@@ -156,25 +162,21 @@ class _FloatUpState extends State<FloatUp> with SingleTickerProviderStateMixin {
         ? 0.0
         : widget.delay.inMicroseconds /
               (widget.delay + widget.duration).inMicroseconds;
-    return AnimatedBuilder(
-      animation: _controller,
-      child: widget.child,
-      builder: (context, child) {
-        final raw = ((_controller.value - delayShare) / (1 - delayShare)).clamp(
-          0.0,
-          1.0,
-        );
-        final t = Curves.easeOut.transform(raw);
-        return Opacity(
-          opacity: t,
-          child: reduced
-              ? child
-              : Transform.translate(
-                  offset: Offset(0, _offset * (1 - t)),
-                  child: child,
-                ),
-        );
-      },
+    final rise = _controller.drive(
+      CurveTween(curve: Interval(delayShare, 1, curve: Curves.easeOut)),
+    );
+    return FadeTransition(
+      opacity: rise,
+      child: reduced
+          ? widget.child
+          : AnimatedBuilder(
+              animation: rise,
+              child: widget.child,
+              builder: (context, child) => Transform.translate(
+                offset: Offset(0, _offset * (1 - rise.value)),
+                child: child,
+              ),
+            ),
     );
   }
 }

@@ -1,14 +1,13 @@
 import 'package:levelup/theme/palettes.dart';
 import 'package:levelup/theme/text.dart';
+import 'package:levelup/theme/tokens.dart';
 import 'package:levelup/ui/atoms/app_icon.dart';
 import 'package:material_ui/material_ui.dart';
 
-const _padding = 16.0;
 const _iconSize = 22.0;
 const _iconGap = 14.0;
 const _labelGap = 2.0;
 const _minHeight = 134.0;
-const _cardRadius = 22.0;
 
 /// Big pastel card of the Profile: an [icon], a large [value] and a [label]
 /// that may wrap. Colours are the same in both themes.
@@ -37,10 +36,10 @@ class StatCard extends StatelessWidget {
         child: DecoratedBox(
           decoration: BoxDecoration(
             color: tone.fill,
-            borderRadius: BorderRadius.circular(_cardRadius),
+            borderRadius: BorderRadius.circular(AppRadius.tile),
           ),
           child: Padding(
-            padding: const EdgeInsets.all(_padding),
+            padding: const EdgeInsets.all(Spacing.lg),
             child: Column(
               mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.start,

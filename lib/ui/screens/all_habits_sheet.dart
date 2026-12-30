@@ -1,6 +1,5 @@
 import 'dart:async';
 
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:levelup/app/router.dart';
@@ -16,6 +15,7 @@ import 'package:levelup/ui/molecules/empty_state.dart';
 import 'package:levelup/ui/motion/pressable.dart';
 import 'package:levelup/ui/organisms/sheet_header.dart';
 import 'package:levelup/ui/screens/habit_detail_sheet.dart';
+import 'package:material_ui/material_ui.dart';
 
 const _rowIconSize = 44.0;
 const _archivedOpacity = .6;
@@ -154,45 +154,48 @@ class _HabitRow extends ConsumerWidget {
           Expanded(
             child: Pressable(
               onTap: () => unawaited(showHabitDetail(context, habit.id)),
-              child: Opacity(
-                opacity: archived ? _archivedOpacity : 1,
-                child: Padding(
-                  padding: const EdgeInsets.all(Spacing.md),
-                  child: Row(
-                    children: [
-                      IconTile(habit.icon, size: _rowIconSize, hue: habit.hue),
-                      const SizedBox(width: Spacing.md),
-                      Expanded(
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text(
-                              habit.name,
-                              maxLines: 1,
-                              overflow: TextOverflow.ellipsis,
-                              style: AppText.label.copyWith(color: colors.text),
-                            ),
-                            Text(
-                              l10n.habitDetailSubtitle(
-                                habit.frequency.label(l10n),
-                                habit.difficulty.label(l10n),
-                              ),
-                              style: AppText.caption.copyWith(
-                                color: colors.text2,
-                              ),
-                            ),
-                            if (archived)
-                              Text(
-                                l10n.allHabitsArchivedTag,
-                                style: AppText.tag.copyWith(
-                                  color: colors.text3,
-                                ),
-                              ),
-                          ],
-                        ),
+              child: Padding(
+                padding: const EdgeInsets.all(Spacing.md),
+                child: Row(
+                  children: [
+                    // Only the icon fades: faded text falls below AA.
+                    Opacity(
+                      opacity: archived ? _archivedOpacity : 1,
+                      child: IconTile(
+                        habit.icon,
+                        size: _rowIconSize,
+                        hue: habit.hue,
                       ),
-                    ],
-                  ),
+                    ),
+                    const SizedBox(width: Spacing.md),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            habit.name,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: AppText.label.copyWith(color: colors.text),
+                          ),
+                          Text(
+                            l10n.habitDetailSubtitle(
+                              habit.frequency.label(l10n),
+                              habit.difficulty.label(l10n),
+                            ),
+                            style: AppText.caption.copyWith(
+                              color: colors.text2,
+                            ),
+                          ),
+                          if (archived)
+                            Text(
+                              l10n.allHabitsArchivedTag,
+                              style: AppText.tag.copyWith(color: colors.text2),
+                            ),
+                        ],
+                      ),
+                    ),
+                  ],
                 ),
               ),
             ),

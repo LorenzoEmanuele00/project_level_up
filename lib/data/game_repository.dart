@@ -76,6 +76,12 @@ abstract interface class GameRepository {
   /// The wishes about the reminders; [ReminderSettings.off] until saved.
   Stream<ReminderSettings> watchReminderSettings();
 
+  /// The language chosen for the app; null to follow the device.
+  Stream<AppLanguage?> watchLanguage();
+
+  /// Saves the language of the app; null to follow the device.
+  Future<void> updateLanguage(AppLanguage? language, {required DateTime now});
+
   /// Saves whether the user wants the reminders.
   Future<void> updateReminderSettings({
     required bool enabled,
@@ -162,7 +168,9 @@ abstract interface class GameRepository {
   /// Id, history, streaks, totals, `archived` and `createdAt` stay as they
   /// are, and the recorded completions keep the EXP and frequency they were
   /// made with: the new difficulty and frequency count from now on. Throws
-  /// [EntityNotFoundException] for an unknown habit.
+  /// [EntityNotFoundException] for an unknown habit. [now] is stored only
+  /// where the habit records when it changed: [Habit] has no such field, so
+  /// the in memory implementation ignores it.
   Future<Habit> updateHabit({
     required String habitId,
     required String name,

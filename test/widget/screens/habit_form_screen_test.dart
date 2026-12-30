@@ -1,6 +1,5 @@
 import 'dart:async';
 
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
@@ -9,16 +8,31 @@ import 'package:levelup/domain/enums.dart';
 import 'package:levelup/domain/habit_name.dart';
 import 'package:levelup/domain/models.dart';
 import 'package:levelup/state/habit_form.dart';
+import 'package:levelup/state/habit_providers.dart';
 import 'package:levelup/ui/screens/habit_form_screen.dart';
 import 'package:levelup/ui/screens/home_screen.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../helpers/app_fixture.dart';
+import '../../helpers/widget_host.dart';
+import '../../unit/domain/support/fixtures.dart';
 
 /// Opens [path] over the Home, the way the app does with a push.
 Future<void> _push(WidgetTester tester, String path) async {
   final context = tester.element(find.byType(HomeScreen));
   unawaited(GoRouter.of(context).push(path));
   await tester.pumpAndSettle();
+}
+
+class _Loaded extends Notifier<AsyncValue<Habit?>> {
+  _Loaded(this.first);
+
+  final AsyncValue<Habit?> first;
+
+  @override
+  AsyncValue<Habit?> build() => first;
+
+  void reload() => state = const AsyncLoading();
 }
 
 Future<AppFixture> _openNew(WidgetTester tester) async {
@@ -86,7 +100,7 @@ void main() {
     testWidgets('each control changes its choice', (tester) async {
       await _openNew(tester);
 
-      await tester.tap(find.bySemanticsLabel('Icona 5 di 22'));
+      await tester.tap(find.bySemanticsLabel('Corsa'));
       await tester.tap(find.text('Oro'));
       await tester.tap(find.text('Difficile'));
       await tester.tap(find.text('3x/sett'));
@@ -113,7 +127,7 @@ void main() {
     testWidgets('save creates the habit and closes the form', (tester) async {
       final f = await _openNew(tester);
       await tester.enterText(find.byType(EditableText), 'Corsa');
-      await tester.tap(find.bySemanticsLabel('Icona 5 di 22'));
+      await tester.tap(find.bySemanticsLabel('Corsa'));
       await tester.tap(find.text('Difficile'));
       await tester.pump();
 
@@ -273,6 +287,29 @@ void main() {
       expect(draft.difficulty, Difficulty.medium);
       expect(draft.frequency, Frequency.daily);
       expect(draft.hue, HabitHue.teal);
+    });
+
+    testWidgets('keeps what was typed while the habit reloads', (tester) async {
+      final habit = habitFixture();
+      final loaded = NotifierProvider<_Loaded, AsyncValue<Habit?>>(
+        () => _Loaded(AsyncData(habit)),
+      );
+      await tester.pumpWidget(
+        ProviderScope(
+          overrides: [
+            habitProvider.overrideWith((ref, id) => ref.watch(loaded)),
+          ],
+          child: widgetHost(HabitFormScreen(habitId: habit.id, onClose: () {})),
+        ),
+      );
+      await tester.enterText(find.byType(EditableText), 'Scrivere');
+
+      ProviderScope.containerOf(tester.element(find.byType(HabitFormScreen)))
+          .read(loaded.notifier)
+          .reload();
+      await tester.pump();
+
+      expect(find.text('Scrivere'), findsOneWidget);
     });
 
     testWidgets('shows the frequency note only while it is changed', (

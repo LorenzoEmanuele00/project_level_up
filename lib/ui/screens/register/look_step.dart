@@ -8,6 +8,7 @@ import 'package:levelup/ui/atoms/accent_swatch.dart';
 import 'package:levelup/ui/l10n/accent_labels.dart';
 import 'package:levelup/ui/l10n/l10n.dart';
 import 'package:levelup/ui/molecules/form_section.dart';
+import 'package:levelup/ui/molecules/swatch_row.dart';
 import 'package:levelup/ui/organisms/avatar_picker.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -47,21 +48,18 @@ class _AccentPicker extends ConsumerWidget {
     final l10n = context.l10n;
     return FormSection(
       label: l10n.habitFormColorLabel,
-      child: Row(
+      child: SwatchRow(
+        gap: Spacing.md,
         children: [
-          for (final (index, accent) in AccentKey.values.indexed) ...[
-            if (index > 0) const SizedBox(width: Spacing.md),
-            Expanded(
-              child: AccentSwatch(
-                accent: accent,
-                label: accent.label(l10n),
-                selected: accent == current,
-                onTap: () => ref
-                    .read(registerControllerProvider.notifier)
-                    .chooseAccent(accent),
-              ),
+          for (final accent in AccentKey.values)
+            AccentSwatch(
+              accent: accent,
+              label: accent.label(l10n),
+              selected: accent == current,
+              onTap: () => ref
+                  .read(registerControllerProvider.notifier)
+                  .chooseAccent(accent),
             ),
-          ],
         ],
       ),
     );

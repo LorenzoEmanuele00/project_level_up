@@ -5,9 +5,11 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:levelup/app/rise_page.dart';
 import 'package:levelup/domain/models.dart';
+import 'package:levelup/state/completion_controller.dart';
 import 'package:levelup/state/game_providers.dart';
 import 'package:levelup/state/onboarding_controller.dart';
 import 'package:levelup/state/reminder_providers.dart';
+import 'package:levelup/state/reward_providers.dart';
 import 'package:levelup/ui/organisms/reminder_invite_dialog.dart';
 import 'package:levelup/ui/screens/all_habits_sheet.dart';
 import 'package:levelup/ui/screens/habit_form_screen.dart';
@@ -98,20 +100,24 @@ Future<void> _inviteToReminders(BuildContext context, WidgetRef ref) async {
   if (await showReminderInvite(context)) await reminders.setEnabled(true);
 }
 
-/// The Home. While the onboarding covers it, it cannot be popped: Android then
-/// hands "back" to the app (which moves the onboarding) instead of closing it.
+/// The Home. While an overlay covers it (onboarding, celebration, redeemed
+/// reward), it cannot be popped: Android then hands "back" to the app, which
+/// moves or closes the overlay, instead of closing the app.
 class _HomePage extends ConsumerWidget {
   const _HomePage();
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final onboarding = ref.watch(onboardingControllerProvider);
+    final completed = ref.watch(completionControllerProvider);
+    final redeemed = ref.watch(rewardRedeemControllerProvider);
+    final covered = onboarding != null || completed != null || redeemed != null;
     ref.listen(onboardingControllerProvider, (previous, next) {
       if (previous != null && next == null) {
         unawaited(_inviteToReminders(context, ref));
       }
     });
-    return PopScope(canPop: onboarding == null, child: const HomeScreen());
+    return PopScope(canPop: !covered, child: const HomeScreen());
   }
 }
 

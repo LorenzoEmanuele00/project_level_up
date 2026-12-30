@@ -1,4 +1,3 @@
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:levelup/domain/enums.dart';
 import 'package:levelup/domain/habit_name.dart';
@@ -16,9 +15,11 @@ import 'package:levelup/ui/l10n/l10n.dart';
 import 'package:levelup/ui/molecules/difficulty_option.dart';
 import 'package:levelup/ui/molecules/form_section.dart';
 import 'package:levelup/ui/molecules/info_note.dart';
+import 'package:levelup/ui/molecules/swatch_row.dart';
 import 'package:levelup/ui/organisms/confirm_dialog.dart';
 import 'package:levelup/ui/organisms/form_header.dart';
 import 'package:levelup/ui/organisms/form_message.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Form that creates a habit ([habitId] null) or edits the habit [habitId]:
 /// name, colour, icon, difficulty and frequency. Cancel (or the system back)
@@ -26,23 +27,41 @@ import 'package:levelup/ui/organisms/form_message.dart';
 ///
 /// An unknown id, or a habit that does not load, shows a message with a
 /// button to close instead of the form.
-class HabitFormScreen extends ConsumerWidget {
+class HabitFormScreen extends ConsumerStatefulWidget {
   const HabitFormScreen({required this.onClose, this.habitId, super.key});
 
   final String? habitId;
   final VoidCallback onClose;
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final id = habitId;
-    if (id == null) return _FormBody(onClose: onClose);
+  ConsumerState<HabitFormScreen> createState() => _HabitFormScreenState();
+}
+
+class _HabitFormScreenState extends ConsumerState<HabitFormScreen> {
+  /// Set once the habit loaded: from then on the form stays up, and what was
+  /// typed in it, even while the habit reloads. A habit that is gone makes
+  /// saving fail, which is told to the user.
+  bool _opened = false;
+
+  @override
+  Widget build(BuildContext context) {
+    final id = widget.habitId;
+    final onClose = widget.onClose;
+    if (id == null || _opened) return _FormBody(habitId: id, onClose: onClose);
     final l10n = context.l10n;
     return ref
         .watch(habitProvider(id))
         .when(
-          data: (habit) => habit == null
-              ? FormMessage(text: l10n.habitFormNotFound, onClose: onClose)
-              : _FormBody(habitId: id, onClose: onClose),
+          data: (habit) {
+            if (habit == null) {
+              return FormMessage(
+                text: l10n.habitFormNotFound,
+                onClose: onClose,
+              );
+            }
+            _opened = true;
+            return _FormBody(habitId: id, onClose: onClose);
+          },
           error: (_, _) =>
               FormMessage(text: l10n.habitFormLoadError, onClose: onClose),
           loading: () => Scaffold(backgroundColor: context.colors.bg),
@@ -180,23 +199,21 @@ class _Fields extends StatelessWidget {
           controller: nameController,
           maxLength: maxHabitNameLength,
           onChanged: form.setName,
+          enabled: !state.saving,
         ),
         const SizedBox(height: Spacing.x2),
         FormSection(
           label: l10n.habitFormColorLabel,
-          child: Row(
+          child: SwatchRow(
+            gap: Spacing.md,
             children: [
-              for (final (index, hue) in HabitHue.values.indexed) ...[
-                if (index > 0) const SizedBox(width: Spacing.md),
-                Expanded(
-                  child: HueSwatch(
-                    hue: hue,
-                    label: hue.label(l10n),
-                    selected: draft.hue == hue,
-                    onTap: () => form.setHue(hue),
-                  ),
+              for (final hue in HabitHue.values)
+                HueSwatch(
+                  hue: hue,
+                  label: hue.label(l10n),
+                  selected: draft.hue == hue,
+                  onTap: () => form.setHue(hue),
                 ),
-              ],
             ],
           ),
         ),
@@ -207,14 +224,11 @@ class _Fields extends StatelessWidget {
             spacing: Spacing.sm,
             runSpacing: Spacing.sm,
             children: [
-              for (final (index, icon) in AppIcons.picker.indexed)
+              for (final icon in AppIcons.picker)
                 IconCell(
                   icon: icon,
                   selected: draft.icon == icon,
-                  semanticLabel: l10n.habitFormIconOption(
-                    index + 1,
-                    AppIcons.picker.length,
-                  ),
+                  semanticLabel: l10n.iconName(icon),
                   onTap: () => form.setIcon(icon),
                 ),
             ],
@@ -262,12 +276,6 @@ class _DifficultyOptions extends StatelessWidget {
   final Difficulty selected;
   final ValueChanged<Difficulty> onSelected;
 
-  static String _icon(Difficulty difficulty) => switch (difficulty) {
-    Difficulty.easy => 'leaf',
-    Difficulty.medium => 'cog',
-    Difficulty.hard => 'flame',
-  };
-
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
@@ -282,7 +290,7 @@ class _DifficultyOptions extends StatelessWidget {
               SizedBox(
                 width: width,
                 child: DifficultyOption(
-                  icon: _icon(difficulty),
+                  icon: difficulty.icon,
                   label: difficulty.label(l10n),
                   exp: l10n.habitFormExpValue(difficulty.exp),
                   hint: difficulty.hint(l10n),

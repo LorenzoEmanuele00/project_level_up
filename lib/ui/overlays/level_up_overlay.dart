@@ -1,6 +1,5 @@
 import 'dart:async';
 
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:levelup/theme/color_math.dart';
 import 'package:levelup/theme/overlay_colors.dart';
@@ -13,6 +12,7 @@ import 'package:levelup/ui/motion/overlay_motion.dart';
 import 'package:levelup/ui/motion/pressable.dart';
 import 'package:levelup/ui/overlays/confetti.dart';
 import 'package:levelup/ui/overlays/overlay_backdrop.dart';
+import 'package:material_ui/material_ui.dart';
 
 const _medalSize = 130.0;
 const _medalRing = 6.0;

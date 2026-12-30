@@ -7,7 +7,7 @@ import 'package:flutter_test/flutter_test.dart';
 const _allowed = 'lib/notifications/local_notification_gateway.dart';
 
 final _pluginImport = RegExp(
-  r'''(import|export)\s+['"]package:(flutter_local_notifications|timezone|app_settings)''',
+  r'''(import|export)\s+['"]package:(flutter_local_notifications|timezone)''',
 );
 
 void main() {

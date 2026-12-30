@@ -8,6 +8,10 @@ void main() {
   group('confettiPieces', () {
     final pieces = confettiPieces(_colors);
 
+    test('is empty without colours to paint with', () {
+      expect(confettiPieces(const []), isEmpty);
+    });
+
     test('has the 22 pieces of the design', () {
       expect(pieces, hasLength(22));
     });
@@ -56,5 +60,14 @@ void main() {
       expect(find.byType(Confetti), findsOneWidget);
       expect(tester.takeException(), isNull);
     });
+  });
+
+  testWidgets('without colours it shows nothing and does not fail', (
+    tester,
+  ) async {
+    await tester.pumpWidget(const Confetti(colors: []));
+    await tester.pumpAndSettle();
+
+    expect(tester.takeException(), isNull);
   });
 }

@@ -1,6 +1,5 @@
 import 'dart:math' as math;
 
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:levelup/domain/enums.dart' show AvatarMode;
@@ -9,6 +8,7 @@ import 'package:levelup/theme/tokens.dart';
 import 'package:levelup/ui/atoms/avatar.dart';
 import 'package:levelup/ui/atoms/progress_ring.dart';
 import 'package:levelup/ui/motion/pressable.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../helpers/widget_host.dart';
 
@@ -214,7 +214,9 @@ void main() {
     testWidgets('calls onTap', (tester) async {
       var taps = 0;
       await tester.pumpWidget(
-        widgetHost(Avatar(name: 'Ada', onTap: () => taps++)),
+        widgetHost(
+          Avatar(name: 'Ada', semanticLabel: 'Profilo', onTap: () => taps++),
+        ),
       );
 
       await tester.tap(find.byType(Avatar));
@@ -232,5 +234,9 @@ void main() {
       expect(scale.scale, 1);
       expect(find.byType(Pressable), findsOneWidget);
     });
+  });
+
+  test('a tappable avatar needs a name for screen readers', () {
+    expect(() => Avatar(name: 'Ada', onTap: () {}), throwsAssertionError);
   });
 }

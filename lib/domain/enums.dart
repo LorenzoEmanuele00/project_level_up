@@ -60,3 +60,7 @@ enum GreetingPeriod { morning, afternoon, evening }
 
 /// Where a day of the week stands compared with today.
 enum DayPhase { past, today, future }
+
+/// A language the user can force on the app; without a choice it follows the
+/// device. The names are the language codes.
+enum AppLanguage { it, en }

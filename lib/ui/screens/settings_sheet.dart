@@ -2,9 +2,11 @@ import 'package:levelup/theme/text.dart';
 import 'package:levelup/theme/theme.dart';
 import 'package:levelup/theme/tokens.dart';
 import 'package:levelup/ui/l10n/l10n.dart';
+import 'package:levelup/ui/molecules/linked_text.dart';
 import 'package:levelup/ui/molecules/section_header.dart';
 import 'package:levelup/ui/molecules/settings_card.dart';
 import 'package:levelup/ui/molecules/settings_row.dart';
+import 'package:levelup/ui/organisms/language_row.dart';
 import 'package:levelup/ui/organisms/reminder_switch_row.dart';
 import 'package:levelup/ui/organisms/sheet_header.dart';
 import 'package:levelup/ui/organisms/theme_switch_row.dart';
@@ -78,6 +80,7 @@ class _SettingsRows extends StatelessWidget {
             onTap: onEditProfile,
           ),
           const ThemeSwitchRow(),
+          const LanguageRow(),
           SettingsRow.status(
             label: l10n.settingsSyncLabel,
             status: l10n.settingsSyncOff,
@@ -102,9 +105,9 @@ class _Credits extends StatelessWidget {
       children: [
         SectionHeader(title: l10n.creditsTitle),
         const SizedBox(height: Spacing.md),
-        Text(l10n.creditsIcons, style: style),
+        LinkedText(l10n.creditsIcons, style: style),
         const SizedBox(height: Spacing.sm),
-        Text(l10n.creditsFont, style: style),
+        LinkedText(l10n.creditsFont, style: style),
         const SizedBox(height: Spacing.md),
         SettingsCard(
           child: SettingsRow.value(

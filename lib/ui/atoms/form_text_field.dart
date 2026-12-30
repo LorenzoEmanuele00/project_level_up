@@ -1,8 +1,8 @@
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:levelup/theme/text.dart';
 import 'package:levelup/theme/theme.dart';
 import 'package:levelup/theme/tokens.dart';
+import 'package:material_ui/material_ui.dart';
 
 const _fieldHeight = 52.0;
 const _largeFieldHeight = 56.0;
@@ -45,6 +45,7 @@ class FormTextField extends StatefulWidget {
     this.hint,
     this.onChanged,
     this.large = false,
+    this.enabled = true,
     super.key,
   });
 
@@ -54,6 +55,9 @@ class FormTextField extends StatefulWidget {
   final String? hint;
   final ValueChanged<String>? onChanged;
   final bool large;
+
+  /// False while the form is saving: the text stays as it was sent.
+  final bool enabled;
 
   @override
   State<FormTextField> createState() => _FormTextFieldState();
@@ -125,6 +129,7 @@ class _FormTextFieldState extends State<FormTextField> {
                     child: TextField(
                       controller: widget.controller,
                       focusNode: _focusNode,
+                      readOnly: !widget.enabled,
                       onChanged: widget.onChanged,
                       maxLines: 1,
                       textAlign: widget.large

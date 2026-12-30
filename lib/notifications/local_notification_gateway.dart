@@ -1,6 +1,5 @@
 import 'dart:async';
 
-import 'package:app_settings/app_settings.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
@@ -177,6 +176,8 @@ class LocalNotificationGateway implements NotificationGateway {
   }
 
   @override
-  Future<void> openSettings() =>
-      AppSettings.openAppSettings(type: AppSettingsType.notification);
+  Future<void> openSettings() async {
+    await _ready();
+    await _plugin.openAppNotificationSettings();
+  }
 }

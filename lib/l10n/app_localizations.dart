@@ -878,10 +878,10 @@ abstract class AppLocalizations {
   /// **'Servono {cost} punti'**
   String rewardCardLocked(int cost);
 
-  /// Data e livello del riscatto, sotto il nome (es. 28 giu · Lvl 4).
+  /// Data e livello del riscatto, sotto il nome (es. 28 giu · Liv. 4).
   ///
   /// In it, this message translates to:
-  /// **'{date} · Lvl {level}'**
+  /// **'{date} · Liv. {level}'**
   String redeemedRowMeta(String date, int level);
 
   /// Costo pagato per una reward sbloccata.
@@ -977,7 +977,7 @@ abstract class AppLocalizations {
   /// Valore corrente della traccia livello, con unità.
   ///
   /// In it, this message translates to:
-  /// **'{count} lvl'**
+  /// **'Liv. {count}'**
   String medalValueLevel(int count);
 
   /// Valore corrente della traccia ricompense, con unità.
@@ -1147,12 +1147,6 @@ abstract class AppLocalizations {
   /// In it, this message translates to:
   /// **'Notifiche promemoria'**
   String get settingsRemindersLabel;
-
-  /// Orari fissi dei promemoria, mostrati sotto lo switch nelle Impostazioni.
-  ///
-  /// In it, this message translates to:
-  /// **'08:00, 20:00'**
-  String get settingsRemindersValue;
 
   /// Titolo della sezione Crediti nelle Impostazioni.
   ///
@@ -1585,6 +1579,96 @@ abstract class AppLocalizations {
   /// In it, this message translates to:
   /// **'Disattiva i promemoria'**
   String get reminderTurnOff;
+
+  /// Label of the language choice in Settings
+  ///
+  /// In it, this message translates to:
+  /// **'Lingua'**
+  String get settingsLanguageLabel;
+
+  /// Follow the language of the device
+  ///
+  /// In it, this message translates to:
+  /// **'Dispositivo'**
+  String get languageDevice;
+
+  /// Italian, in Italian
+  ///
+  /// In it, this message translates to:
+  /// **'Italiano'**
+  String get languageItalian;
+
+  /// English, in English
+  ///
+  /// In it, this message translates to:
+  /// **'English'**
+  String get languageEnglish;
+
+  /// Title of the toast of a failed save
+  ///
+  /// In it, this message translates to:
+  /// **'Non è andata'**
+  String get errorToastTitle;
+
+  /// Toast: the habit could not be completed
+  ///
+  /// In it, this message translates to:
+  /// **'Habit non completata. Riprova.'**
+  String get errorToastCompletion;
+
+  /// Toast: the reward could not be redeemed
+  ///
+  /// In it, this message translates to:
+  /// **'Reward non riscattata. Riprova.'**
+  String get errorToastRedeem;
+
+  /// Toast when a habit could not be archived.
+  ///
+  /// In it, this message translates to:
+  /// **'La habit non è stata archiviata. Riprova.'**
+  String get errorToastArchive;
+
+  /// Toast when a habit could not be restored.
+  ///
+  /// In it, this message translates to:
+  /// **'La habit non è stata ripristinata. Riprova.'**
+  String get errorToastRestore;
+
+  /// Name of an icon, read by screen readers.
+  ///
+  /// In it, this message translates to:
+  /// **'{icon, select, gym{Palestra} book{Libro} code{Codice} yoga{Yoga} run{Corsa} candy{Dolci} water{Acqua} leaf{Foglia} sleep{Sonno} pencil{Matita} paint{Pittura} wallet{Portafoglio} phone{Telefono} target{Bersaglio} star{Stella} crown{Corona} rocket{Razzo} moon{Luna} trophy{Trofeo} medal{Medaglia} list{Elenco} lock{Lucchetto} other{Icona}}'**
+  String iconName(String icon);
+
+  /// Toast when the habit form could not save.
+  ///
+  /// In it, this message translates to:
+  /// **'La habit non è stata salvata. Riprova.'**
+  String get errorToastHabitSave;
+
+  /// Title of the screen shown when the app cannot start
+  ///
+  /// In it, this message translates to:
+  /// **'L\'app non si è avviata'**
+  String get startupErrorTitle;
+
+  /// Body of the screen shown when the app cannot start
+  ///
+  /// In it, this message translates to:
+  /// **'I tuoi dati non sono stati cancellati. Riprova.'**
+  String get startupErrorMessage;
+
+  /// Button that tries to start the app again
+  ///
+  /// In it, this message translates to:
+  /// **'Riprova'**
+  String get startupErrorRetry;
+
+  /// Shown in place of the Profile when the hero cannot be read
+  ///
+  /// In it, this message translates to:
+  /// **'Profilo non disponibile.'**
+  String get profileUnavailable;
 
   /// Settings row that opens the name and avatar form
   ///

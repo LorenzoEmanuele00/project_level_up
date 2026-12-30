@@ -2,6 +2,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:levelup/data/sanitized_error.dart';
 import 'package:levelup/domain/results.dart';
+import 'package:levelup/state/error_notice.dart';
 import 'package:levelup/state/game_providers.dart';
 
 /// Completes habits and holds the celebration to show for the last one.
@@ -41,6 +42,7 @@ class CompletionController extends Notifier<Completed?> {
           context: ErrorDescription('while completing a habit'),
         ),
       );
+      ref.read(errorNoticeProvider.notifier).show(ErrorNotice.completion);
     } finally {
       _inFlight.remove(habitId);
     }

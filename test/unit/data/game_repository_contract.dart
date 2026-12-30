@@ -289,6 +289,22 @@ void runGameRepositoryContract(Future<GameRepository> Function() create) {
       });
     });
 
+    group('language', () {
+      test('follows the device until one is chosen', () async {
+        expect(await repo.watchLanguage().first, isNull);
+      });
+
+      test('saves the choice and can go back to the device', () async {
+        final chosen = next(repo.watchLanguage(), (l) => l == AppLanguage.en);
+        await repo.updateLanguage(AppLanguage.en, now: _monday);
+        expect(await chosen, AppLanguage.en);
+
+        await repo.updateLanguage(null, now: _monday);
+
+        expect(await repo.watchLanguage().first, isNull);
+      });
+    });
+
     group('updateHeroAppearance', () {
       test('changes accent and theme and streams the saved hero', () async {
         final hero = await newHero();
