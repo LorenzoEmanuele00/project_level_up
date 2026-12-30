@@ -180,6 +180,7 @@ class _Fields extends StatelessWidget {
           controller: nameController,
           maxLength: maxHabitNameLength,
           onChanged: form.setName,
+          enabled: !state.saving,
         ),
         const SizedBox(height: Spacing.x2),
         FormSection(

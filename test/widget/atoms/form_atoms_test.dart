@@ -221,6 +221,28 @@ void main() {
   });
 
   group('FormTextField', () {
+    testWidgets('disabled, it cannot be typed in, not even by a keyboard', (
+      tester,
+    ) async {
+      final controller = TextEditingController();
+      addTearDown(controller.dispose);
+      await tester.pumpWidget(
+        widgetHost(
+          FormTextField(
+            label: 'NOME',
+            controller: controller,
+            maxLength: 24,
+            enabled: false,
+          ),
+        ),
+      );
+
+      expect(
+        tester.widget<EditableText>(find.byType(EditableText)).readOnly,
+        isTrue,
+      );
+    });
+
     Widget field(TextEditingController controller, {int maxLength = 40}) =>
         widgetHost(
           SizedBox(

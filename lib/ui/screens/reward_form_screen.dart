@@ -245,6 +245,7 @@ class _Fields extends StatelessWidget {
           controller: nameController,
           maxLength: maxRewardNameLength,
           onChanged: form.setName,
+          enabled: !state.saving,
         ),
         const SizedBox(height: Spacing.x2),
         FormTextField(
@@ -253,6 +254,7 @@ class _Fields extends StatelessWidget {
           controller: noteController,
           maxLength: maxRewardNoteLength,
           onChanged: form.setNote,
+          enabled: !state.saving,
         ),
         const SizedBox(height: Spacing.x2),
         FormSection(
