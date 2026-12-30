@@ -1,4 +1,3 @@
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:levelup/app/app.dart';
@@ -8,6 +7,7 @@ import 'package:levelup/domain/models.dart';
 import 'package:levelup/notifications/notification_gateway.dart';
 import 'package:levelup/state/game_providers.dart';
 import 'package:levelup/state/reminder_providers.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// The clock of the app fixture: a Thursday morning.
 final fixtureNow = DateTime(2026, 12, 17, 9);

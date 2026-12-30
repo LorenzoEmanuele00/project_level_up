@@ -1,4 +1,3 @@
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:levelup/app/app.dart';
@@ -7,6 +6,7 @@ import 'package:levelup/domain/enums.dart';
 import 'package:levelup/l10n/app_localizations.dart';
 import 'package:levelup/state/game_providers.dart';
 import 'package:levelup/ui/screens/home_screen.dart';
+import 'package:material_ui/material_ui.dart';
 
 Future<Locale> _pumpWithDeviceLocales(
   WidgetTester tester,

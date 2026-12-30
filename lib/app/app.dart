@@ -1,4 +1,3 @@
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:levelup/app/day_refresher.dart';
 import 'package:levelup/app/localization_delegates.dart';
@@ -8,6 +7,7 @@ import 'package:levelup/l10n/app_localizations.dart';
 import 'package:levelup/state/theme_settings.dart';
 import 'package:levelup/theme/theme.dart';
 import 'package:levelup/ui/overlays/feedback_overlay_host.dart';
+import 'package:material_ui/material_ui.dart';
 
 class LevelUpApp extends ConsumerWidget {
   const LevelUpApp({super.key});

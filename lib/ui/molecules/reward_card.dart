@@ -1,4 +1,3 @@
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter/semantics.dart';
 import 'package:intl/intl.dart';
 import 'package:levelup/domain/game_rules.dart';
@@ -10,6 +9,7 @@ import 'package:levelup/ui/atoms/app_icon.dart';
 import 'package:levelup/ui/l10n/l10n.dart';
 import 'package:levelup/ui/l10n/reward_labels.dart';
 import 'package:levelup/ui/motion/pressable.dart';
+import 'package:material_ui/material_ui.dart';
 
 const _padding = Spacing.lg;
 const _tileSize = 44.0;

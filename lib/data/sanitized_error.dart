@@ -1,6 +1,6 @@
 import 'package:drift/drift.dart';
-import 'package:drift/native.dart' show SqliteException;
 import 'package:drift/isolate.dart' show DriftRemoteException;
+import 'package:drift/native.dart' show SqliteException;
 import 'package:flutter/services.dart' show PlatformException;
 
 /// What may be logged of an error: its type and, for the database or a plugin,

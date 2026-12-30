@@ -1,5 +1,5 @@
-import 'package:levelup/domain/models.dart';
 import 'package:levelup/domain/enums.dart';
+import 'package:levelup/domain/models.dart';
 
 /// The four long-term achievement tracks. Each has one threshold per
 /// [MedalTier], in the same order as the enum (bronze, silver, gold).
