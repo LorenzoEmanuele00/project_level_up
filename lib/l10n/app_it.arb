@@ -1302,5 +1302,23 @@
   "profileEditSaveError": "Non è stato possibile salvare. Riprova.",
   "@profileEditSaveError": {
     "description": "Shown when the name and avatar cannot be saved"
+  },
+  "missionChartDayCompletions": "{count, plural, =1{1 completamento} other{{count} completamenti}}",
+  "@missionChartDayCompletions": {
+    "description": "Read by screen readers for a day of the completions chart",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "missionChartDayExp": "{count} EXP",
+  "@missionChartDayExp": {
+    "description": "Read by screen readers for a day of the EXP chart",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
   }
 }

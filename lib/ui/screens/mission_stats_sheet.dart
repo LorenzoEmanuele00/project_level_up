@@ -18,6 +18,8 @@ import 'package:levelup/ui/organisms/sheet_header.dart';
 import 'package:levelup/ui/organisms/weekly_bar_chart.dart';
 import 'package:material_ui/material_ui.dart';
 
+/// Above this text scale the metrics take one column.
+const _maxTwoColumnScale = 1.3;
 const _ringSize = 132.0;
 const _sectionGap = Spacing.x2;
 const _ringTextPadding = EdgeInsets.all(Spacing.lg);
@@ -104,6 +106,7 @@ class _MissionBody extends StatelessWidget {
         days: stats.week,
         valueOf: (day) => day.completions,
         tone: ChartTone.accent,
+        describe: context.l10n.missionChartDayCompletions,
       ),
       const SizedBox(height: _sectionGap),
       _Chart(
@@ -112,6 +115,7 @@ class _MissionBody extends StatelessWidget {
         days: stats.week,
         valueOf: (day) => day.exp,
         tone: ChartTone.gold,
+        describe: context.l10n.missionChartDayExp,
       ),
       if (stats.consistency.isNotEmpty) ...[
         const SizedBox(height: _sectionGap),
@@ -132,34 +136,41 @@ class _MetricGrid extends StatelessWidget {
     final l10n = context.l10n;
     final locale = Localizations.localeOf(context).toString();
     final number = NumberFormat.decimalPattern(locale);
-    return TwoColumnGrid(
-      children: [
-        MetricCard(
-          icon: 'flash',
-          iconColor: colors.accent,
-          value: number.format(stats.today.expToday),
-          label: l10n.missionStatExpToday,
-        ),
-        MetricCard(
-          icon: 'flame',
-          iconColor: Palettes.flame,
-          value: number.format(stats.bestStreak),
-          label: l10n.missionStatBestStreak,
-        ),
-        MetricCard(
-          icon: 'check',
-          iconColor: colors.text,
-          value: number.format(stats.completedLast7Days),
-          label: l10n.missionStatLast7Days,
-        ),
-        MetricCard(
-          icon: 'flash',
-          iconColor: colors.gold,
-          value: NumberFormat.percentPattern(locale).format(stats.weeklyRate),
-          label: l10n.missionStatWeeklyRate,
-        ),
-      ],
-    );
+    final cards = [
+      MetricCard(
+        icon: 'flash',
+        iconColor: colors.accent,
+        value: number.format(stats.today.expToday),
+        label: l10n.missionStatExpToday,
+      ),
+      MetricCard(
+        icon: 'flame',
+        iconColor: Palettes.flame,
+        value: number.format(stats.bestStreak),
+        label: l10n.missionStatBestStreak,
+      ),
+      MetricCard(
+        icon: 'check',
+        iconColor: colors.text,
+        value: number.format(stats.completedLast7Days),
+        label: l10n.missionStatLast7Days,
+      ),
+      MetricCard(
+        icon: 'flash',
+        iconColor: colors.gold,
+        value: NumberFormat.percentPattern(locale).format(stats.weeklyRate),
+        label: l10n.missionStatWeeklyRate,
+      ),
+    ];
+    // With large text half a screen is too narrow: words would break apart.
+    if (MediaQuery.textScalerOf(context).scale(1) > _maxTwoColumnScale) {
+      return Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        spacing: Spacing.gridGap,
+        children: cards,
+      );
+    }
+    return TwoColumnGrid(children: cards);
   }
 }
 
@@ -239,7 +250,10 @@ class _Chart extends StatelessWidget {
     required this.days,
     required this.valueOf,
     required this.tone,
+    required this.describe,
   });
+
+  final String Function(int value) describe;
 
   final String title;
   final int total;
@@ -260,7 +274,12 @@ class _Chart extends StatelessWidget {
           wrapTitle: true,
         ),
         const SizedBox(height: Spacing.sm),
-        WeeklyBarChart(days: days, valueOf: valueOf, tone: tone),
+        WeeklyBarChart(
+          days: days,
+          valueOf: valueOf,
+          tone: tone,
+          describe: describe,
+        ),
       ],
     );
   }

@@ -1076,4 +1076,20 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get profileEditSaveError => 'Non è stato possibile salvare. Riprova.';
+
+  @override
+  String missionChartDayCompletions(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count completamenti',
+      one: '1 completamento',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String missionChartDayExp(int count) {
+    return '$count EXP';
+  }
 }
