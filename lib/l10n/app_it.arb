@@ -1274,5 +1274,17 @@
   "errorToastHabitSave": "La habit non è stata salvata. Riprova.",
   "@errorToastHabitSave": {
     "description": "Toast when the habit form could not save."
+  },
+  "startupErrorTitle": "L'app non si è avviata",
+  "@startupErrorTitle": {
+    "description": "Title of the screen shown when the app cannot start"
+  },
+  "startupErrorMessage": "I tuoi dati non sono stati cancellati. Riprova.",
+  "@startupErrorMessage": {
+    "description": "Body of the screen shown when the app cannot start"
+  },
+  "startupErrorRetry": "Riprova",
+  "@startupErrorRetry": {
+    "description": "Button that tries to start the app again"
   }
 }

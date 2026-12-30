@@ -1038,5 +1038,17 @@
     "description": "Toast when a habit could not be restored."
   },
   "iconName": "{icon, select, gym{Gym} book{Book} code{Code} yoga{Yoga} run{Running} candy{Sweets} water{Water} leaf{Leaf} sleep{Sleep} pencil{Pencil} paint{Painting} wallet{Wallet} phone{Phone} target{Target} star{Star} crown{Crown} rocket{Rocket} moon{Moon} trophy{Trophy} medal{Medal} list{List} lock{Lock} other{Icon}}",
-  "errorToastHabitSave": "The habit was not saved. Try again."
+  "errorToastHabitSave": "The habit was not saved. Try again.",
+  "startupErrorTitle": "The app couldn't start",
+  "@startupErrorTitle": {
+    "description": "Title of the screen shown when the app cannot start"
+  },
+  "startupErrorMessage": "Your data has not been deleted. Try again.",
+  "@startupErrorMessage": {
+    "description": "Body of the screen shown when the app cannot start"
+  },
+  "startupErrorRetry": "Try again",
+  "@startupErrorRetry": {
+    "description": "Button that tries to start the app again"
+  }
 }

@@ -1054,4 +1054,14 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get errorToastHabitSave => 'La habit non è stata salvata. Riprova.';
+
+  @override
+  String get startupErrorTitle => 'L\'app non si è avviata';
+
+  @override
+  String get startupErrorMessage =>
+      'I tuoi dati non sono stati cancellati. Riprova.';
+
+  @override
+  String get startupErrorRetry => 'Riprova';
 }
