@@ -610,7 +610,7 @@ class AppLocalizationsEn extends AppLocalizations {
         intl.NumberFormat.decimalPattern(localeName);
     final String countString = countNumberFormat.format(count);
 
-    return '$countString lvl';
+    return 'Lvl $countString';
   }
 
   @override

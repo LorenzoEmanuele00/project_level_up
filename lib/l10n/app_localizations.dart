@@ -977,7 +977,7 @@ abstract class AppLocalizations {
   /// Valore corrente della traccia livello, con unità.
   ///
   /// In it, this message translates to:
-  /// **'{count} lvl'**
+  /// **'Liv. {count}'**
   String medalValueLevel(int count);
 
   /// Valore corrente della traccia ricompense, con unità.
