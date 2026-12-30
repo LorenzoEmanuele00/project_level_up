@@ -760,9 +760,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settingsRemindersLabel => 'Reminders';
 
   @override
-  String get settingsRemindersValue => '08:00, 20:00';
-
-  @override
   String get creditsTitle => 'Credits';
 
   @override

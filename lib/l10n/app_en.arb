@@ -909,10 +909,6 @@
   "@settingsRemindersLabel": {
     "description": "Riga delle Impostazioni con gli orari dei promemoria."
   },
-  "settingsRemindersValue": "08:00, 20:00",
-  "@settingsRemindersValue": {
-    "description": "Orari dei promemoria mostrati nelle Impostazioni (segnaposto fino a PLU-23)."
-  },
   "creditsTitle": "Credits",
   "@creditsTitle": {
     "description": "Titolo della sezione Crediti nelle Impostazioni."

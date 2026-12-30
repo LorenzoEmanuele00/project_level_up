@@ -755,9 +755,6 @@ class AppLocalizationsIt extends AppLocalizations {
   String get settingsRemindersLabel => 'Notifiche promemoria';
 
   @override
-  String get settingsRemindersValue => '08:00, 20:00';
-
-  @override
   String get creditsTitle => 'Crediti';
 
   @override

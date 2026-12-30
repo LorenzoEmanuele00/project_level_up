@@ -1148,12 +1148,6 @@ abstract class AppLocalizations {
   /// **'Notifiche promemoria'**
   String get settingsRemindersLabel;
 
-  /// Orari fissi dei promemoria, mostrati sotto lo switch nelle Impostazioni.
-  ///
-  /// In it, this message translates to:
-  /// **'08:00, 20:00'**
-  String get settingsRemindersValue;
-
   /// Titolo della sezione Crediti nelle Impostazioni.
   ///
   /// In it, this message translates to:
