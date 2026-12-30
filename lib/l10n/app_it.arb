@@ -1286,5 +1286,9 @@
   "startupErrorRetry": "Riprova",
   "@startupErrorRetry": {
     "description": "Button that tries to start the app again"
+  },
+  "profileUnavailable": "Profilo non disponibile.",
+  "@profileUnavailable": {
+    "description": "Shown in place of the Profile when the hero cannot be read"
   }
 }

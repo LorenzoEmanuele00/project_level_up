@@ -1064,4 +1064,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get startupErrorRetry => 'Riprova';
+
+  @override
+  String get profileUnavailable => 'Profilo non disponibile.';
 }
