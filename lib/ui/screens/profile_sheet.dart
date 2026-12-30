@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:levelup/domain/enums.dart';
 import 'package:levelup/domain/game_config.dart';
+import 'package:levelup/domain/medals.dart';
 import 'package:levelup/domain/models.dart';
 import 'package:levelup/state/game_providers.dart';
 import 'package:levelup/state/medal_providers.dart';
@@ -167,10 +168,7 @@ class _StatGrid extends ConsumerWidget {
     final metrics = ref.watch(medalMetricsProvider).value;
     final habits = ref.watch(activeHabitsProvider).value ?? const [];
     final medals = ref.watch(medalProgressProvider).value ?? const [];
-    final earned = medals.fold(
-      0,
-      (sum, m) => sum + (m.earned == null ? 0 : m.earned!.index + 1),
-    );
+    final earned = medalsEarned(medals);
     final cards = [
       StatCard(
         kind: StatKind.peach,

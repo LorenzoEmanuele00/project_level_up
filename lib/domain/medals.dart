@@ -135,3 +135,15 @@ int bestStreakOf(Iterable<Habit> habits) => habits.fold(
   0,
   (best, habit) => habit.bestStreak > best ? habit.bestStreak : best,
 );
+
+/// The medals earned over [progress]: each tier reached counts, so a gold
+/// track is worth three.
+int medalsEarned(Iterable<MedalProgress> progress) => progress.fold(
+  0,
+  (sum, track) =>
+      sum +
+      switch (track.earned) {
+        null => 0,
+        final tier => tier.index + 1,
+      },
+);
