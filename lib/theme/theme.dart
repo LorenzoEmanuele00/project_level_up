@@ -1,7 +1,7 @@
-import 'package:material_ui/material_ui.dart';
 import 'package:levelup/domain/enums.dart';
 import 'package:levelup/theme/colors.dart';
 import 'package:levelup/theme/palettes.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Builds the whole [ThemeData] from the theme brightness and the accent.
 /// Called again whenever either changes, so every token is rebuilt.

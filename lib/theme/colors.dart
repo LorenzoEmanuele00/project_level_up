@@ -1,6 +1,6 @@
-import 'package:material_ui/material_ui.dart';
 import 'package:levelup/domain/enums.dart';
 import 'package:levelup/theme/color_math.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Background (tint) and text/icon (ink) colours of a habit hue.
 @immutable

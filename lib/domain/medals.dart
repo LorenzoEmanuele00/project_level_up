@@ -1,5 +1,5 @@
-import 'package:levelup/domain/models.dart';
 import 'package:levelup/domain/enums.dart';
+import 'package:levelup/domain/models.dart';
 
 /// The four long-term achievement tracks. Each has one threshold per
 /// [MedalTier], in the same order as the enum (bronze, silver, gold).
@@ -134,4 +134,16 @@ List<MedalProgress> medalProgressFor(MedalMetrics metrics) => [
 int bestStreakOf(Iterable<Habit> habits) => habits.fold(
   0,
   (best, habit) => habit.bestStreak > best ? habit.bestStreak : best,
+);
+
+/// The medals earned over [progress]: each tier reached counts, so a gold
+/// track is worth three.
+int medalsEarned(Iterable<MedalProgress> progress) => progress.fold(
+  0,
+  (sum, track) =>
+      sum +
+      switch (track.earned) {
+        null => 0,
+        final tier => tier.index + 1,
+      },
 );

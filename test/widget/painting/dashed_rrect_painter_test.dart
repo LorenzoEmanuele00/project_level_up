@@ -1,6 +1,6 @@
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:levelup/ui/painting/dashed_rrect_painter.dart';
+import 'package:material_ui/material_ui.dart';
 
 const _rrect = RRect.fromLTRBXY(0, 0, 200, 100, 22, 22);
 

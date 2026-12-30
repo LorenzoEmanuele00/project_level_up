@@ -878,10 +878,10 @@ abstract class AppLocalizations {
   /// **'Servono {cost} punti'**
   String rewardCardLocked(int cost);
 
-  /// Data e livello del riscatto, sotto il nome (es. 28 giu · Lvl 4).
+  /// Data e livello del riscatto, sotto il nome (es. 28 giu · Liv. 4).
   ///
   /// In it, this message translates to:
-  /// **'{date} · Lvl {level}'**
+  /// **'{date} · Liv. {level}'**
   String redeemedRowMeta(String date, int level);
 
   /// Costo pagato per una reward sbloccata.
@@ -977,7 +977,7 @@ abstract class AppLocalizations {
   /// Valore corrente della traccia livello, con unità.
   ///
   /// In it, this message translates to:
-  /// **'{count} lvl'**
+  /// **'Liv. {count}'**
   String medalValueLevel(int count);
 
   /// Valore corrente della traccia ricompense, con unità.
@@ -1147,12 +1147,6 @@ abstract class AppLocalizations {
   /// In it, this message translates to:
   /// **'Notifiche promemoria'**
   String get settingsRemindersLabel;
-
-  /// Orari fissi dei promemoria, mostrati sotto lo switch nelle Impostazioni.
-  ///
-  /// In it, this message translates to:
-  /// **'08:00, 20:00'**
-  String get settingsRemindersValue;
 
   /// Titolo della sezione Crediti nelle Impostazioni.
   ///
@@ -1585,6 +1579,30 @@ abstract class AppLocalizations {
   /// In it, this message translates to:
   /// **'Disattiva i promemoria'**
   String get reminderTurnOff;
+
+  /// Label of the language choice in Settings
+  ///
+  /// In it, this message translates to:
+  /// **'Lingua'**
+  String get settingsLanguageLabel;
+
+  /// Follow the language of the device
+  ///
+  /// In it, this message translates to:
+  /// **'Dispositivo'**
+  String get languageDevice;
+
+  /// Italian, in Italian
+  ///
+  /// In it, this message translates to:
+  /// **'Italiano'**
+  String get languageItalian;
+
+  /// English, in English
+  ///
+  /// In it, this message translates to:
+  /// **'English'**
+  String get languageEnglish;
 
   /// Title of the toast of a failed save
   ///

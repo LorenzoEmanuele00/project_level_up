@@ -1,10 +1,10 @@
-import 'package:material_ui/material_ui.dart';
 import 'package:levelup/domain/enums.dart';
 import 'package:levelup/theme/text.dart';
 import 'package:levelup/theme/theme.dart';
 import 'package:levelup/theme/tokens.dart';
 import 'package:levelup/ui/atoms/app_icon.dart';
 import 'package:levelup/ui/motion/pressable.dart';
+import 'package:material_ui/material_ui.dart';
 
 const _disabledAlpha = .5;
 const _iconSize = 18.0;

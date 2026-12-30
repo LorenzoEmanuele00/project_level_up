@@ -1,10 +1,10 @@
 import 'dart:math' as math;
 
-import 'package:material_ui/material_ui.dart' show Brightness, Color;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:levelup/domain/enums.dart';
 import 'package:levelup/theme/colors.dart';
 import 'package:levelup/theme/palettes.dart';
+import 'package:material_ui/material_ui.dart' show Brightness, Color;
 
 double _contrast(Color a, Color b) {
   final x = a.computeLuminance() + .05;

@@ -76,6 +76,12 @@ abstract interface class GameRepository {
   /// The wishes about the reminders; [ReminderSettings.off] until saved.
   Stream<ReminderSettings> watchReminderSettings();
 
+  /// The language chosen for the app; null to follow the device.
+  Stream<AppLanguage?> watchLanguage();
+
+  /// Saves the language of the app; null to follow the device.
+  Future<void> updateLanguage(AppLanguage? language, {required DateTime now});
+
   /// Saves whether the user wants the reminders.
   Future<void> updateReminderSettings({
     required bool enabled,

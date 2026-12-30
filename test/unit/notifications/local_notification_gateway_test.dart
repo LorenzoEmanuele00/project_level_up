@@ -7,7 +7,6 @@ import 'package:levelup/notifications/notification_gateway.dart';
 
 const _channel = MethodChannel('dexterous.com/flutter/local_notifications');
 const _clockChannel = MethodChannel('levelup/reminder_clock');
-const _settingsChannel = MethodChannel('com.spencerccf.app_settings/methods');
 
 /// Far enough ahead that the plugin accepts it as future.
 final _at = DateTime(2100, 6, 1, 8);
@@ -315,20 +314,8 @@ void main() {
   });
 
   test('opens the notification settings of the system', () async {
-    final opened = <MethodCall>[];
-    messenger.setMockMethodCallHandler(_settingsChannel, (call) async {
-      opened.add(call);
-      return null;
-    });
-    addTearDown(
-      () => messenger.setMockMethodCallHandler(_settingsChannel, null),
-    );
-
     await on(TargetPlatform.android).openSettings();
 
-    expect(
-      (opened.single.arguments as Map<Object?, Object?>)['type'],
-      'notification',
-    );
+    expect(call('openAppNotificationSettings'), isNotNull);
   });
 }

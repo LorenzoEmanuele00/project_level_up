@@ -1,9 +1,9 @@
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:levelup/theme/colors.dart';
 import 'package:levelup/theme/tokens.dart';
 import 'package:levelup/ui/atoms/points_pill.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../helpers/widget_host.dart';
 
@@ -132,5 +132,27 @@ void main() {
       final scale = tester.widget<AnimatedScale>(find.byType(AnimatedScale));
       expect(scale.scale, 1);
     });
+  });
+
+  testWidgets('formats a locale with script and country', (tester) async {
+    await tester.pumpWidget(
+      widgetHost(
+        Builder(
+          builder: (context) => Localizations.override(
+            context: context,
+            locale: const Locale.fromSubtags(
+              languageCode: 'it',
+              scriptCode: 'Latn',
+              countryCode: 'IT',
+            ),
+            child: const PointsPill(value: 12500),
+          ),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(tester.takeException(), isNull);
+    expect(find.text('12.500'), findsOneWidget);
   });
 }

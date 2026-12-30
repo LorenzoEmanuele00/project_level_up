@@ -1,4 +1,3 @@
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:levelup/domain/enums.dart';
 import 'package:levelup/domain/habit_name.dart';
@@ -16,9 +15,11 @@ import 'package:levelup/ui/l10n/l10n.dart';
 import 'package:levelup/ui/molecules/difficulty_option.dart';
 import 'package:levelup/ui/molecules/form_section.dart';
 import 'package:levelup/ui/molecules/info_note.dart';
+import 'package:levelup/ui/molecules/swatch_row.dart';
 import 'package:levelup/ui/organisms/confirm_dialog.dart';
 import 'package:levelup/ui/organisms/form_header.dart';
 import 'package:levelup/ui/organisms/form_message.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Form that creates a habit ([habitId] null) or edits the habit [habitId]:
 /// name, colour, icon, difficulty and frequency. Cancel (or the system back)
@@ -198,23 +199,21 @@ class _Fields extends StatelessWidget {
           controller: nameController,
           maxLength: maxHabitNameLength,
           onChanged: form.setName,
+          enabled: !state.saving,
         ),
         const SizedBox(height: Spacing.x2),
         FormSection(
           label: l10n.habitFormColorLabel,
-          child: Row(
+          child: SwatchRow(
+            gap: Spacing.md,
             children: [
-              for (final (index, hue) in HabitHue.values.indexed) ...[
-                if (index > 0) const SizedBox(width: Spacing.md),
-                Expanded(
-                  child: HueSwatch(
-                    hue: hue,
-                    label: hue.label(l10n),
-                    selected: draft.hue == hue,
-                    onTap: () => form.setHue(hue),
-                  ),
+              for (final hue in HabitHue.values)
+                HueSwatch(
+                  hue: hue,
+                  label: hue.label(l10n),
+                  selected: draft.hue == hue,
+                  onTap: () => form.setHue(hue),
                 ),
-              ],
             ],
           ),
         ),

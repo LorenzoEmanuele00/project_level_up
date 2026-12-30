@@ -610,7 +610,7 @@ class AppLocalizationsEn extends AppLocalizations {
         intl.NumberFormat.decimalPattern(localeName);
     final String countString = countNumberFormat.format(count);
 
-    return '$countString lvl';
+    return 'Lvl $countString';
   }
 
   @override
@@ -758,9 +758,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get settingsRemindersLabel => 'Reminders';
-
-  @override
-  String get settingsRemindersValue => '08:00, 20:00';
 
   @override
   String get creditsTitle => 'Credits';
@@ -1000,6 +997,18 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get reminderTurnOff => 'Turn off reminders';
+
+  @override
+  String get settingsLanguageLabel => 'Language';
+
+  @override
+  String get languageDevice => 'Device';
+
+  @override
+  String get languageItalian => 'Italiano';
+
+  @override
+  String get languageEnglish => 'English';
 
   @override
   String get errorToastTitle => 'That didn\'t work';
