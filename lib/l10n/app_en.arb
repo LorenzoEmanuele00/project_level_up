@@ -1016,5 +1016,7 @@
   "errorToastRestore": "The habit was not restored. Try again.",
   "@errorToastRestore": {
     "description": "Toast when a habit could not be restored."
-  }
+  },
+  "iconName": "{icon, select, gym{Gym} book{Book} code{Code} yoga{Yoga} run{Running} candy{Sweets} water{Water} leaf{Leaf} sleep{Sleep} pencil{Pencil} paint{Painting} wallet{Wallet} phone{Phone} target{Target} star{Star} crown{Crown} rocket{Rocket} moon{Moon} trophy{Trophy} medal{Medal} list{List} lock{Lock} other{Icon}}",
+  "errorToastHabitSave": "The habit was not saved. Try again."
 }

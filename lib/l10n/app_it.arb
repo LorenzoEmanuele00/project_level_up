@@ -1241,5 +1241,18 @@
   "errorToastRestore": "La habit non è stata ripristinata. Riprova.",
   "@errorToastRestore": {
     "description": "Toast when a habit could not be restored."
+  },
+  "iconName": "{icon, select, gym{Palestra} book{Libro} code{Codice} yoga{Yoga} run{Corsa} candy{Dolci} water{Acqua} leaf{Foglia} sleep{Sonno} pencil{Matita} paint{Pittura} wallet{Portafoglio} phone{Telefono} target{Bersaglio} star{Stella} crown{Corona} rocket{Razzo} moon{Luna} trophy{Trofeo} medal{Medaglia} list{Elenco} lock{Lucchetto} other{Icona}}",
+  "@iconName": {
+    "description": "Name of an icon, read by screen readers.",
+    "placeholders": {
+      "icon": {
+        "type": "String"
+      }
+    }
+  },
+  "errorToastHabitSave": "La habit non è stata salvata. Riprova.",
+  "@errorToastHabitSave": {
+    "description": "Toast when the habit form could not save."
   }
 }

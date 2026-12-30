@@ -86,7 +86,7 @@ void main() {
     testWidgets('each control changes its choice', (tester) async {
       await _openNew(tester);
 
-      await tester.tap(find.bySemanticsLabel('Icona 5 di 22'));
+      await tester.tap(find.bySemanticsLabel('Corsa'));
       await tester.tap(find.text('Oro'));
       await tester.tap(find.text('Difficile'));
       await tester.tap(find.text('3x/sett'));
@@ -113,7 +113,7 @@ void main() {
     testWidgets('save creates the habit and closes the form', (tester) async {
       final f = await _openNew(tester);
       await tester.enterText(find.byType(EditableText), 'Corsa');
-      await tester.tap(find.bySemanticsLabel('Icona 5 di 22'));
+      await tester.tap(find.bySemanticsLabel('Corsa'));
       await tester.tap(find.text('Difficile'));
       await tester.pump();
 

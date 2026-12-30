@@ -1615,6 +1615,18 @@ abstract class AppLocalizations {
   /// In it, this message translates to:
   /// **'La habit non è stata ripristinata. Riprova.'**
   String get errorToastRestore;
+
+  /// Name of an icon, read by screen readers.
+  ///
+  /// In it, this message translates to:
+  /// **'{icon, select, gym{Palestra} book{Libro} code{Codice} yoga{Yoga} run{Corsa} candy{Dolci} water{Acqua} leaf{Foglia} sleep{Sonno} pencil{Matita} paint{Pittura} wallet{Portafoglio} phone{Telefono} target{Bersaglio} star{Stella} crown{Corona} rocket{Razzo} moon{Luna} trophy{Trofeo} medal{Medaglia} list{Elenco} lock{Lucchetto} other{Icona}}'**
+  String iconName(String icon);
+
+  /// Toast when the habit form could not save.
+  ///
+  /// In it, this message translates to:
+  /// **'La habit non è stata salvata. Riprova.'**
+  String get errorToastHabitSave;
 }
 
 class _AppLocalizationsDelegate

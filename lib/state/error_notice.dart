@@ -1,7 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 /// What the user tried that could not be saved.
-enum ErrorNotice { completion, redeem, archive, restore }
+enum ErrorNotice { completion, redeem, archive, restore, habitSave }
 
 /// One failure to tell the user about. A new one is a new instance, so the
 /// same failure twice is shown twice.

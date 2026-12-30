@@ -40,6 +40,8 @@ class HabitFormScreen extends ConsumerWidget {
     return ref
         .watch(habitProvider(id))
         .when(
+          // A habit that reloads keeps the form, and what was typed in it.
+          skipLoadingOnReload: true,
           data: (habit) => habit == null
               ? FormMessage(text: l10n.habitFormNotFound, onClose: onClose)
               : _FormBody(habitId: id, onClose: onClose),
@@ -207,14 +209,11 @@ class _Fields extends StatelessWidget {
             spacing: Spacing.sm,
             runSpacing: Spacing.sm,
             children: [
-              for (final (index, icon) in AppIcons.picker.indexed)
+              for (final icon in AppIcons.picker)
                 IconCell(
                   icon: icon,
                   selected: draft.icon == icon,
-                  semanticLabel: l10n.habitFormIconOption(
-                    index + 1,
-                    AppIcons.picker.length,
-                  ),
+                  semanticLabel: l10n.iconName(icon),
                   onTap: () => form.setIcon(icon),
                 ),
             ],
@@ -262,12 +261,6 @@ class _DifficultyOptions extends StatelessWidget {
   final Difficulty selected;
   final ValueChanged<Difficulty> onSelected;
 
-  static String _icon(Difficulty difficulty) => switch (difficulty) {
-    Difficulty.easy => 'leaf',
-    Difficulty.medium => 'cog',
-    Difficulty.hard => 'flame',
-  };
-
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
@@ -282,7 +275,7 @@ class _DifficultyOptions extends StatelessWidget {
               SizedBox(
                 width: width,
                 child: DifficultyOption(
-                  icon: _icon(difficulty),
+                  icon: difficulty.icon,
                   label: difficulty.label(l10n),
                   exp: l10n.habitFormExpValue(difficulty.exp),
                   hint: difficulty.hint(l10n),

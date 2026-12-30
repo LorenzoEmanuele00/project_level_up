@@ -8,5 +8,6 @@ extension ErrorNoticeLabels on ErrorNotice {
     ErrorNotice.redeem => l10n.errorToastRedeem,
     ErrorNotice.archive => l10n.errorToastArchive,
     ErrorNotice.restore => l10n.errorToastRestore,
+    ErrorNotice.habitSave => l10n.errorToastHabitSave,
   };
 }

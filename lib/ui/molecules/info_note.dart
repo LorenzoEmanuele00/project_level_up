@@ -33,6 +33,8 @@ class InfoNote extends StatelessWidget {
           vertical: _verticalPadding,
         ),
         child: Row(
+          // Next to the first line when the text takes several.
+          crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             ExcludeSemantics(
               child: AppIcon(icon, size: _iconSize, color: colors.gold),

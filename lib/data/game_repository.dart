@@ -151,7 +151,9 @@ abstract interface class GameRepository {
   /// Id, history, streaks, totals, `archived` and `createdAt` stay as they
   /// are, and the recorded completions keep the EXP and frequency they were
   /// made with: the new difficulty and frequency count from now on. Throws
-  /// [EntityNotFoundException] for an unknown habit.
+  /// [EntityNotFoundException] for an unknown habit. [now] is stored only
+  /// where the habit records when it changed: [Habit] has no such field, so
+  /// the in memory implementation ignores it.
   Future<Habit> updateHabit({
     required String habitId,
     required String name,
