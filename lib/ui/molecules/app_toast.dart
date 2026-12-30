@@ -53,6 +53,8 @@ class AppToast extends StatelessWidget {
             const SizedBox(width: _gap),
             Expanded(
               child: Column(
+                // As tall as its texts: the toast must not fill the screen.
+                mainAxisSize: MainAxisSize.min,
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(

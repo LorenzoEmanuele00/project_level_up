@@ -859,10 +859,18 @@
   "@profileExpLine": {
     "description": "Riga sotto il nome nel Profilo: EXP del livello corrente e quanti ne mancano al prossimo.",
     "placeholders": {
-      "exp": {"type": "int"},
-      "total": {"type": "int"},
-      "missing": {"type": "int"},
-      "next": {"type": "int"}
+      "exp": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      },
+      "missing": {
+        "type": "int"
+      },
+      "next": {
+        "type": "int"
+      }
     }
   },
   "profileStatTotal": "Total completions",
@@ -1008,5 +1016,17 @@
   "languageEnglish": "English",
   "@languageEnglish": {
     "description": "English, in English"
+  },
+  "errorToastTitle": "That didn't work",
+  "@errorToastTitle": {
+    "description": "Title of the toast of a failed save"
+  },
+  "errorToastCompletion": "Habit not completed. Try again.",
+  "@errorToastCompletion": {
+    "description": "Toast: the habit could not be completed"
+  },
+  "errorToastRedeem": "Reward not redeemed. Try again.",
+  "@errorToastRedeem": {
+    "description": "Toast: the reward could not be redeemed"
   }
 }

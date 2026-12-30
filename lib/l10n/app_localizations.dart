@@ -1603,6 +1603,24 @@ abstract class AppLocalizations {
   /// In it, this message translates to:
   /// **'English'**
   String get languageEnglish;
+
+  /// Title of the toast of a failed save
+  ///
+  /// In it, this message translates to:
+  /// **'Non è andata'**
+  String get errorToastTitle;
+
+  /// Toast: the habit could not be completed
+  ///
+  /// In it, this message translates to:
+  /// **'Habit non completata. Riprova.'**
+  String get errorToastCompletion;
+
+  /// Toast: the reward could not be redeemed
+  ///
+  /// In it, this message translates to:
+  /// **'Reward non riscattata. Riprova.'**
+  String get errorToastRedeem;
 }
 
 class _AppLocalizationsDelegate
