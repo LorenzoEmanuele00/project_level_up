@@ -1221,5 +1221,17 @@
   "reminderTurnOff": "Disattiva i promemoria",
   "@reminderTurnOff": {
     "description": "Button under the blocked notifications note that gives the reminders up"
+  },
+  "errorToastTitle": "Non è andata",
+  "@errorToastTitle": {
+    "description": "Title of the toast of a failed save"
+  },
+  "errorToastCompletion": "Habit non completata. Riprova.",
+  "@errorToastCompletion": {
+    "description": "Toast: the habit could not be completed"
+  },
+  "errorToastRedeem": "Reward non riscattata. Riprova.",
+  "@errorToastRedeem": {
+    "description": "Toast: the reward could not be redeemed"
   }
 }

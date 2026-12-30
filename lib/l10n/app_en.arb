@@ -996,5 +996,17 @@
   "reminderInviteTitle": "Would you like a morning and evening reminder?",
   "reminderInviteAccept": "Turn on",
   "reminderInviteLater": "Not now",
-  "reminderTurnOff": "Turn off reminders"
+  "reminderTurnOff": "Turn off reminders",
+  "errorToastTitle": "That didn't work",
+  "@errorToastTitle": {
+    "description": "Title of the toast of a failed save"
+  },
+  "errorToastCompletion": "Habit not completed. Try again.",
+  "@errorToastCompletion": {
+    "description": "Toast: the habit could not be completed"
+  },
+  "errorToastRedeem": "Reward not redeemed. Try again.",
+  "@errorToastRedeem": {
+    "description": "Toast: the reward could not be redeemed"
+  }
 }

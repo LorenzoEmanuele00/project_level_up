@@ -1000,4 +1000,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get reminderTurnOff => 'Turn off reminders';
+
+  @override
+  String get errorToastTitle => 'That didn\'t work';
+
+  @override
+  String get errorToastCompletion => 'Habit not completed. Try again.';
+
+  @override
+  String get errorToastRedeem => 'Reward not redeemed. Try again.';
 }

@@ -997,4 +997,13 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get reminderTurnOff => 'Disattiva i promemoria';
+
+  @override
+  String get errorToastTitle => 'Non è andata';
+
+  @override
+  String get errorToastCompletion => 'Habit non completata. Riprova.';
+
+  @override
+  String get errorToastRedeem => 'Reward non riscattata. Riprova.';
 }
