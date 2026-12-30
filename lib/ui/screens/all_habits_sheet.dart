@@ -154,45 +154,48 @@ class _HabitRow extends ConsumerWidget {
           Expanded(
             child: Pressable(
               onTap: () => unawaited(showHabitDetail(context, habit.id)),
-              child: Opacity(
-                opacity: archived ? _archivedOpacity : 1,
-                child: Padding(
-                  padding: const EdgeInsets.all(Spacing.md),
-                  child: Row(
-                    children: [
-                      IconTile(habit.icon, size: _rowIconSize, hue: habit.hue),
-                      const SizedBox(width: Spacing.md),
-                      Expanded(
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text(
-                              habit.name,
-                              maxLines: 1,
-                              overflow: TextOverflow.ellipsis,
-                              style: AppText.label.copyWith(color: colors.text),
-                            ),
-                            Text(
-                              l10n.habitDetailSubtitle(
-                                habit.frequency.label(l10n),
-                                habit.difficulty.label(l10n),
-                              ),
-                              style: AppText.caption.copyWith(
-                                color: colors.text2,
-                              ),
-                            ),
-                            if (archived)
-                              Text(
-                                l10n.allHabitsArchivedTag,
-                                style: AppText.tag.copyWith(
-                                  color: colors.text3,
-                                ),
-                              ),
-                          ],
-                        ),
+              child: Padding(
+                padding: const EdgeInsets.all(Spacing.md),
+                child: Row(
+                  children: [
+                    // Only the icon fades: faded text falls below AA.
+                    Opacity(
+                      opacity: archived ? _archivedOpacity : 1,
+                      child: IconTile(
+                        habit.icon,
+                        size: _rowIconSize,
+                        hue: habit.hue,
                       ),
-                    ],
-                  ),
+                    ),
+                    const SizedBox(width: Spacing.md),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            habit.name,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: AppText.label.copyWith(color: colors.text),
+                          ),
+                          Text(
+                            l10n.habitDetailSubtitle(
+                              habit.frequency.label(l10n),
+                              habit.difficulty.label(l10n),
+                            ),
+                            style: AppText.caption.copyWith(
+                              color: colors.text2,
+                            ),
+                          ),
+                          if (archived)
+                            Text(
+                              l10n.allHabitsArchivedTag,
+                              style: AppText.tag.copyWith(color: colors.text2),
+                            ),
+                        ],
+                      ),
+                    ),
+                  ],
                 ),
               ),
             ),

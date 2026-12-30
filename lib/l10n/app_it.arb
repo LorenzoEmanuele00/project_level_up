@@ -1253,5 +1253,13 @@
   "errorToastRedeem": "Reward non riscattata. Riprova.",
   "@errorToastRedeem": {
     "description": "Toast: the reward could not be redeemed"
+  },
+  "errorToastArchive": "La habit non è stata archiviata. Riprova.",
+  "@errorToastArchive": {
+    "description": "Toast when a habit could not be archived."
+  },
+  "errorToastRestore": "La habit non è stata ripristinata. Riprova.",
+  "@errorToastRestore": {
+    "description": "Toast when a habit could not be restored."
   }
 }

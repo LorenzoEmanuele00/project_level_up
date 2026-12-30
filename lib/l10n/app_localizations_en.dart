@@ -1018,4 +1018,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get errorToastRedeem => 'Reward not redeemed. Try again.';
+
+  @override
+  String get errorToastArchive => 'The habit was not archived. Try again.';
+
+  @override
+  String get errorToastRestore => 'The habit was not restored. Try again.';
 }

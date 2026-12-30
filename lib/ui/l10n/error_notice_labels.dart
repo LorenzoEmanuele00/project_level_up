@@ -6,5 +6,7 @@ extension ErrorNoticeLabels on ErrorNotice {
   String message(AppLocalizations l10n) => switch (this) {
     ErrorNotice.completion => l10n.errorToastCompletion,
     ErrorNotice.redeem => l10n.errorToastRedeem,
+    ErrorNotice.archive => l10n.errorToastArchive,
+    ErrorNotice.restore => l10n.errorToastRestore,
   };
 }
