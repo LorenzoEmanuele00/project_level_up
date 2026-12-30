@@ -1,6 +1,5 @@
 import 'dart:async';
 
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:levelup/theme/overlay_colors.dart';
 import 'package:levelup/theme/text.dart';
@@ -11,6 +10,7 @@ import 'package:levelup/ui/l10n/l10n.dart';
 import 'package:levelup/ui/motion/overlay_motion.dart';
 import 'package:levelup/ui/motion/pressable.dart';
 import 'package:levelup/ui/overlays/overlay_backdrop.dart';
+import 'package:material_ui/material_ui.dart';
 
 const _ringSize = 96.0;
 const _checkSize = 46.0;

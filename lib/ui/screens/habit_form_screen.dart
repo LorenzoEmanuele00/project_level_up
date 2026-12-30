@@ -1,4 +1,3 @@
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:levelup/domain/enums.dart';
 import 'package:levelup/domain/habit_name.dart';
@@ -19,6 +18,7 @@ import 'package:levelup/ui/molecules/info_note.dart';
 import 'package:levelup/ui/organisms/confirm_dialog.dart';
 import 'package:levelup/ui/organisms/form_header.dart';
 import 'package:levelup/ui/organisms/form_message.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Form that creates a habit ([habitId] null) or edits the habit [habitId]:
 /// name, colour, icon, difficulty and frequency. Cancel (or the system back)

@@ -1,4 +1,3 @@
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:intl/date_symbol_data_local.dart';
 import 'package:levelup/domain/models.dart';
@@ -9,6 +8,7 @@ import 'package:levelup/ui/atoms/points_pill.dart';
 import 'package:levelup/ui/atoms/progress_bar.dart';
 import 'package:levelup/ui/molecules/stat_tile.dart';
 import 'package:levelup/ui/organisms/hero_block.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../helpers/widget_host.dart';
 import '../../unit/domain/support/fixtures.dart';

@@ -1,9 +1,9 @@
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:levelup/theme/colors.dart';
 import 'package:levelup/theme/tokens.dart';
 import 'package:levelup/ui/atoms/points_pill.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../helpers/widget_host.dart';
 

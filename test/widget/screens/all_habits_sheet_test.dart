@@ -1,12 +1,12 @@
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:levelup/domain/enums.dart';
 import 'package:levelup/ui/molecules/empty_state.dart';
 import 'package:levelup/ui/molecules/habit_tile.dart';
 import 'package:levelup/ui/screens/all_habits_sheet.dart';
-import 'package:levelup/ui/screens/habit_form_screen.dart';
 import 'package:levelup/ui/screens/habit_detail_sheet.dart';
+import 'package:levelup/ui/screens/habit_form_screen.dart';
 import 'package:levelup/ui/screens/home_screen.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../helpers/app_fixture.dart';
 

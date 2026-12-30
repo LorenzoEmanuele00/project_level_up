@@ -1,9 +1,9 @@
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:levelup/domain/enums.dart';
 import 'package:levelup/theme/color_math.dart';
 import 'package:levelup/theme/colors.dart';
 import 'package:levelup/theme/palettes.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Asserts that [actual] has the RGB channels described by [hex] (0xRRGGBB)
 /// within [tolerance] per channel (0..1). Alpha is checked separately.

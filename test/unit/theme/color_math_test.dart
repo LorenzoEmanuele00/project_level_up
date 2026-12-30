@@ -1,6 +1,6 @@
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:levelup/theme/color_math.dart';
+import 'package:material_ui/material_ui.dart';
 
 void main() {
   const white = Color(0xFFFFFFFF);
