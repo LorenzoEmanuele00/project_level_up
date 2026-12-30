@@ -12,6 +12,7 @@ class HueTone {
 }
 
 const _white = Color(0xFFFFFFFF);
+const _destructiveTextShare = .45;
 
 const _lightBlue = HueTone(tint: Color(0xFFC7DFF2), ink: Color(0xFF3F79AD));
 const _lightTeal = HueTone(tint: Color(0xFFC4E7DD), ink: Color(0xFF2F8171));
@@ -170,6 +171,11 @@ class AppColors extends ThemeExtension<AppColors> {
     HabitHue.green => isDark ? _darkGreen : _lightGreen,
     HabitHue.gold => isDark ? _darkGold : _lightGold,
   };
+
+  /// Text of a destructive button, on the red tint: the red ink pulled
+  /// towards the text colour, because the ink alone is below AA.
+  Color get destructiveInk =>
+      Color.lerp(hue(HabitHue.red).ink, text, _destructiveTextShare)!;
 
   /// Tint/ink pair of a reward rarity: small is blue, medium teal and large
   /// the accent (`#t-hue`, rarità reward).

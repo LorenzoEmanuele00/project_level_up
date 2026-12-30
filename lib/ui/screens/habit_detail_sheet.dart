@@ -290,6 +290,8 @@ class _ActionsState extends ConsumerState<_Actions> {
           label: done ?? false
               ? l10n.habitDetailCompleted
               : l10n.habitDetailComplete,
+          // Done is told by a tick too, not only by the dimmed colours.
+          icon: done ?? false ? 'check' : null,
           onTap: canComplete ? _complete : null,
         ),
         const SizedBox(height: Spacing.sm),

@@ -1008,5 +1008,13 @@
   "errorToastRedeem": "Reward not redeemed. Try again.",
   "@errorToastRedeem": {
     "description": "Toast: the reward could not be redeemed"
+  },
+  "errorToastArchive": "The habit was not archived. Try again.",
+  "@errorToastArchive": {
+    "description": "Toast when a habit could not be archived."
+  },
+  "errorToastRestore": "The habit was not restored. Try again.",
+  "@errorToastRestore": {
+    "description": "Toast when a habit could not be restored."
   }
 }

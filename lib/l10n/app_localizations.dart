@@ -1603,6 +1603,18 @@ abstract class AppLocalizations {
   /// In it, this message translates to:
   /// **'Reward non riscattata. Riprova.'**
   String get errorToastRedeem;
+
+  /// Toast when a habit could not be archived.
+  ///
+  /// In it, this message translates to:
+  /// **'La habit non è stata archiviata. Riprova.'**
+  String get errorToastArchive;
+
+  /// Toast when a habit could not be restored.
+  ///
+  /// In it, this message translates to:
+  /// **'La habit non è stata ripristinata. Riprova.'**
+  String get errorToastRestore;
 }
 
 class _AppLocalizationsDelegate
