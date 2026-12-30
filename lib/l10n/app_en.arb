@@ -751,7 +751,7 @@
       }
     }
   },
-  "medalValueLevel": "{count} lvl",
+  "medalValueLevel": "Lvl {count}",
   "@medalValueLevel": {
     "description": "Valore corrente della traccia livello, con unità.",
     "placeholders": {
@@ -859,10 +859,18 @@
   "@profileExpLine": {
     "description": "Riga sotto il nome nel Profilo: EXP del livello corrente e quanti ne mancano al prossimo.",
     "placeholders": {
-      "exp": {"type": "int"},
-      "total": {"type": "int"},
-      "missing": {"type": "int"},
-      "next": {"type": "int"}
+      "exp": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      },
+      "missing": {
+        "type": "int"
+      },
+      "next": {
+        "type": "int"
+      }
     }
   },
   "profileStatTotal": "Total completions",
@@ -908,10 +916,6 @@
   "settingsRemindersLabel": "Reminders",
   "@settingsRemindersLabel": {
     "description": "Riga delle Impostazioni con gli orari dei promemoria."
-  },
-  "settingsRemindersValue": "08:00, 20:00",
-  "@settingsRemindersValue": {
-    "description": "Orari dei promemoria mostrati nelle Impostazioni (segnaposto fino a PLU-23)."
   },
   "creditsTitle": "Credits",
   "@creditsTitle": {
@@ -996,5 +1000,59 @@
   "reminderInviteTitle": "Would you like a morning and evening reminder?",
   "reminderInviteAccept": "Turn on",
   "reminderInviteLater": "Not now",
-  "reminderTurnOff": "Turn off reminders"
+  "reminderTurnOff": "Turn off reminders",
+  "settingsLanguageLabel": "Language",
+  "@settingsLanguageLabel": {
+    "description": "Label of the language choice in Settings"
+  },
+  "languageDevice": "Device",
+  "@languageDevice": {
+    "description": "Follow the language of the device"
+  },
+  "languageItalian": "Italiano",
+  "@languageItalian": {
+    "description": "Italian, in Italian"
+  },
+  "languageEnglish": "English",
+  "@languageEnglish": {
+    "description": "English, in English"
+  },
+  "errorToastTitle": "That didn't work",
+  "@errorToastTitle": {
+    "description": "Title of the toast of a failed save"
+  },
+  "errorToastCompletion": "Habit not completed. Try again.",
+  "@errorToastCompletion": {
+    "description": "Toast: the habit could not be completed"
+  },
+  "errorToastRedeem": "Reward not redeemed. Try again.",
+  "@errorToastRedeem": {
+    "description": "Toast: the reward could not be redeemed"
+  },
+  "errorToastArchive": "The habit was not archived. Try again.",
+  "@errorToastArchive": {
+    "description": "Toast when a habit could not be archived."
+  },
+  "errorToastRestore": "The habit was not restored. Try again.",
+  "@errorToastRestore": {
+    "description": "Toast when a habit could not be restored."
+  },
+  "iconName": "{icon, select, gym{Gym} book{Book} code{Code} yoga{Yoga} run{Running} candy{Sweets} water{Water} leaf{Leaf} sleep{Sleep} pencil{Pencil} paint{Painting} wallet{Wallet} phone{Phone} target{Target} star{Star} crown{Crown} rocket{Rocket} moon{Moon} trophy{Trophy} medal{Medal} list{List} lock{Lock} other{Icon}}",
+  "errorToastHabitSave": "The habit was not saved. Try again.",
+  "startupErrorTitle": "The app couldn't start",
+  "@startupErrorTitle": {
+    "description": "Title of the screen shown when the app cannot start"
+  },
+  "startupErrorMessage": "Your data has not been deleted. Try again.",
+  "@startupErrorMessage": {
+    "description": "Body of the screen shown when the app cannot start"
+  },
+  "startupErrorRetry": "Try again",
+  "@startupErrorRetry": {
+    "description": "Button that tries to start the app again"
+  },
+  "profileUnavailable": "Profile unavailable.",
+  "@profileUnavailable": {
+    "description": "Shown in place of the Profile when the hero cannot be read"
+  }
 }

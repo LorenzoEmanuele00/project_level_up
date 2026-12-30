@@ -1,7 +1,7 @@
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:levelup/domain/models.dart';
 import 'package:levelup/ui/molecules/redeemed_row.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../helpers/widget_host.dart';
 
@@ -25,7 +25,7 @@ void main() {
     await tester.pumpWidget(_row());
 
     expect(find.text('Cuffie nuove'), findsOneWidget);
-    expect(find.text('28 giu · Lvl 4'), findsOneWidget);
+    expect(find.text('28 giu · Liv. 4'), findsOneWidget);
     expect(find.text('−60'), findsOneWidget);
   });
 

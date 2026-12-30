@@ -654,9 +654,9 @@
       }
     }
   },
-  "redeemedRowMeta": "{date} · Lvl {level}",
+  "redeemedRowMeta": "{date} · Liv. {level}",
   "@redeemedRowMeta": {
-    "description": "Data e livello del riscatto, sotto il nome (es. 28 giu · Lvl 4).",
+    "description": "Data e livello del riscatto, sotto il nome (es. 28 giu · Liv. 4).",
     "placeholders": {
       "date": {
         "type": "String"
@@ -751,7 +751,7 @@
       }
     }
   },
-  "medalValueLevel": "{count} lvl",
+  "medalValueLevel": "Liv. {count}",
   "@medalValueLevel": {
     "description": "Valore corrente della traccia livello, con unità.",
     "placeholders": {
@@ -859,10 +859,18 @@
   "@profileExpLine": {
     "description": "Riga sotto il nome nel Profilo: EXP del livello corrente e quanti ne mancano al prossimo.",
     "placeholders": {
-      "exp": {"type": "int"},
-      "total": {"type": "int"},
-      "missing": {"type": "int"},
-      "next": {"type": "int"}
+      "exp": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      },
+      "missing": {
+        "type": "int"
+      },
+      "next": {
+        "type": "int"
+      }
     }
   },
   "profileStatTotal": "Completamenti totali",
@@ -908,10 +916,6 @@
   "settingsRemindersLabel": "Notifiche promemoria",
   "@settingsRemindersLabel": {
     "description": "Riga delle Impostazioni con gli orari dei promemoria."
-  },
-  "settingsRemindersValue": "08:00, 20:00",
-  "@settingsRemindersValue": {
-    "description": "Orari fissi dei promemoria, mostrati sotto lo switch nelle Impostazioni."
   },
   "creditsTitle": "Crediti",
   "@creditsTitle": {
@@ -1221,5 +1225,70 @@
   "reminderTurnOff": "Disattiva i promemoria",
   "@reminderTurnOff": {
     "description": "Button under the blocked notifications note that gives the reminders up"
+  },
+  "settingsLanguageLabel": "Lingua",
+  "@settingsLanguageLabel": {
+    "description": "Label of the language choice in Settings"
+  },
+  "languageDevice": "Dispositivo",
+  "@languageDevice": {
+    "description": "Follow the language of the device"
+  },
+  "languageItalian": "Italiano",
+  "@languageItalian": {
+    "description": "Italian, in Italian"
+  },
+  "languageEnglish": "English",
+  "@languageEnglish": {
+    "description": "English, in English"
+  },
+  "errorToastTitle": "Non è andata",
+  "@errorToastTitle": {
+    "description": "Title of the toast of a failed save"
+  },
+  "errorToastCompletion": "Habit non completata. Riprova.",
+  "@errorToastCompletion": {
+    "description": "Toast: the habit could not be completed"
+  },
+  "errorToastRedeem": "Reward non riscattata. Riprova.",
+  "@errorToastRedeem": {
+    "description": "Toast: the reward could not be redeemed"
+  },
+  "errorToastArchive": "La habit non è stata archiviata. Riprova.",
+  "@errorToastArchive": {
+    "description": "Toast when a habit could not be archived."
+  },
+  "errorToastRestore": "La habit non è stata ripristinata. Riprova.",
+  "@errorToastRestore": {
+    "description": "Toast when a habit could not be restored."
+  },
+  "iconName": "{icon, select, gym{Palestra} book{Libro} code{Codice} yoga{Yoga} run{Corsa} candy{Dolci} water{Acqua} leaf{Foglia} sleep{Sonno} pencil{Matita} paint{Pittura} wallet{Portafoglio} phone{Telefono} target{Bersaglio} star{Stella} crown{Corona} rocket{Razzo} moon{Luna} trophy{Trofeo} medal{Medaglia} list{Elenco} lock{Lucchetto} other{Icona}}",
+  "@iconName": {
+    "description": "Name of an icon, read by screen readers.",
+    "placeholders": {
+      "icon": {
+        "type": "String"
+      }
+    }
+  },
+  "errorToastHabitSave": "La habit non è stata salvata. Riprova.",
+  "@errorToastHabitSave": {
+    "description": "Toast when the habit form could not save."
+  },
+  "startupErrorTitle": "L'app non si è avviata",
+  "@startupErrorTitle": {
+    "description": "Title of the screen shown when the app cannot start"
+  },
+  "startupErrorMessage": "I tuoi dati non sono stati cancellati. Riprova.",
+  "@startupErrorMessage": {
+    "description": "Body of the screen shown when the app cannot start"
+  },
+  "startupErrorRetry": "Riprova",
+  "@startupErrorRetry": {
+    "description": "Button that tries to start the app again"
+  },
+  "profileUnavailable": "Profilo non disponibile.",
+  "@profileUnavailable": {
+    "description": "Shown in place of the Profile when the hero cannot be read"
   }
 }
