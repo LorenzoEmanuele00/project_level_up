@@ -1,6 +1,7 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:levelup/data/game_repository.dart';
+import 'package:levelup/data/sanitized_error.dart';
 import 'package:levelup/domain/enums.dart';
 import 'package:levelup/domain/game_rules.dart';
 import 'package:levelup/domain/models.dart';
@@ -216,10 +217,10 @@ class RewardFormController extends Notifier<RewardFormState> {
       }
       FlutterError.reportError(
         FlutterErrorDetails(
-          exception: error,
+          exception: sanitizedError(error),
           stack: stackTrace,
           library: 'levelup',
-          context: ErrorDescription('while $what reward ${rewardId ?? 'new'}'),
+          context: ErrorDescription('while $what a reward'),
         ),
       );
       return false;

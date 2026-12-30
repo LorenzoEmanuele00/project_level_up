@@ -6,6 +6,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:levelup/app/router.dart';
 import 'package:levelup/data/game_repository.dart';
+import 'package:levelup/data/sanitized_error.dart';
 import 'package:levelup/domain/enums.dart';
 import 'package:levelup/domain/models.dart';
 import 'package:levelup/domain/reward_text.dart';
@@ -351,7 +352,14 @@ void main() {
       await tester.pumpAndSettle();
 
       // The failure is also reported, as every failed save is.
-      expect(tester.takeException(), isA<EntityNotFoundException>());
+      expect(
+        tester.takeException(),
+        isA<SanitizedError>().having(
+          (e) => e.type,
+          'type',
+          EntityNotFoundException,
+        ),
+      );
       expect(find.text('Questa reward non esiste più.'), findsOneWidget);
       expect(find.byType(RewardFormScreen), findsOneWidget);
       expect(_formState(tester, reward.id).draft.name, 'Teatro');
@@ -368,7 +376,14 @@ void main() {
       await tester.tap(find.text('Elimina'));
       await tester.pumpAndSettle();
 
-      expect(tester.takeException(), isA<EntityNotFoundException>());
+      expect(
+        tester.takeException(),
+        isA<SanitizedError>().having(
+          (e) => e.type,
+          'type',
+          EntityNotFoundException,
+        ),
+      );
       expect(find.text('Questa reward non esiste più.'), findsOneWidget);
       expect(find.byType(RewardFormScreen), findsOneWidget);
     });
@@ -380,7 +395,14 @@ void main() {
       await tester.enterText(_nameField, 'Teatro');
       await tester.tap(find.text('Salva'));
       await tester.pumpAndSettle();
-      expect(tester.takeException(), isA<EntityNotFoundException>());
+      expect(
+        tester.takeException(),
+        isA<SanitizedError>().having(
+          (e) => e.type,
+          'type',
+          EntityNotFoundException,
+        ),
+      );
 
       await tester.tap(find.text('Piccola'));
       await tester.pump();

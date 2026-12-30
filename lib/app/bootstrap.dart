@@ -1,6 +1,7 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart' show Override;
+import 'package:levelup/data/sanitized_error.dart';
 import 'package:levelup/state/game_providers.dart';
 import 'package:levelup/state/today_providers.dart';
 
@@ -47,7 +48,7 @@ Future<void> _refreshStreaks(ProviderContainer container) async {
   } catch (error, stackTrace) {
     FlutterError.reportError(
       FlutterErrorDetails(
-        exception: error,
+        exception: sanitizedError(error),
         stack: stackTrace,
         library: 'app bootstrap',
         context: ErrorDescription('while resetting the expired streaks'),

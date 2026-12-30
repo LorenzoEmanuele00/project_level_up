@@ -4,6 +4,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:levelup/data/in_memory_game_repository.dart';
+import 'package:levelup/data/sanitized_error.dart';
 import 'package:levelup/domain/enums.dart';
 import 'package:levelup/domain/models.dart';
 import 'package:levelup/state/game_providers.dart';
@@ -192,7 +193,10 @@ void main() {
         AccentKey.terracotta,
       );
       expect(reported, hasLength(1));
-      expect(reported.single.exception, isA<StateError>());
+      expect(
+        reported.single.exception,
+        isA<SanitizedError>().having((e) => e.type, 'type', StateError),
+      );
     });
 
     group('overlapping saves', () {
@@ -309,7 +313,10 @@ void main() {
           await saving;
 
           expect(reported, hasLength(1));
-          expect(reported.single.exception, isA<StateError>());
+          expect(
+            reported.single.exception,
+            isA<SanitizedError>().having((e) => e.type, 'type', StateError),
+          );
         },
       );
     });

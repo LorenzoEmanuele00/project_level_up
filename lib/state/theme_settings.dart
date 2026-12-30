@@ -1,6 +1,7 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:levelup/data/sanitized_error.dart';
 import 'package:levelup/domain/enums.dart';
 import 'package:levelup/domain/models.dart';
 import 'package:levelup/state/game_providers.dart';
@@ -116,7 +117,7 @@ class ThemeSettingsNotifier extends Notifier<ThemeSettings> {
 
   void _report(Object error, StackTrace stackTrace) => FlutterError.reportError(
     FlutterErrorDetails(
-      exception: error,
+      exception: sanitizedError(error),
       stack: stackTrace,
       library: 'theme settings',
       context: ErrorDescription('while saving the accent and theme'),

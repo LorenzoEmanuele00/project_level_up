@@ -1,5 +1,6 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:levelup/data/sanitized_error.dart';
 import 'package:levelup/domain/enums.dart';
 import 'package:levelup/domain/habit_name.dart';
 import 'package:levelup/domain/models.dart';
@@ -189,10 +190,10 @@ class HabitFormController extends Notifier<HabitFormState> {
     } on Object catch (error, stackTrace) {
       FlutterError.reportError(
         FlutterErrorDetails(
-          exception: error,
+          exception: sanitizedError(error),
           stack: stackTrace,
           library: 'levelup',
-          context: ErrorDescription('while saving habit ${habitId ?? 'new'}'),
+          context: ErrorDescription('while saving a habit'),
         ),
       );
       return false;

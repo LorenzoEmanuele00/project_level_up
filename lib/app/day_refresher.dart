@@ -1,5 +1,6 @@
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:levelup/data/sanitized_error.dart';
 import 'package:levelup/state/today_providers.dart';
 
 /// Keeps the notion of "today" right while the app lives.
@@ -45,7 +46,7 @@ class _DayRefresherState extends ConsumerState<DayRefresher> {
       if (next.isLoading || next is! AsyncError) return;
       FlutterError.reportError(
         FlutterErrorDetails(
-          exception: next.error,
+          exception: sanitizedError(next.error),
           stack: next.stackTrace,
           library: 'day refresher',
           context: ErrorDescription('while resetting the expired streaks'),
