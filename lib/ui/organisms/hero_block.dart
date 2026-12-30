@@ -25,6 +25,9 @@ const _barGap = Spacing.md;
 const _lineGap = Spacing.sm;
 const _textGap = 2.0;
 
+/// Largest share of the header the points pill may take.
+const _pillMaxShare = .36;
+
 /// Top of the Home: avatar with the level ring, greeting and date, reward
 /// points, the four stats of the day and the mission bar.
 ///
@@ -109,46 +112,54 @@ class _Header extends StatelessWidget {
       domain.GreetingPeriod.afternoon => l10n.homeGreetingAfternoon(name),
       domain.GreetingPeriod.evening => l10n.homeGreetingEvening(name),
     };
-    return Row(
-      children: [
-        Avatar(
-          name: name,
-          mode: hero.avatarMode,
-          icon: hero.avatarIcon,
-          expProgress: _levelProgress(hero),
-          onTap: onProfile,
-          semanticLabel: onProfile == null ? null : l10n.homeOpenProfile,
-        ),
-        const SizedBox(width: _headerGap),
-        Expanded(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                formatHomeDate(now, locale),
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: AppText.caption.copyWith(color: colors.text2),
-              ),
-              const SizedBox(height: _textGap),
-              Text(
-                greeting,
-                maxLines: 2,
-                overflow: TextOverflow.ellipsis,
-                style: AppText.title.copyWith(color: colors.text),
-              ),
-            ],
+    return LayoutBuilder(
+      builder: (context, constraints) => Row(
+        children: [
+          Avatar(
+            name: name,
+            mode: hero.avatarMode,
+            icon: hero.avatarIcon,
+            expProgress: _levelProgress(hero),
+            onTap: onProfile,
+            semanticLabel: onProfile == null ? null : l10n.homeOpenProfile,
           ),
-        ),
-        const SizedBox(width: _headerGap),
-        PointsPill(
-          value: hero.rewardPoints,
-          onTap: onRewards,
-          semanticLabel: onRewards == null
-              ? null
-              : l10n.homeOpenRewards(hero.rewardPoints),
-        ),
-      ],
+          const SizedBox(width: _headerGap),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  formatHomeDate(now, locale),
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: AppText.caption.copyWith(color: colors.text2),
+                ),
+                const SizedBox(height: _textGap),
+                Text(
+                  greeting,
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                  style: AppText.title.copyWith(color: colors.text),
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(width: _headerGap),
+          // A long balance must not push the greeting out.
+          ConstrainedBox(
+            constraints: BoxConstraints(
+              maxWidth: constraints.maxWidth * _pillMaxShare,
+            ),
+            child: PointsPill(
+              value: hero.rewardPoints,
+              onTap: onRewards,
+              semanticLabel: onRewards == null
+                  ? null
+                  : l10n.homeOpenRewards(hero.rewardPoints),
+            ),
+          ),
+        ],
+      ),
     );
   }
 }

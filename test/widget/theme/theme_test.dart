@@ -1,9 +1,9 @@
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:levelup/domain/enums.dart';
 import 'package:levelup/theme/colors.dart';
 import 'package:levelup/theme/palettes.dart';
 import 'package:levelup/theme/theme.dart';
+import 'package:material_ui/material_ui.dart';
 
 void main() {
   group('buildTheme', () {

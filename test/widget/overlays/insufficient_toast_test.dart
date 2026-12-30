@@ -1,7 +1,7 @@
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:levelup/ui/molecules/app_toast.dart';
 import 'package:levelup/ui/overlays/insufficient_toast.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../helpers/widget_host.dart';
 

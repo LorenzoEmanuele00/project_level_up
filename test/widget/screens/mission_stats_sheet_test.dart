@@ -1,7 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:levelup/domain/models.dart';
 import 'package:levelup/domain/mission_stats.dart';
+import 'package:levelup/domain/models.dart';
 import 'package:levelup/state/mission_providers.dart';
 import 'package:levelup/theme/palettes.dart';
 import 'package:levelup/theme/text.dart';

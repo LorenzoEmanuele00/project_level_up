@@ -28,6 +28,9 @@ abstract final class AppRadius {
 
 /// Interaction sizes.
 abstract final class AppSizes {
+  /// Text scale above which layouts side by side give way to stacked ones.
+  static const largeTextScale = 1.3;
+
   /// Minimum touch target side.
   static const minTapTarget = 44.0;
 }

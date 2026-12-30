@@ -513,7 +513,7 @@ class AppLocalizationsIt extends AppLocalizations {
         intl.NumberFormat.decimalPattern(localeName);
     final String levelString = levelNumberFormat.format(level);
 
-    return '$date · Lvl $levelString';
+    return '$date · Liv. $levelString';
   }
 
   @override
@@ -605,7 +605,7 @@ class AppLocalizationsIt extends AppLocalizations {
         intl.NumberFormat.decimalPattern(localeName);
     final String countString = countNumberFormat.format(count);
 
-    return '$countString lvl';
+    return 'Liv. $countString';
   }
 
   @override
@@ -753,9 +753,6 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get settingsRemindersLabel => 'Notifiche promemoria';
-
-  @override
-  String get settingsRemindersValue => '08:00, 20:00';
 
   @override
   String get creditsTitle => 'Crediti';
@@ -997,6 +994,76 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get reminderTurnOff => 'Disattiva i promemoria';
+
+  @override
+  String get settingsLanguageLabel => 'Lingua';
+
+  @override
+  String get languageDevice => 'Dispositivo';
+
+  @override
+  String get languageItalian => 'Italiano';
+
+  @override
+  String get languageEnglish => 'English';
+
+  @override
+  String get errorToastTitle => 'Non è andata';
+
+  @override
+  String get errorToastCompletion => 'Habit non completata. Riprova.';
+
+  @override
+  String get errorToastRedeem => 'Reward non riscattata. Riprova.';
+
+  @override
+  String get errorToastArchive => 'La habit non è stata archiviata. Riprova.';
+
+  @override
+  String get errorToastRestore => 'La habit non è stata ripristinata. Riprova.';
+
+  @override
+  String iconName(String icon) {
+    String _temp0 = intl.Intl.selectLogic(icon, {
+      'gym': 'Palestra',
+      'book': 'Libro',
+      'code': 'Codice',
+      'yoga': 'Yoga',
+      'run': 'Corsa',
+      'candy': 'Dolci',
+      'water': 'Acqua',
+      'leaf': 'Foglia',
+      'sleep': 'Sonno',
+      'pencil': 'Matita',
+      'paint': 'Pittura',
+      'wallet': 'Portafoglio',
+      'phone': 'Telefono',
+      'target': 'Bersaglio',
+      'star': 'Stella',
+      'crown': 'Corona',
+      'rocket': 'Razzo',
+      'moon': 'Luna',
+      'trophy': 'Trofeo',
+      'medal': 'Medaglia',
+      'list': 'Elenco',
+      'lock': 'Lucchetto',
+      'other': 'Icona',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get errorToastHabitSave => 'La habit non è stata salvata. Riprova.';
+
+  @override
+  String get startupErrorTitle => 'L\'app non si è avviata';
+
+  @override
+  String get startupErrorMessage =>
+      'I tuoi dati non sono stati cancellati. Riprova.';
+
+  @override
+  String get startupErrorRetry => 'Riprova';
 
   @override
   String get profileUnavailable => 'Profilo non disponibile.';

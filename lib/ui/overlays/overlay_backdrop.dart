@@ -1,8 +1,8 @@
 import 'dart:ui' show ImageFilter;
 
-import 'package:material_ui/material_ui.dart';
 import 'package:levelup/theme/overlay_colors.dart';
 import 'package:levelup/ui/l10n/l10n.dart';
+import 'package:material_ui/material_ui.dart';
 
 const _contentPadding = 34.0;
 

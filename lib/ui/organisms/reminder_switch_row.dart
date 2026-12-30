@@ -6,6 +6,7 @@ import 'package:levelup/state/reminder_providers.dart';
 import 'package:levelup/theme/tokens.dart';
 import 'package:levelup/ui/atoms/app_button.dart';
 import 'package:levelup/ui/l10n/l10n.dart';
+import 'package:levelup/ui/l10n/reminder_labels.dart';
 import 'package:levelup/ui/molecules/info_note.dart';
 import 'package:levelup/ui/molecules/settings_row.dart';
 import 'package:material_ui/material_ui.dart';
@@ -46,7 +47,7 @@ class _ReminderSwitchRowState extends ConsumerState<ReminderSwitchRow> {
       children: [
         SettingsRow.toggle(
           label: l10n.settingsRemindersLabel,
-          detail: l10n.settingsRemindersValue,
+          detail: reminderTimes(Localizations.localeOf(context).toString()),
           value: wanted && (granted ?? false),
           divider: widget.divider && !blocked && !_saveFailed,
           onChanged: _set,

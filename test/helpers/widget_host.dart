@@ -1,9 +1,9 @@
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:levelup/app/localization_delegates.dart';
 import 'package:levelup/domain/enums.dart';
 import 'package:levelup/l10n/app_localizations.dart';
 import 'package:levelup/theme/theme.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Hosts [child] in a [MaterialApp] built like the real app: app theme,
 /// localisations, and a [MediaQuery] with reduced motion and text scale under

@@ -11,6 +11,15 @@ extension FrequencyLabel on Frequency {
   };
 }
 
+extension DifficultyIcon on Difficulty {
+  /// Icon key shown in the habit form.
+  String get icon => switch (this) {
+    Difficulty.easy => 'leaf',
+    Difficulty.medium => 'cog',
+    Difficulty.hard => 'flame',
+  };
+}
+
 extension DifficultyHint on Difficulty {
   /// Short description of the effort, shown in the habit form.
   String hint(AppLocalizations l10n) => switch (this) {
