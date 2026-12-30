@@ -123,6 +123,17 @@ abstract interface class GameRepository {
     HeroClass? heroClass,
   });
 
+  /// Changes the name and the avatar of a hero and returns the saved hero. A
+  /// null [name] or [avatarIcon] clears it; every other field stays as it is.
+  /// Throws [EntityNotFoundException] for an unknown hero.
+  Future<GameHero> updateHeroProfile({
+    required String heroId,
+    required AvatarMode avatarMode,
+    required DateTime now,
+    String? name,
+    String? avatarIcon,
+  });
+
   /// Changes the accent and the theme of a hero and returns the saved hero.
   ///
   /// Level, EXP, reward points and every other field stay as they are.

@@ -271,6 +271,26 @@ class DriftGameRepository implements GameRepository {
   });
 
   @override
+  Future<GameHero> updateHeroProfile({
+    required String heroId,
+    required AvatarMode avatarMode,
+    required DateTime now,
+    String? name,
+    String? avatarIcon,
+  }) => _db.transaction(() async {
+    await _heroRow(heroId);
+    await (_db.update(_db.heroes)..where((h) => h.id.equals(heroId))).write(
+      HeroesCompanion(
+        name: Value(name),
+        avatarMode: Value(avatarMode),
+        avatarIcon: Value(avatarIcon),
+        updatedAt: Value(normalizeInstant(now)),
+      ),
+    );
+    return heroFromRow(await _heroRow(heroId));
+  });
+
+  @override
   Future<GameHero> updateHeroAppearance({
     required String heroId,
     required AccentKey accent,

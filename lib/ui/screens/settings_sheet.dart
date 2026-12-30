@@ -22,9 +22,14 @@ const _sectionGap = Spacing.x2;
 /// placeholder until that feature exists), the reminders switch and the
 /// Credits.
 class SettingsSheet extends StatelessWidget {
-  const SettingsSheet({required this.onClose, super.key});
+  const SettingsSheet({
+    required this.onClose,
+    required this.onEditProfile,
+    super.key,
+  });
 
   final VoidCallback onClose;
+  final VoidCallback onEditProfile;
 
   @override
   Widget build(BuildContext context) {
@@ -43,10 +48,10 @@ class SettingsSheet extends StatelessWidget {
             Expanded(
               child: ListView(
                 padding: _bodyPadding,
-                children: const [
-                  _SettingsRows(),
-                  SizedBox(height: _sectionGap),
-                  _Credits(),
+                children: [
+                  _SettingsRows(onEditProfile: onEditProfile),
+                  const SizedBox(height: _sectionGap),
+                  const _Credits(),
                 ],
               ),
             ),
@@ -58,7 +63,9 @@ class SettingsSheet extends StatelessWidget {
 }
 
 class _SettingsRows extends StatelessWidget {
-  const _SettingsRows();
+  const _SettingsRows({required this.onEditProfile});
+
+  final VoidCallback onEditProfile;
 
   @override
   Widget build(BuildContext context) {
@@ -66,6 +73,10 @@ class _SettingsRows extends StatelessWidget {
     return SettingsCard(
       child: Column(
         children: [
+          SettingsRow.value(
+            label: l10n.settingsProfileLabel,
+            onTap: onEditProfile,
+          ),
           const ThemeSwitchRow(),
           SettingsRow.status(
             label: l10n.settingsSyncLabel,

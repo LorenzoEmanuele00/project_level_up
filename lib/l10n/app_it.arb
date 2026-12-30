@@ -1221,5 +1221,17 @@
   "reminderTurnOff": "Disattiva i promemoria",
   "@reminderTurnOff": {
     "description": "Button under the blocked notifications note that gives the reminders up"
+  },
+  "settingsProfileLabel": "Nome e avatar",
+  "@settingsProfileLabel": {
+    "description": "Settings row that opens the name and avatar form"
+  },
+  "profileEditTitle": "Nome e avatar",
+  "@profileEditTitle": {
+    "description": "Title of the name and avatar form"
+  },
+  "profileEditSaveError": "Non è stato possibile salvare. Riprova.",
+  "@profileEditSaveError": {
+    "description": "Shown when the name and avatar cannot be saved"
   }
 }

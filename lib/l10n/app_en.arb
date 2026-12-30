@@ -996,5 +996,17 @@
   "reminderInviteTitle": "Would you like a morning and evening reminder?",
   "reminderInviteAccept": "Turn on",
   "reminderInviteLater": "Not now",
-  "reminderTurnOff": "Turn off reminders"
+  "reminderTurnOff": "Turn off reminders",
+  "settingsProfileLabel": "Name and avatar",
+  "@settingsProfileLabel": {
+    "description": "Settings row that opens the name and avatar form"
+  },
+  "profileEditTitle": "Name and avatar",
+  "@profileEditTitle": {
+    "description": "Title of the name and avatar form"
+  },
+  "profileEditSaveError": "Couldn't save. Try again.",
+  "@profileEditSaveError": {
+    "description": "Shown when the name and avatar cannot be saved"
+  }
 }

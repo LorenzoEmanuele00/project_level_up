@@ -997,4 +997,13 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get reminderTurnOff => 'Disattiva i promemoria';
+
+  @override
+  String get settingsProfileLabel => 'Nome e avatar';
+
+  @override
+  String get profileEditTitle => 'Nome e avatar';
+
+  @override
+  String get profileEditSaveError => 'Non è stato possibile salvare. Riprova.';
 }

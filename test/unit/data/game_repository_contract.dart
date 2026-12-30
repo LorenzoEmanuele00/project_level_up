@@ -239,6 +239,56 @@ void runGameRepositoryContract(Future<GameRepository> Function() create) {
       expect((await updated)?.exp, 20);
     });
 
+    group('updateHeroProfile', () {
+      test('changes name and avatar and streams the saved hero', () async {
+        final hero = await newHero();
+
+        final saved = await repo.updateHeroProfile(
+          heroId: hero.id,
+          name: 'Grace',
+          avatarMode: AvatarMode.icon,
+          avatarIcon: 'star',
+          now: _monday,
+        );
+
+        expect(
+          (saved.name, saved.avatarMode, saved.avatarIcon),
+          ('Grace', AvatarMode.icon, 'star'),
+        );
+        expect(await repo.watchHero().first, saved);
+      });
+
+      test('can clear the name and the icon, keeping the rest', () async {
+        final hero = await newHero();
+        final habit = await newHabit(hero);
+        await complete(habit, _monday);
+        final before = (await repo.watchHero().first)!;
+
+        final saved = await repo.updateHeroProfile(
+          heroId: hero.id,
+          avatarMode: AvatarMode.initial,
+          now: _monday,
+        );
+
+        expect((saved.name, saved.avatarIcon), (null, null));
+        expect(
+          (saved.level, saved.exp, saved.accent, saved.heroClass),
+          (before.level, before.exp, before.accent, before.heroClass),
+        );
+      });
+
+      test('throws for an unknown hero', () async {
+        await expectLater(
+          repo.updateHeroProfile(
+            heroId: 'nobody',
+            avatarMode: AvatarMode.initial,
+            now: _monday,
+          ),
+          throwsA(isA<EntityNotFoundException>()),
+        );
+      });
+    });
+
     group('updateHeroAppearance', () {
       test('changes accent and theme and streams the saved hero', () async {
         final hero = await newHero();

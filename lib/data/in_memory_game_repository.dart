@@ -222,6 +222,22 @@ class InMemoryGameRepository implements GameRepository {
   }
 
   @override
+  Future<GameHero> updateHeroProfile({
+    required String heroId,
+    required AvatarMode avatarMode,
+    required DateTime now,
+    String? name,
+    String? avatarIcon,
+  }) async {
+    final updated = _requireHero(
+      heroId,
+    ).withProfile(name: name, avatarMode: avatarMode, avatarIcon: avatarIcon);
+    _replaceHero(updated);
+    _notify();
+    return updated;
+  }
+
+  @override
   Future<GameHero> updateHeroAppearance({
     required String heroId,
     required AccentKey accent,

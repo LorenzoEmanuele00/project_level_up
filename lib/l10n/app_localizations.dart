@@ -1585,6 +1585,24 @@ abstract class AppLocalizations {
   /// In it, this message translates to:
   /// **'Disattiva i promemoria'**
   String get reminderTurnOff;
+
+  /// Settings row that opens the name and avatar form
+  ///
+  /// In it, this message translates to:
+  /// **'Nome e avatar'**
+  String get settingsProfileLabel;
+
+  /// Title of the name and avatar form
+  ///
+  /// In it, this message translates to:
+  /// **'Nome e avatar'**
+  String get profileEditTitle;
+
+  /// Shown when the name and avatar cannot be saved
+  ///
+  /// In it, this message translates to:
+  /// **'Non è stato possibile salvare. Riprova.'**
+  String get profileEditSaveError;
 }
 
 class _AppLocalizationsDelegate
