@@ -996,5 +996,17 @@
   "reminderInviteTitle": "Would you like a morning and evening reminder?",
   "reminderInviteAccept": "Turn on",
   "reminderInviteLater": "Not now",
-  "reminderTurnOff": "Turn off reminders"
+  "reminderTurnOff": "Turn off reminders",
+  "startupErrorTitle": "The app couldn't start",
+  "@startupErrorTitle": {
+    "description": "Title of the screen shown when the app cannot start"
+  },
+  "startupErrorMessage": "Your data has not been deleted. Try again.",
+  "@startupErrorMessage": {
+    "description": "Body of the screen shown when the app cannot start"
+  },
+  "startupErrorRetry": "Try again",
+  "@startupErrorRetry": {
+    "description": "Button that tries to start the app again"
+  }
 }

@@ -1000,4 +1000,14 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get reminderTurnOff => 'Turn off reminders';
+
+  @override
+  String get startupErrorTitle => 'The app couldn\'t start';
+
+  @override
+  String get startupErrorMessage =>
+      'Your data has not been deleted. Try again.';
+
+  @override
+  String get startupErrorRetry => 'Try again';
 }

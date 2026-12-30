@@ -1585,6 +1585,24 @@ abstract class AppLocalizations {
   /// In it, this message translates to:
   /// **'Disattiva i promemoria'**
   String get reminderTurnOff;
+
+  /// Title of the screen shown when the app cannot start
+  ///
+  /// In it, this message translates to:
+  /// **'L\'app non si è avviata'**
+  String get startupErrorTitle;
+
+  /// Body of the screen shown when the app cannot start
+  ///
+  /// In it, this message translates to:
+  /// **'I tuoi dati non sono stati cancellati. Riprova.'**
+  String get startupErrorMessage;
+
+  /// Button that tries to start the app again
+  ///
+  /// In it, this message translates to:
+  /// **'Riprova'**
+  String get startupErrorRetry;
 }
 
 class _AppLocalizationsDelegate

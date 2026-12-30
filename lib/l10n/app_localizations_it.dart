@@ -997,4 +997,14 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get reminderTurnOff => 'Disattiva i promemoria';
+
+  @override
+  String get startupErrorTitle => 'L\'app non si è avviata';
+
+  @override
+  String get startupErrorMessage =>
+      'I tuoi dati non sono stati cancellati. Riprova.';
+
+  @override
+  String get startupErrorRetry => 'Riprova';
 }

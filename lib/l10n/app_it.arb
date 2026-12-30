@@ -1221,5 +1221,17 @@
   "reminderTurnOff": "Disattiva i promemoria",
   "@reminderTurnOff": {
     "description": "Button under the blocked notifications note that gives the reminders up"
+  },
+  "startupErrorTitle": "L'app non si è avviata",
+  "@startupErrorTitle": {
+    "description": "Title of the screen shown when the app cannot start"
+  },
+  "startupErrorMessage": "I tuoi dati non sono stati cancellati. Riprova.",
+  "@startupErrorMessage": {
+    "description": "Body of the screen shown when the app cannot start"
+  },
+  "startupErrorRetry": "Riprova",
+  "@startupErrorRetry": {
+    "description": "Button that tries to start the app again"
   }
 }
