@@ -56,6 +56,20 @@ Widget _block({
 void main() {
   setUpAll(() => initializeDateFormatting());
 
+  testWidgets('a large balance and large text fit a very narrow screen', (
+    tester,
+  ) async {
+    await tester.pumpWidget(
+      widgetHost(
+        SizedBox(width: 280, child: _block(hero: _hero(points: 999999))),
+        textScale: 2,
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(tester.takeException(), isNull);
+  });
+
   group('HeroBlock greeting', () {
     testWidgets('greets by the part of the day', (tester) async {
       await tester.pumpWidget(
