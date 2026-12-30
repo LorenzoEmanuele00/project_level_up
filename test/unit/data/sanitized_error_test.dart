@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:drift/drift.dart';
 import 'package:drift/native.dart';
 import 'package:drift/isolate.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:levelup/data/database/app_database.dart';
 import 'package:levelup/data/sanitized_error.dart';
@@ -71,5 +72,20 @@ void main() {
 
     expect('$safe', contains('FormatException'));
     expect('$safe', isNot(contains(_secret)));
+  });
+
+  test('keeps the code of a platform error, not its message or details', () {
+    final safe =
+        '${sanitizedError(PlatformException(code: 'permission_denied', message: _secret, details: _secret))}';
+
+    expect(safe, contains('PlatformException'));
+    expect(safe, contains('permission_denied'));
+    expect(safe, isNot(contains(_secret)));
+  });
+
+  test('an already sanitized error keeps its type', () {
+    final safe = sanitizedError(const FormatException(_secret));
+
+    expect(sanitizedError(safe), same(safe));
   });
 }
