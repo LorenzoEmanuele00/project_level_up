@@ -145,20 +145,17 @@ class _Header extends StatelessWidget {
             ),
           ),
           const SizedBox(width: _headerGap),
-          // A long balance shrinks instead of pushing the greeting out.
+          // A long balance must not push the greeting out.
           ConstrainedBox(
             constraints: BoxConstraints(
               maxWidth: constraints.maxWidth * _pillMaxShare,
             ),
-            child: FittedBox(
-              fit: BoxFit.scaleDown,
-              child: PointsPill(
-                value: hero.rewardPoints,
-                onTap: onRewards,
-                semanticLabel: onRewards == null
-                    ? null
-                    : l10n.homeOpenRewards(hero.rewardPoints),
-              ),
+            child: PointsPill(
+              value: hero.rewardPoints,
+              onTap: onRewards,
+              semanticLabel: onRewards == null
+                  ? null
+                  : l10n.homeOpenRewards(hero.rewardPoints),
             ),
           ),
         ],

@@ -54,12 +54,16 @@ class PointsPill extends StatelessWidget {
                 children: [
                   AppIcon(_gemIcon, size: _gemSize, color: colors.gold),
                   const SizedBox(width: _gap),
+                  // A balance too long for the room shrinks, never the pill:
+                  // its tap target stays 44 px tall.
                   Flexible(
-                    child: Text(
-                      NumberFormat.decimalPattern(locale).format(value),
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: AppText.emphasis.copyWith(color: colors.gold),
+                    child: FittedBox(
+                      fit: BoxFit.scaleDown,
+                      child: Text(
+                        NumberFormat.decimalPattern(locale).format(value),
+                        maxLines: 1,
+                        style: AppText.emphasis.copyWith(color: colors.gold),
+                      ),
                     ),
                   ),
                 ],

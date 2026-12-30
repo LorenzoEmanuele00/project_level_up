@@ -4,6 +4,7 @@ import 'package:intl/date_symbol_data_local.dart';
 import 'package:levelup/domain/models.dart';
 import 'package:levelup/domain/today.dart';
 import 'package:levelup/theme/palettes.dart';
+import 'package:levelup/theme/tokens.dart';
 import 'package:levelup/ui/atoms/avatar.dart';
 import 'package:levelup/ui/atoms/points_pill.dart';
 import 'package:levelup/ui/atoms/progress_bar.dart';
@@ -68,6 +69,25 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('a shrunk points pill keeps a 44 px tap target', (tester) async {
+    await tester.pumpWidget(
+      widgetHost(
+        SizedBox(
+          width: 288,
+          child: _block(hero: _hero(points: 999999), onRewards: () {}),
+        ),
+        textScale: 2,
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    final pill = find.byType(PointsPill);
+    expect(
+      tester.getRect(pill).height,
+      greaterThanOrEqualTo(AppSizes.minTapTarget),
+    );
   });
 
   group('HeroBlock greeting', () {
