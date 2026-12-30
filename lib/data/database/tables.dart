@@ -132,3 +132,18 @@ class ReminderSettingsTable extends Table {
   @override
   Set<Column> get primaryKey => {id};
 }
+
+/// The choices about the app itself, in one row. [language] is null to follow
+/// the device.
+@DataClassName('AppSettingsRow')
+class AppSettingsTable extends Table {
+  @override
+  String get tableName => 'app_settings';
+
+  IntColumn get id => integer().check(id.equals(1))();
+  TextColumn get language => textEnum<AppLanguage>().nullable()();
+  IntColumn get updatedAt => integer().map(const UtcMillisConverter())();
+
+  @override
+  Set<Column> get primaryKey => {id};
+}

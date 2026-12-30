@@ -1217,5 +1217,21 @@
   "reminderTurnOff": "Disattiva i promemoria",
   "@reminderTurnOff": {
     "description": "Button under the blocked notifications note that gives the reminders up"
+  },
+  "settingsLanguageLabel": "Lingua",
+  "@settingsLanguageLabel": {
+    "description": "Label of the language choice in Settings"
+  },
+  "languageDevice": "Dispositivo",
+  "@languageDevice": {
+    "description": "Follow the language of the device"
+  },
+  "languageItalian": "Italiano",
+  "@languageItalian": {
+    "description": "Italian, in Italian"
+  },
+  "languageEnglish": "English",
+  "@languageEnglish": {
+    "description": "English, in English"
   }
 }
