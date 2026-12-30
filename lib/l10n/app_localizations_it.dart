@@ -997,4 +997,16 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get reminderTurnOff => 'Disattiva i promemoria';
+
+  @override
+  String get settingsLanguageLabel => 'Lingua';
+
+  @override
+  String get languageDevice => 'Dispositivo';
+
+  @override
+  String get languageItalian => 'Italiano';
+
+  @override
+  String get languageEnglish => 'English';
 }

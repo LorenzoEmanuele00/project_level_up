@@ -1000,4 +1000,16 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get reminderTurnOff => 'Turn off reminders';
+
+  @override
+  String get settingsLanguageLabel => 'Language';
+
+  @override
+  String get languageDevice => 'Device';
+
+  @override
+  String get languageItalian => 'Italiano';
+
+  @override
+  String get languageEnglish => 'English';
 }

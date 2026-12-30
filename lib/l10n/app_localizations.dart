@@ -1585,6 +1585,30 @@ abstract class AppLocalizations {
   /// In it, this message translates to:
   /// **'Disattiva i promemoria'**
   String get reminderTurnOff;
+
+  /// Label of the language choice in Settings
+  ///
+  /// In it, this message translates to:
+  /// **'Lingua'**
+  String get settingsLanguageLabel;
+
+  /// Follow the language of the device
+  ///
+  /// In it, this message translates to:
+  /// **'Dispositivo'**
+  String get languageDevice;
+
+  /// Italian, in Italian
+  ///
+  /// In it, this message translates to:
+  /// **'Italiano'**
+  String get languageItalian;
+
+  /// English, in English
+  ///
+  /// In it, this message translates to:
+  /// **'English'**
+  String get languageEnglish;
 }
 
 class _AppLocalizationsDelegate
