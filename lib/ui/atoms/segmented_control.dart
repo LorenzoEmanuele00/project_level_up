@@ -29,6 +29,17 @@ class SegmentedControl<T> extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colors = context.colors;
+    // Side by side, a large label would shrink back to fit its segment.
+    final stacked =
+        MediaQuery.textScalerOf(context).scale(1) > AppSizes.largeTextScale;
+    final tabs = [
+      for (final segment in segments)
+        _SegmentTab(
+          label: segment.label,
+          selected: segment.value == selected,
+          onTap: () => onChanged(segment.value),
+        ),
+    ];
     return DecoratedBox(
       decoration: BoxDecoration(
         color: colors.elev,
@@ -36,20 +47,17 @@ class SegmentedControl<T> extends StatelessWidget {
       ),
       child: Padding(
         padding: const EdgeInsets.all(_trackPadding),
-        child: Row(
-          children: [
-            for (final (index, segment) in segments.indexed) ...[
-              if (index > 0) const SizedBox(width: _segmentGap),
-              Expanded(
-                child: _SegmentTab(
-                  label: segment.label,
-                  selected: segment.value == selected,
-                  onTap: () => onChanged(segment.value),
-                ),
+        child: stacked
+            ? Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                spacing: _segmentGap,
+                children: tabs,
+              )
+            : Row(
+                spacing: _segmentGap,
+                children: [for (final tab in tabs) Expanded(child: tab)],
               ),
-            ],
-          ],
-        ),
       ),
     );
   }
