@@ -1,6 +1,5 @@
 import 'dart:async';
 
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
@@ -16,6 +15,7 @@ import 'package:levelup/ui/atoms/app_button.dart';
 import 'package:levelup/ui/atoms/icon_tile.dart';
 import 'package:levelup/ui/l10n/habit_labels.dart';
 import 'package:levelup/ui/l10n/l10n.dart';
+import 'package:material_ui/material_ui.dart';
 
 const _scrimAlpha = .55;
 const _handleWidth = 40.0;
@@ -290,6 +290,8 @@ class _ActionsState extends ConsumerState<_Actions> {
           label: done ?? false
               ? l10n.habitDetailCompleted
               : l10n.habitDetailComplete,
+          // Done is told by a tick too, not only by the dimmed colours.
+          icon: done ?? false ? 'check' : null,
           onTap: canComplete ? _complete : null,
         ),
         const SizedBox(height: Spacing.sm),

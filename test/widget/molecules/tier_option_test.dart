@@ -1,8 +1,8 @@
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:levelup/theme/colors.dart';
 import 'package:levelup/theme/theme.dart';
 import 'package:levelup/ui/molecules/tier_option.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../helpers/widget_host.dart';
 

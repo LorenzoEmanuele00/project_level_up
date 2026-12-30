@@ -14,6 +14,9 @@ import 'package:uuid/uuid.dart';
 /// The id of the only row of the reminder settings.
 const _reminderSettingsId = 1;
 
+/// The id of the only row of the app settings.
+const _appSettingsId = 1;
+
 /// The [GameRepository] backed by the local SQLite database (drift).
 ///
 /// Errors from the database propagate to the caller. Writes that touch more
@@ -76,6 +79,24 @@ class DriftGameRepository implements GameRepository {
             ? ReminderSettings.off
             : ReminderSettings(enabled: row.enabled),
       );
+
+  @override
+  Stream<AppLanguage?> watchLanguage() => _db
+      .select(_db.appSettingsTable)
+      .watchSingleOrNull()
+      .map((row) => row?.language);
+
+  @override
+  Future<void> updateLanguage(AppLanguage? language, {required DateTime now}) =>
+      _db
+          .into(_db.appSettingsTable)
+          .insertOnConflictUpdate(
+            AppSettingsTableCompanion.insert(
+              id: const Value(_appSettingsId),
+              language: Value(language),
+              updatedAt: normalizeInstant(now),
+            ),
+          );
 
   @override
   Future<void> updateReminderSettings({
@@ -268,6 +289,26 @@ class DriftGameRepository implements GameRepository {
       ),
     );
     return rewardFromRow(await _availableRewardRow(rewardId));
+  });
+
+  @override
+  Future<GameHero> updateHeroProfile({
+    required String heroId,
+    required AvatarMode avatarMode,
+    required DateTime now,
+    String? name,
+    String? avatarIcon,
+  }) => _db.transaction(() async {
+    await _heroRow(heroId);
+    await (_db.update(_db.heroes)..where((h) => h.id.equals(heroId))).write(
+      HeroesCompanion(
+        name: Value(name),
+        avatarMode: Value(avatarMode),
+        avatarIcon: Value(avatarIcon),
+        updatedAt: Value(normalizeInstant(now)),
+      ),
+    );
+    return heroFromRow(await _heroRow(heroId));
   });
 
   @override

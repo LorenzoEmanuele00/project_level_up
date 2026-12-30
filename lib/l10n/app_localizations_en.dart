@@ -610,7 +610,7 @@ class AppLocalizationsEn extends AppLocalizations {
         intl.NumberFormat.decimalPattern(localeName);
     final String countString = countNumberFormat.format(count);
 
-    return '$countString lvl';
+    return 'Lvl $countString';
   }
 
   @override
@@ -758,9 +758,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get settingsRemindersLabel => 'Reminders';
-
-  @override
-  String get settingsRemindersValue => '08:00, 20:00';
 
   @override
   String get creditsTitle => 'Credits';
@@ -1000,6 +997,88 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get reminderTurnOff => 'Turn off reminders';
+
+  @override
+  String get settingsLanguageLabel => 'Language';
+
+  @override
+  String get languageDevice => 'Device';
+
+  @override
+  String get languageItalian => 'Italiano';
+
+  @override
+  String get languageEnglish => 'English';
+
+  @override
+  String get errorToastTitle => 'That didn\'t work';
+
+  @override
+  String get errorToastCompletion => 'Habit not completed. Try again.';
+
+  @override
+  String get errorToastRedeem => 'Reward not redeemed. Try again.';
+
+  @override
+  String get errorToastArchive => 'The habit was not archived. Try again.';
+
+  @override
+  String get errorToastRestore => 'The habit was not restored. Try again.';
+
+  @override
+  String iconName(String icon) {
+    String _temp0 = intl.Intl.selectLogic(icon, {
+      'gym': 'Gym',
+      'book': 'Book',
+      'code': 'Code',
+      'yoga': 'Yoga',
+      'run': 'Running',
+      'candy': 'Sweets',
+      'water': 'Water',
+      'leaf': 'Leaf',
+      'sleep': 'Sleep',
+      'pencil': 'Pencil',
+      'paint': 'Painting',
+      'wallet': 'Wallet',
+      'phone': 'Phone',
+      'target': 'Target',
+      'star': 'Star',
+      'crown': 'Crown',
+      'rocket': 'Rocket',
+      'moon': 'Moon',
+      'trophy': 'Trophy',
+      'medal': 'Medal',
+      'list': 'List',
+      'lock': 'Lock',
+      'other': 'Icon',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get errorToastHabitSave => 'The habit was not saved. Try again.';
+
+  @override
+  String get startupErrorTitle => 'The app couldn\'t start';
+
+  @override
+  String get startupErrorMessage =>
+      'Your data has not been deleted. Try again.';
+
+  @override
+  String get startupErrorRetry => 'Try again';
+
+  @override
+  String get profileUnavailable => 'Profile unavailable.';
+
+  @override
+  String get settingsProfileLabel => 'Name and avatar';
+
+  @override
+  String get profileEditTitle => 'Name and avatar';
+
+  @override
+  String get profileEditSaveError => 'Couldn\'t save. Try again.';
 
   @override
   String missionChartDayCompletions(int count) {

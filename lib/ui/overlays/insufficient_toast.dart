@@ -1,10 +1,10 @@
 import 'dart:ui' show ImageFilter;
 
-import 'package:material_ui/material_ui.dart';
 import 'package:levelup/theme/overlay_colors.dart';
 import 'package:levelup/ui/l10n/l10n.dart';
 import 'package:levelup/ui/molecules/app_toast.dart';
 import 'package:levelup/ui/motion/overlay_motion.dart';
+import 'package:material_ui/material_ui.dart';
 
 const _lockIcon = 'lock';
 const _sideInset = 16.0;

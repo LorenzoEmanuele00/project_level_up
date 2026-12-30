@@ -16,7 +16,7 @@ void main() {
 
   test('the cost paid and the redemption line', () {
     expect(it.redeemedRowCost(60), '−60');
-    expect(it.redeemedRowMeta('28 giu', 4), '28 giu · Lvl 4');
+    expect(it.redeemedRowMeta('28 giu', 4), '28 giu · Liv. 4');
     expect(en.redeemedRowMeta('Jun 28', 4), 'Jun 28 · Lvl 4');
   });
 

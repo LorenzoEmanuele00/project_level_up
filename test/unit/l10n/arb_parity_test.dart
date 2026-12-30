@@ -4,9 +4,22 @@ import 'dart:io';
 import 'package:flutter_test/flutter_test.dart';
 
 final _placeholder = RegExp(r'\{(\w+)\}');
+final _select = RegExp(r'^\{(\w+), select,(.*)\}$');
+final _branch = RegExp(r'(\w+)\{[^{}]*\}');
 
-Set<String> _placeholders(String message) =>
-    _placeholder.allMatches(message).map((m) => m.group(1)!).toSet();
+/// The arguments of [message]; for a plain select, the argument and the names
+/// of its branches (their text is a translation, not a placeholder).
+Set<String> _placeholders(String message) {
+  final select = _select.firstMatch(message);
+  if (select == null) {
+    return _placeholder.allMatches(message).map((m) => m.group(1)!).toSet();
+  }
+  return {
+    select.group(1)!,
+    for (final branch in _branch.allMatches(select.group(2)!))
+      'branch ${branch.group(1)}',
+  };
+}
 
 /// Compares the template (it) with a translation (en) and returns one
 /// human-readable issue per problem. An empty list means the files agree.
@@ -62,6 +75,20 @@ Map<String, dynamic> _template(Map<String, dynamic> messages) => {
 
 void main() {
   group('arbParityIssues', () {
+    test('the text of a select branch is not a placeholder', () {
+      final it = _template({'x': '{k, select, a{Libro} other{Icona}}'});
+      final en = {'x': '{k, select, a{Book} other{Icon}}'};
+
+      expect(arbParityIssues(it, en), isEmpty);
+    });
+
+    test('reports a select with a different set of branches', () {
+      final it = _template({'x': '{k, select, a{Libro} other{Icona}}'});
+      final en = {'x': '{k, select, b{Book} other{Icon}}'};
+
+      expect(arbParityIssues(it, en), ['x: different placeholders']);
+    });
+
     test('accepts matching files', () {
       final it = _template({'hello': 'Ciao {name}'});
       final en = {'hello': 'Hello {name}'};

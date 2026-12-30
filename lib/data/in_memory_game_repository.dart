@@ -32,6 +32,7 @@ class InMemoryGameRepository implements GameRepository {
   List<_StoredRedemption> _redemptions = const [];
   List<Completion> _completions = const [];
   ReminderSettings _reminderSettings = ReminderSettings.off;
+  AppLanguage? _language;
 
   /// Closes the change controller. Streams already open stop updating; the
   /// repository itself keeps working.
@@ -89,6 +90,18 @@ class InMemoryGameRepository implements GameRepository {
   @override
   Stream<ReminderSettings> watchReminderSettings() =>
       _watch(() => _reminderSettings);
+
+  @override
+  Stream<AppLanguage?> watchLanguage() => _watch(() => _language);
+
+  @override
+  Future<void> updateLanguage(
+    AppLanguage? language, {
+    required DateTime now,
+  }) async {
+    _language = language;
+    _notify();
+  }
 
   @override
   Future<void> updateReminderSettings({
@@ -219,6 +232,22 @@ class InMemoryGameRepository implements GameRepository {
     _habits = [..._habits, ...created];
     _notify();
     return hero;
+  }
+
+  @override
+  Future<GameHero> updateHeroProfile({
+    required String heroId,
+    required AvatarMode avatarMode,
+    required DateTime now,
+    String? name,
+    String? avatarIcon,
+  }) async {
+    final updated = _requireHero(
+      heroId,
+    ).withProfile(name: name, avatarMode: avatarMode, avatarIcon: avatarIcon);
+    _replaceHero(updated);
+    _notify();
+    return updated;
   }
 
   @override

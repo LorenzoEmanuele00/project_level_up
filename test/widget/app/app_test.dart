@@ -1,4 +1,3 @@
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:levelup/app/app.dart';
@@ -9,6 +8,7 @@ import 'package:levelup/state/theme_settings.dart';
 import 'package:levelup/theme/colors.dart';
 import 'package:levelup/theme/palettes.dart';
 import 'package:levelup/ui/screens/home_screen.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Pumps the app on an in-memory repository with a hero, so it opens on the
 /// Home.

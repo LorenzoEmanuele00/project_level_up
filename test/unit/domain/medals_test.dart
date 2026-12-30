@@ -145,4 +145,24 @@ void main() {
     expect(metrics.valueOf(MedalTrack.level), 3);
     expect(metrics.valueOf(MedalTrack.reward), 4);
   });
+
+  group('medalsEarned', () {
+    test('counts every tier reached on every track', () {
+      final progress = medalProgressFor(
+        const MedalMetrics(
+          bestStreak: 100,
+          totalCompletions: 25,
+          level: 4,
+          redemptions: 5,
+        ),
+      );
+
+      // Gold streak, bronze total, nothing on level, silver reward.
+      expect(medalsEarned(progress), 3 + 1 + 0 + 2);
+    });
+
+    test('is zero without progress', () {
+      expect(medalsEarned(const []), 0);
+    });
+  });
 }

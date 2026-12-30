@@ -5,14 +5,17 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:levelup/app/rise_page.dart';
 import 'package:levelup/domain/models.dart';
+import 'package:levelup/state/completion_controller.dart';
 import 'package:levelup/state/game_providers.dart';
 import 'package:levelup/state/onboarding_controller.dart';
 import 'package:levelup/state/reminder_providers.dart';
+import 'package:levelup/state/reward_providers.dart';
 import 'package:levelup/ui/organisms/reminder_invite_dialog.dart';
 import 'package:levelup/ui/screens/all_habits_sheet.dart';
 import 'package:levelup/ui/screens/habit_form_screen.dart';
 import 'package:levelup/ui/screens/home_screen.dart';
 import 'package:levelup/ui/screens/mission_stats_sheet.dart';
+import 'package:levelup/ui/screens/profile_edit_screen.dart';
 import 'package:levelup/ui/screens/profile_sheet.dart';
 import 'package:levelup/ui/screens/register/register_flow.dart';
 import 'package:levelup/ui/screens/reward_form_screen.dart';
@@ -25,6 +28,7 @@ abstract final class AppRoutes {
   static const register = '/register';
   static const profile = '/profile';
   static const settings = '/settings';
+  static const profileEdit = '/settings/profile/edit';
   static const rewards = '/rewards';
   static const rewardNew = '/rewards/new';
 
@@ -96,20 +100,24 @@ Future<void> _inviteToReminders(BuildContext context, WidgetRef ref) async {
   if (await showReminderInvite(context)) await reminders.setEnabled(true);
 }
 
-/// The Home. While the onboarding covers it, it cannot be popped: Android then
-/// hands "back" to the app (which moves the onboarding) instead of closing it.
+/// The Home. While an overlay covers it (onboarding, celebration, redeemed
+/// reward), it cannot be popped: Android then hands "back" to the app, which
+/// moves or closes the overlay, instead of closing the app.
 class _HomePage extends ConsumerWidget {
   const _HomePage();
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final onboarding = ref.watch(onboardingControllerProvider);
+    final completed = ref.watch(completionControllerProvider);
+    final redeemed = ref.watch(rewardRedeemControllerProvider);
+    final covered = onboarding != null || completed != null || redeemed != null;
     ref.listen(onboardingControllerProvider, (previous, next) {
       if (previous != null && next == null) {
         unawaited(_inviteToReminders(context, ref));
       }
     });
-    return PopScope(canPop: onboarding == null, child: const HomeScreen());
+    return PopScope(canPop: !covered, child: const HomeScreen());
   }
 }
 
@@ -152,7 +160,18 @@ final routerProvider = Provider<GoRouter>((ref) {
         path: AppRoutes.settings,
         pageBuilder: (context, state) => risePage(
           key: state.pageKey,
-          child: SettingsSheet(onClose: () => _close(context)),
+          child: SettingsSheet(
+            onClose: () => _close(context),
+            onEditProfile: () =>
+                unawaited(GoRouter.of(context).push(AppRoutes.profileEdit)),
+          ),
+        ),
+      ),
+      GoRoute(
+        path: AppRoutes.profileEdit,
+        pageBuilder: (context, state) => risePage(
+          key: state.pageKey,
+          child: ProfileEditScreen(onClose: () => _close(context)),
         ),
       ),
       GoRoute(

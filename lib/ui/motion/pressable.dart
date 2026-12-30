@@ -41,6 +41,14 @@ class Pressable extends StatefulWidget {
 class _PressableState extends State<Pressable> {
   bool _pressed = false;
 
+  /// A press can end without any callback when [Pressable.onTap] goes away
+  /// under the finger.
+  @override
+  void didUpdateWidget(Pressable oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (widget.onTap == null) _pressed = false;
+  }
+
   void _setPressed(bool pressed) {
     if (_pressed == pressed) return;
     setState(() => _pressed = pressed);
