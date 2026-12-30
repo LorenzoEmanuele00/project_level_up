@@ -31,8 +31,13 @@ class WeeklyBarChart extends StatelessWidget {
     required this.days,
     required this.valueOf,
     required this.tone,
+    this.describe,
     super.key,
   });
+
+  /// What a screen reader says for the value of a day, with its unit; the
+  /// bare number without it.
+  final String Function(int value)? describe;
 
   final List<DayStats> days;
   final int Function(DayStats day) valueOf;
@@ -61,6 +66,7 @@ class WeeklyBarChart extends StatelessWidget {
                   value: valueOf(day),
                   max: max,
                   tone: tone,
+                  describe: describe,
                 ),
               ),
             ],
@@ -78,8 +84,10 @@ class _DayColumn extends StatelessWidget {
     required this.value,
     required this.max,
     required this.tone,
+    required this.describe,
   });
 
+  final String Function(int value)? describe;
   final int index;
   final DayStats day;
   final int value;
@@ -127,7 +135,7 @@ class _DayColumn extends StatelessWidget {
     return Semantics(
       container: true,
       label: weekdayFull(day.day, locale),
-      value: number,
+      value: describe?.call(value) ?? number,
       selected: isToday ? true : null,
       excludeSemantics: true,
       child: column,

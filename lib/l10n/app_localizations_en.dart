@@ -1000,4 +1000,20 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get reminderTurnOff => 'Turn off reminders';
+
+  @override
+  String missionChartDayCompletions(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count completions',
+      one: '1 completion',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String missionChartDayExp(int count) {
+    return '$count EXP';
+  }
 }

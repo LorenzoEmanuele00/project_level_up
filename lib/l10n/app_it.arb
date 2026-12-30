@@ -1221,5 +1221,23 @@
   "reminderTurnOff": "Disattiva i promemoria",
   "@reminderTurnOff": {
     "description": "Button under the blocked notifications note that gives the reminders up"
+  },
+  "missionChartDayCompletions": "{count, plural, =1{1 completamento} other{{count} completamenti}}",
+  "@missionChartDayCompletions": {
+    "description": "Read by screen readers for a day of the completions chart",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "missionChartDayExp": "{count} EXP",
+  "@missionChartDayExp": {
+    "description": "Read by screen readers for a day of the EXP chart",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
   }
 }

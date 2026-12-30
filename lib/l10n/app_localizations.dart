@@ -1585,6 +1585,18 @@ abstract class AppLocalizations {
   /// In it, this message translates to:
   /// **'Disattiva i promemoria'**
   String get reminderTurnOff;
+
+  /// Read by screen readers for a day of the completions chart
+  ///
+  /// In it, this message translates to:
+  /// **'{count, plural, =1{1 completamento} other{{count} completamenti}}'**
+  String missionChartDayCompletions(int count);
+
+  /// Read by screen readers for a day of the EXP chart
+  ///
+  /// In it, this message translates to:
+  /// **'{count} EXP'**
+  String missionChartDayExp(int count);
 }
 
 class _AppLocalizationsDelegate
