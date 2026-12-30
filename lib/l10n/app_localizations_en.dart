@@ -1024,4 +1024,37 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get errorToastRestore => 'The habit was not restored. Try again.';
+
+  @override
+  String iconName(String icon) {
+    String _temp0 = intl.Intl.selectLogic(icon, {
+      'gym': 'Gym',
+      'book': 'Book',
+      'code': 'Code',
+      'yoga': 'Yoga',
+      'run': 'Running',
+      'candy': 'Sweets',
+      'water': 'Water',
+      'leaf': 'Leaf',
+      'sleep': 'Sleep',
+      'pencil': 'Pencil',
+      'paint': 'Painting',
+      'wallet': 'Wallet',
+      'phone': 'Phone',
+      'target': 'Target',
+      'star': 'Star',
+      'crown': 'Crown',
+      'rocket': 'Rocket',
+      'moon': 'Moon',
+      'trophy': 'Trophy',
+      'medal': 'Medal',
+      'list': 'List',
+      'lock': 'Lock',
+      'other': 'Icon',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get errorToastHabitSave => 'The habit was not saved. Try again.';
 }

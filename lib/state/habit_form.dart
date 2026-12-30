@@ -4,6 +4,7 @@ import 'package:levelup/data/sanitized_error.dart';
 import 'package:levelup/domain/enums.dart';
 import 'package:levelup/domain/habit_name.dart';
 import 'package:levelup/domain/models.dart';
+import 'package:levelup/state/error_notice.dart';
 import 'package:levelup/state/game_providers.dart';
 import 'package:levelup/state/habit_providers.dart';
 import 'package:levelup/theme/icons.dart';
@@ -196,6 +197,7 @@ class HabitFormController extends Notifier<HabitFormState> {
           context: ErrorDescription('while saving a habit'),
         ),
       );
+      ref.read(errorNoticeProvider.notifier).show(ErrorNotice.habitSave);
       return false;
     } finally {
       if (ref.mounted) state = state.copyWith(saving: false);
