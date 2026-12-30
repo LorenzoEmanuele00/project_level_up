@@ -28,6 +28,22 @@ void main() {
     expect(find.byType(AppToast), findsNothing);
   });
 
+  testWidgets('the toast is a small card, not a cover of the screen', (
+    tester,
+  ) async {
+    final container = await _home(tester);
+    container.read(errorNoticeProvider.notifier).show(ErrorNotice.completion);
+    await tester.pumpAndSettle();
+
+    final screen = tester.view.physicalSize / tester.view.devicePixelRatio;
+    expect(
+      tester.getSize(find.byType(AppToast)).height,
+      lessThan(screen.height / 4),
+    );
+    await tester.pump(const Duration(seconds: 4));
+    await tester.pumpAndSettle();
+  });
+
   testWidgets('a tap closes the toast', (tester) async {
     final container = await _home(tester);
     container.read(errorNoticeProvider.notifier).show(ErrorNotice.redeem);
