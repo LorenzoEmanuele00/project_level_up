@@ -1585,6 +1585,12 @@ abstract class AppLocalizations {
   /// In it, this message translates to:
   /// **'Disattiva i promemoria'**
   String get reminderTurnOff;
+
+  /// Shown in place of the Profile when the hero cannot be read
+  ///
+  /// In it, this message translates to:
+  /// **'Profilo non disponibile.'**
+  String get profileUnavailable;
 }
 
 class _AppLocalizationsDelegate

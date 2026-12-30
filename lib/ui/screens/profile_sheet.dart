@@ -51,7 +51,7 @@ class ProfileSheet extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
-    final hero = ref.watch(heroProvider).value;
+    final hero = ref.watch(heroProvider);
     return Scaffold(
       backgroundColor: context.colors.canvas,
       body: SafeArea(
@@ -67,15 +67,35 @@ class ProfileSheet extends ConsumerWidget {
               actionIcon: _cogIcon,
             ),
             Expanded(
-              child: hero == null
-                  ? const SizedBox.shrink()
-                  : _ProfileBody(hero: hero),
+              child: switch (hero) {
+                AsyncValue(value: final hero?) => _ProfileBody(hero: hero),
+                AsyncLoading() => const Center(
+                  child: CircularProgressIndicator(),
+                ),
+                _ => const _Unavailable(),
+              },
             ),
           ],
         ),
       ),
     );
   }
+}
+
+class _Unavailable extends StatelessWidget {
+  const _Unavailable();
+
+  @override
+  Widget build(BuildContext context) => Center(
+    child: Padding(
+      padding: _bodyPadding,
+      child: Text(
+        context.l10n.profileUnavailable,
+        textAlign: TextAlign.center,
+        style: AppText.body.copyWith(color: context.colors.onCanvas2),
+      ),
+    ),
+  );
 }
 
 class _ProfileBody extends StatelessWidget {

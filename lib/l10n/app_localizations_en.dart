@@ -1000,4 +1000,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get reminderTurnOff => 'Turn off reminders';
+
+  @override
+  String get profileUnavailable => 'Profile unavailable.';
 }

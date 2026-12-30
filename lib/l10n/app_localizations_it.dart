@@ -997,4 +997,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get reminderTurnOff => 'Disattiva i promemoria';
+
+  @override
+  String get profileUnavailable => 'Profilo non disponibile.';
 }
