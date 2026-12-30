@@ -49,7 +49,6 @@ dependencies:
   # internals (see test/unit/architecture/notification_plugin_version_test.dart).
   flutter_local_notifications: 23.2.0
   timezone: ^0.11.2
-  app_settings: ^9.1.0
 
 dev_dependencies:
   flutter_test:

@@ -909,10 +909,6 @@
   "@settingsRemindersLabel": {
     "description": "Riga delle Impostazioni con gli orari dei promemoria."
   },
-  "settingsRemindersValue": "08:00, 20:00",
-  "@settingsRemindersValue": {
-    "description": "Orari fissi dei promemoria, mostrati sotto lo switch nelle Impostazioni."
-  },
   "creditsTitle": "Crediti",
   "@creditsTitle": {
     "description": "Titolo della sezione Crediti nelle Impostazioni."

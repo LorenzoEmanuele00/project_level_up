@@ -119,6 +119,7 @@ class Completions extends Table {
 ///
 /// They belong to this device, so the future cloud sync (PLU-24) must leave
 /// this table out: a permission granted on one phone says nothing of another.
+/// The Android system backup, though, can still carry it to a new phone.
 @DataClassName('ReminderSettingsRow')
 class ReminderSettingsTable extends Table {
   @override
