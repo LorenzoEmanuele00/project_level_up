@@ -751,7 +751,7 @@
       }
     }
   },
-  "medalValueLevel": "{count} lvl",
+  "medalValueLevel": "Lvl {count}",
   "@medalValueLevel": {
     "description": "Valore corrente della traccia livello, con unità.",
     "placeholders": {

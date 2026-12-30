@@ -654,9 +654,9 @@
       }
     }
   },
-  "redeemedRowMeta": "{date} · Lvl {level}",
+  "redeemedRowMeta": "{date} · Liv. {level}",
   "@redeemedRowMeta": {
-    "description": "Data e livello del riscatto, sotto il nome (es. 28 giu · Lvl 4).",
+    "description": "Data e livello del riscatto, sotto il nome (es. 28 giu · Liv. 4).",
     "placeholders": {
       "date": {
         "type": "String"
@@ -751,7 +751,7 @@
       }
     }
   },
-  "medalValueLevel": "{count} lvl",
+  "medalValueLevel": "Liv. {count}",
   "@medalValueLevel": {
     "description": "Valore corrente della traccia livello, con unità.",
     "placeholders": {

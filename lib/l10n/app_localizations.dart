@@ -878,10 +878,10 @@ abstract class AppLocalizations {
   /// **'Servono {cost} punti'**
   String rewardCardLocked(int cost);
 
-  /// Data e livello del riscatto, sotto il nome (es. 28 giu · Lvl 4).
+  /// Data e livello del riscatto, sotto il nome (es. 28 giu · Liv. 4).
   ///
   /// In it, this message translates to:
-  /// **'{date} · Lvl {level}'**
+  /// **'{date} · Liv. {level}'**
   String redeemedRowMeta(String date, int level);
 
   /// Costo pagato per una reward sbloccata.
@@ -977,7 +977,7 @@ abstract class AppLocalizations {
   /// Valore corrente della traccia livello, con unità.
   ///
   /// In it, this message translates to:
-  /// **'{count} lvl'**
+  /// **'Liv. {count}'**
   String medalValueLevel(int count);
 
   /// Valore corrente della traccia ricompense, con unità.

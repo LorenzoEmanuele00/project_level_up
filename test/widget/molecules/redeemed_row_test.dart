@@ -25,7 +25,7 @@ void main() {
     await tester.pumpWidget(_row());
 
     expect(find.text('Cuffie nuove'), findsOneWidget);
-    expect(find.text('28 giu · Lvl 4'), findsOneWidget);
+    expect(find.text('28 giu · Liv. 4'), findsOneWidget);
     expect(find.text('−60'), findsOneWidget);
   });
 

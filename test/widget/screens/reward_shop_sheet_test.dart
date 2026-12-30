@@ -80,7 +80,7 @@ void main() {
     expect(find.byType(RedeemedRow), findsOneWidget);
     expect(find.text('Gelato'), findsOneWidget);
     expect(find.text('−10'), findsOneWidget);
-    expect(find.textContaining('Lvl'), findsOneWidget);
+    expect(find.textContaining('Liv.'), findsOneWidget);
     await tester.tap(find.text('Disponibili'));
     await tester.pumpAndSettle();
     expect(find.text('Gelato'), findsNothing);
