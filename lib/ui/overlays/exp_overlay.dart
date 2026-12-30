@@ -198,7 +198,7 @@ class _ContinueButton extends StatelessWidget {
           child: DecoratedBox(
             decoration: BoxDecoration(
               color: colors.accent,
-              borderRadius: BorderRadius.circular(14),
+              borderRadius: BorderRadius.circular(AppRadius.field),
             ),
             child: Padding(
               padding: const EdgeInsets.symmetric(
