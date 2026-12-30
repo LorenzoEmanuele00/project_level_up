@@ -91,4 +91,30 @@ void main() {
     expect(boxes.first.color, colors.elev);
     expect(boxes.where((b) => b.color == colors.surface), hasLength(1));
   });
+
+  testWidgets('stacks its segments with large text instead of shrinking', (
+    tester,
+  ) async {
+    await tester.pumpWidget(
+      widgetHost(
+        SizedBox(
+          width: 280,
+          child: SegmentedControl<int>(
+            segments: const [
+              (value: 0, label: 'Negozio'),
+              (value: 1, label: 'Riscattate'),
+            ],
+            selected: 0,
+            onChanged: (_) {},
+          ),
+        ),
+        textScale: 2,
+      ),
+    );
+
+    expect(
+      tester.getCenter(find.text('Riscattate')).dy,
+      greaterThan(tester.getCenter(find.text('Negozio')).dy),
+    );
+  });
 }

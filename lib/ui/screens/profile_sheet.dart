@@ -14,13 +14,14 @@ import 'package:levelup/theme/tokens.dart';
 import 'package:levelup/ui/atoms/accent_swatch.dart';
 import 'package:levelup/ui/atoms/progress_bar.dart';
 import 'package:levelup/ui/atoms/progress_ring.dart';
-import 'package:levelup/ui/l10n/hero_labels.dart';
 import 'package:levelup/ui/l10n/accent_labels.dart';
+import 'package:levelup/ui/l10n/hero_labels.dart';
 import 'package:levelup/ui/l10n/l10n.dart';
 import 'package:levelup/ui/molecules/medal_progress_row.dart';
 import 'package:levelup/ui/molecules/section_header.dart';
 import 'package:levelup/ui/molecules/settings_card.dart';
 import 'package:levelup/ui/molecules/stat_card.dart';
+import 'package:levelup/ui/molecules/swatch_row.dart';
 import 'package:levelup/ui/molecules/two_column_grid.dart';
 import 'package:levelup/ui/organisms/sheet_header.dart';
 import 'package:levelup/ui/organisms/theme_switch_row.dart';
@@ -213,21 +214,18 @@ class _AccentPicker extends ConsumerWidget {
       children: [
         SectionHeader(title: l10n.profileAccentTitle),
         const SizedBox(height: Spacing.md),
-        Row(
+        SwatchRow(
+          gap: _swatchGap,
           children: [
-            for (final (index, accent) in AccentKey.values.indexed) ...[
-              if (index > 0) const SizedBox(width: _swatchGap),
-              Expanded(
-                child: AccentSwatch(
-                  accent: accent,
-                  label: accent.label(l10n),
-                  selected: accent == current,
-                  onTap: () => unawaited(
-                    ref.read(themeSettingsProvider.notifier).setAccent(accent),
-                  ),
+            for (final accent in AccentKey.values)
+              AccentSwatch(
+                accent: accent,
+                label: accent.label(l10n),
+                selected: accent == current,
+                onTap: () => unawaited(
+                  ref.read(themeSettingsProvider.notifier).setAccent(accent),
                 ),
               ),
-            ],
           ],
         ),
       ],
