@@ -1070,4 +1070,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get profileUnavailable => 'Profile unavailable.';
+
+  @override
+  String get settingsProfileLabel => 'Name and avatar';
+
+  @override
+  String get profileEditTitle => 'Name and avatar';
+
+  @override
+  String get profileEditSaveError => 'Couldn\'t save. Try again.';
 }

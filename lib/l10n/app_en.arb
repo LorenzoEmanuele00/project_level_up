@@ -1054,5 +1054,17 @@
   "profileUnavailable": "Profile unavailable.",
   "@profileUnavailable": {
     "description": "Shown in place of the Profile when the hero cannot be read"
+  },
+  "settingsProfileLabel": "Name and avatar",
+  "@settingsProfileLabel": {
+    "description": "Settings row that opens the name and avatar form"
+  },
+  "profileEditTitle": "Name and avatar",
+  "@profileEditTitle": {
+    "description": "Title of the name and avatar form"
+  },
+  "profileEditSaveError": "Couldn't save. Try again.",
+  "@profileEditSaveError": {
+    "description": "Shown when the name and avatar cannot be saved"
   }
 }

@@ -15,6 +15,7 @@ import 'package:levelup/ui/screens/all_habits_sheet.dart';
 import 'package:levelup/ui/screens/habit_form_screen.dart';
 import 'package:levelup/ui/screens/home_screen.dart';
 import 'package:levelup/ui/screens/mission_stats_sheet.dart';
+import 'package:levelup/ui/screens/profile_edit_screen.dart';
 import 'package:levelup/ui/screens/profile_sheet.dart';
 import 'package:levelup/ui/screens/register/register_flow.dart';
 import 'package:levelup/ui/screens/reward_form_screen.dart';
@@ -27,6 +28,7 @@ abstract final class AppRoutes {
   static const register = '/register';
   static const profile = '/profile';
   static const settings = '/settings';
+  static const profileEdit = '/settings/profile/edit';
   static const rewards = '/rewards';
   static const rewardNew = '/rewards/new';
 
@@ -158,7 +160,18 @@ final routerProvider = Provider<GoRouter>((ref) {
         path: AppRoutes.settings,
         pageBuilder: (context, state) => risePage(
           key: state.pageKey,
-          child: SettingsSheet(onClose: () => _close(context)),
+          child: SettingsSheet(
+            onClose: () => _close(context),
+            onEditProfile: () =>
+                unawaited(GoRouter.of(context).push(AppRoutes.profileEdit)),
+          ),
+        ),
+      ),
+      GoRoute(
+        path: AppRoutes.profileEdit,
+        pageBuilder: (context, state) => risePage(
+          key: state.pageKey,
+          child: ProfileEditScreen(onClose: () => _close(context)),
         ),
       ),
       GoRoute(

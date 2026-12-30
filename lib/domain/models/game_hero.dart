@@ -31,6 +31,26 @@ class GameHero {
   final int rewardPoints;
   final ThemeKey theme;
 
+  /// This hero with another name and avatar. Unlike [copyWith], a null
+  /// [name] or [avatarIcon] clears it.
+  GameHero withProfile({
+    required String? name,
+    required AvatarMode avatarMode,
+    required String? avatarIcon,
+  }) => GameHero(
+    id: id,
+    userId: userId,
+    name: name,
+    avatarMode: avatarMode,
+    avatarIcon: avatarIcon,
+    accent: accent,
+    heroClass: heroClass,
+    level: level,
+    exp: exp,
+    rewardPoints: rewardPoints,
+    theme: theme,
+  );
+
   GameHero copyWith({
     String? id,
     String? userId,
