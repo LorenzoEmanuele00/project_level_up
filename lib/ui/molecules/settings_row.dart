@@ -21,54 +21,37 @@ const _trailingGap = Spacing.sm;
 /// just a chevron, that opens something; plain information without
 /// `onTap`).
 class SettingsRow extends StatelessWidget {
-  const SettingsRow.toggle({
+  SettingsRow.toggle({
     required this.label,
     required bool value,
-    required ValueChanged<bool> this._onChanged,
+    required ValueChanged<bool> onChanged,
     String? detail,
     this.divider = true,
     super.key,
-  }) : _kind = _Kind.toggle,
-       _toggled = value,
-       _text = detail,
-       _active = false,
-       _onTap = null;
+  }) : _content = _Toggle(value, onChanged, detail);
 
-  const SettingsRow.status({
+  SettingsRow.status({
     required this.label,
     required String status,
-    this._active = false,
+    bool active = false,
     this.divider = true,
     super.key,
-  }) : _kind = _Kind.status,
-       _text = status,
-       _toggled = false,
-       _onChanged = null,
-       _onTap = null;
+  }) : _content = _Status(status, active);
 
-  const SettingsRow.value({
+  SettingsRow.value({
     required this.label,
     String? value,
-    this._onTap,
+    VoidCallback? onTap,
     this.divider = true,
     super.key,
-  }) : _kind = _Kind.value,
-       _text = value,
-       _active = false,
-       _toggled = false,
-       _onChanged = null;
+  }) : _content = _Value(value, onTap);
 
   final String label;
 
   /// Whether a divider closes the row; false for the last one of a group.
   final bool divider;
 
-  final _Kind _kind;
-  final bool _toggled;
-  final ValueChanged<bool>? _onChanged;
-  final String? _text;
-  final bool _active;
-  final VoidCallback? _onTap;
+  final _Content _content;
 
   @override
   Widget build(BuildContext context) {
@@ -95,18 +78,21 @@ class SettingsRow extends StatelessWidget {
         ),
       ),
     );
-    return switch (_kind) {
-      _Kind.toggle => _toggleRow(row),
-      _Kind.status => MergeSemantics(child: row),
-      _Kind.value =>
-        _onTap == null
+    return switch (_content) {
+      final _Toggle toggle => _toggleRow(row, toggle),
+      _Status() => MergeSemantics(child: row),
+      _Value(:final onTap) =>
+        onTap == null
             ? MergeSemantics(child: row)
-            : Pressable(onTap: _onTap, child: row),
+            : Pressable(onTap: onTap, child: row),
     };
   }
 
   /// The text under the label of a switch row.
-  String? get _detail => _kind == _Kind.toggle ? _text : null;
+  String? get _detail => switch (_content) {
+    _Toggle(:final detail) => detail,
+    _Status() || _Value() => null,
+  };
 
   Widget _title(BuildContext context) {
     final colors = context.colors;
@@ -126,14 +112,13 @@ class SettingsRow extends StatelessWidget {
     );
   }
 
-  Widget _toggleRow(Widget row) {
-    final onChanged = _onChanged!;
-    void flip() => onChanged(!_toggled);
+  Widget _toggleRow(Widget row, _Toggle toggle) {
+    void flip() => toggle.onChanged(!toggle.value);
     return Semantics(
       container: true,
       focusable: true,
       enabled: true,
-      toggled: _toggled,
+      toggled: toggle.value,
       label: [label, ?_detail].join(', '),
       onTap: flip,
       child: ExcludeSemantics(
@@ -148,27 +133,26 @@ class SettingsRow extends StatelessWidget {
 
   Widget _trailing(BuildContext context) {
     final colors = context.colors;
-    final text = _text;
-    return switch (_kind) {
-      _Kind.toggle => Switch(
-        value: _toggled,
-        onChanged: _onChanged,
+    return switch (_content) {
+      _Toggle(:final value, :final onChanged) => Switch(
+        value: value,
+        onChanged: onChanged,
         activeTrackColor: colors.accent,
         activeThumbColor: colors.onAccent,
       ),
-      _Kind.status => Text(
-        text ?? '',
+      _Status(:final status, :final active) => Text(
+        status,
         style: AppText.caption.copyWith(
-          color: _active ? colors.hue(HabitHue.green).ink : colors.text3,
+          color: active ? colors.hue(HabitHue.green).ink : colors.text3,
         ),
       ),
-      _Kind.value => Row(
+      _Value(:final value, :final onTap) => Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          if (text != null)
-            Text(text, style: AppText.caption.copyWith(color: colors.text2)),
-          if (_onTap != null) ...[
-            if (text != null) const SizedBox(width: _trailingGap),
+          if (value != null)
+            Text(value, style: AppText.caption.copyWith(color: colors.text2)),
+          if (onTap != null) ...[
+            if (value != null) const SizedBox(width: _trailingGap),
             ExcludeSemantics(
               child: RotatedBox(
                 quarterTurns: _chevronQuarterTurns,
@@ -186,4 +170,27 @@ class SettingsRow extends StatelessWidget {
   }
 }
 
-enum _Kind { toggle, status, value }
+/// What a row holds on its right, and what a tap on it does.
+sealed class _Content {}
+
+class _Toggle extends _Content {
+  _Toggle(this.value, this.onChanged, this.detail);
+
+  final bool value;
+  final ValueChanged<bool> onChanged;
+  final String? detail;
+}
+
+class _Status extends _Content {
+  _Status(this.status, this.active);
+
+  final String status;
+  final bool active;
+}
+
+class _Value extends _Content {
+  _Value(this.value, this.onTap);
+
+  final String? value;
+  final VoidCallback? onTap;
+}

@@ -1,14 +1,15 @@
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:intl/date_symbol_data_local.dart';
 import 'package:levelup/domain/models.dart';
 import 'package:levelup/domain/today.dart';
 import 'package:levelup/theme/palettes.dart';
+import 'package:levelup/theme/tokens.dart';
 import 'package:levelup/ui/atoms/avatar.dart';
 import 'package:levelup/ui/atoms/points_pill.dart';
 import 'package:levelup/ui/atoms/progress_bar.dart';
 import 'package:levelup/ui/molecules/stat_tile.dart';
 import 'package:levelup/ui/organisms/hero_block.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../helpers/widget_host.dart';
 import '../../unit/domain/support/fixtures.dart';
@@ -55,6 +56,39 @@ Widget _block({
 
 void main() {
   setUpAll(() => initializeDateFormatting());
+
+  testWidgets('a large balance and large text fit a very narrow screen', (
+    tester,
+  ) async {
+    await tester.pumpWidget(
+      widgetHost(
+        SizedBox(width: 280, child: _block(hero: _hero(points: 999999))),
+        textScale: 2,
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('a shrunk points pill keeps a 44 px tap target', (tester) async {
+    await tester.pumpWidget(
+      widgetHost(
+        SizedBox(
+          width: 288,
+          child: _block(hero: _hero(points: 999999), onRewards: () {}),
+        ),
+        textScale: 2,
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    final pill = find.byType(PointsPill);
+    expect(
+      tester.getRect(pill).height,
+      greaterThanOrEqualTo(AppSizes.minTapTarget),
+    );
+  });
 
   group('HeroBlock greeting', () {
     testWidgets('greets by the part of the day', (tester) async {

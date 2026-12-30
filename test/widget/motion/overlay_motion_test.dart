@@ -11,7 +11,7 @@ Widget _host(Widget child, {bool disableAnimations = false}) => Directionality(
 );
 
 double _opacityOf(WidgetTester tester) =>
-    tester.widget<Opacity>(find.byType(Opacity)).opacity;
+    tester.widget<FadeTransition>(find.byType(FadeTransition)).opacity.value;
 
 void main() {
   group('PopIn', () {
@@ -93,6 +93,22 @@ void main() {
         ),
       );
 
+      await tester.pump(const Duration(milliseconds: 150));
+
+      expect(_opacityOf(tester), 1);
+    });
+
+    testWidgets('turning motion off while it waits shortens it', (
+      tester,
+    ) async {
+      const child = FloatUp(
+        delay: Duration(milliseconds: 100),
+        child: Text('x'),
+      );
+      await tester.pumpWidget(_host(child));
+
+      await tester.pumpWidget(_host(child, disableAnimations: true));
+      await tester.pump();
       await tester.pump(const Duration(milliseconds: 150));
 
       expect(_opacityOf(tester), 1);

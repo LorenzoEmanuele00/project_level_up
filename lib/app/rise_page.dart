@@ -1,6 +1,6 @@
-import 'package:material_ui/material_ui.dart';
 import 'package:go_router/go_router.dart';
 import 'package:levelup/theme/tokens.dart';
+import 'package:material_ui/material_ui.dart';
 
 final _reducedShare =
     Motion.reducedFade.inMilliseconds / Motion.riseDuration.inMilliseconds;

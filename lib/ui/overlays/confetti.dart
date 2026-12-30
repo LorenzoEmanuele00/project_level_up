@@ -39,7 +39,7 @@ class ConfettiPiece {
 /// same: position, size, delay (up to .39 s) and fall time (.75 to 1.24 s)
 /// follow the formulas of the design system; colours cycle through [colors].
 List<ConfettiPiece> confettiPieces(List<Color> colors) => [
-  for (var i = 0; i < confettiPieceCount; i++)
+  for (var i = 0; i < (colors.isEmpty ? 0 : confettiPieceCount); i++)
     ConfettiPiece(
       left: ((i * 37) % 100) / 100,
       size: (5 + (i * 7) % 6).toDouble(),
@@ -69,7 +69,10 @@ class _ConfettiState extends State<Confetti>
   void initState() {
     super.initState();
     _pieces = confettiPieces(widget.colors);
-    _total = _pieces.map((piece) => piece.end).reduce((a, b) => a > b ? a : b);
+    _total = _pieces.fold(
+      Duration.zero,
+      (total, piece) => piece.end > total ? piece.end : total,
+    );
     _controller = AnimationController(vsync: this, duration: _total)..forward();
   }
 

@@ -68,9 +68,7 @@ void main() {
   group('SettingsRow.status', () {
     testWidgets('shows label and status without a switch', (tester) async {
       await tester.pumpWidget(
-        _host(
-          const SettingsRow.status(label: 'Sync cloud', status: 'Non attivo'),
-        ),
+        _host(SettingsRow.status(label: 'Sync cloud', status: 'Non attivo')),
       );
 
       expect(find.text('Sync cloud'), findsOneWidget);
@@ -81,7 +79,7 @@ void main() {
     testWidgets('an active status is drawn in the green ink', (tester) async {
       await tester.pumpWidget(
         _host(
-          const SettingsRow.status(
+          SettingsRow.status(
             label: 'Sync cloud',
             status: 'Attivo',
             active: true,
@@ -96,9 +94,7 @@ void main() {
 
     testWidgets('an inactive status is muted', (tester) async {
       await tester.pumpWidget(
-        _host(
-          const SettingsRow.status(label: 'Sync cloud', status: 'Non attivo'),
-        ),
+        _host(SettingsRow.status(label: 'Sync cloud', status: 'Non attivo')),
       );
       final colors = tester.element(find.byType(SettingsRow)).colors;
 
@@ -142,7 +138,7 @@ void main() {
     ) async {
       final handle = tester.ensureSemantics();
       await tester.pumpWidget(
-        _host(const SettingsRow.value(label: 'Notifiche', value: '08:00')),
+        _host(SettingsRow.value(label: 'Notifiche', value: '08:00')),
       );
 
       expect(
@@ -185,7 +181,7 @@ void main() {
   });
 
   testWidgets('every row is at least 44 high', (tester) async {
-    await tester.pumpWidget(_host(const SettingsRow.value(label: 'Crediti')));
+    await tester.pumpWidget(_host(SettingsRow.value(label: 'Crediti')));
 
     expect(
       tester.getSize(find.byType(SettingsRow)).height,

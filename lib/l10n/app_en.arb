@@ -751,7 +751,7 @@
       }
     }
   },
-  "medalValueLevel": "{count} lvl",
+  "medalValueLevel": "Lvl {count}",
   "@medalValueLevel": {
     "description": "Valore corrente della traccia livello, con unità.",
     "placeholders": {
@@ -859,10 +859,18 @@
   "@profileExpLine": {
     "description": "Riga sotto il nome nel Profilo: EXP del livello corrente e quanti ne mancano al prossimo.",
     "placeholders": {
-      "exp": {"type": "int"},
-      "total": {"type": "int"},
-      "missing": {"type": "int"},
-      "next": {"type": "int"}
+      "exp": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      },
+      "missing": {
+        "type": "int"
+      },
+      "next": {
+        "type": "int"
+      }
     }
   },
   "profileStatTotal": "Total completions",
@@ -908,10 +916,6 @@
   "settingsRemindersLabel": "Reminders",
   "@settingsRemindersLabel": {
     "description": "Riga delle Impostazioni con gli orari dei promemoria."
-  },
-  "settingsRemindersValue": "08:00, 20:00",
-  "@settingsRemindersValue": {
-    "description": "Orari dei promemoria mostrati nelle Impostazioni (segnaposto fino a PLU-23)."
   },
   "creditsTitle": "Credits",
   "@creditsTitle": {
@@ -997,6 +1001,22 @@
   "reminderInviteAccept": "Turn on",
   "reminderInviteLater": "Not now",
   "reminderTurnOff": "Turn off reminders",
+  "settingsLanguageLabel": "Language",
+  "@settingsLanguageLabel": {
+    "description": "Label of the language choice in Settings"
+  },
+  "languageDevice": "Device",
+  "@languageDevice": {
+    "description": "Follow the language of the device"
+  },
+  "languageItalian": "Italiano",
+  "@languageItalian": {
+    "description": "Italian, in Italian"
+  },
+  "languageEnglish": "English",
+  "@languageEnglish": {
+    "description": "English, in English"
+  },
   "errorToastTitle": "That didn't work",
   "@errorToastTitle": {
     "description": "Title of the toast of a failed save"

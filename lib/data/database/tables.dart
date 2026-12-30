@@ -119,6 +119,7 @@ class Completions extends Table {
 ///
 /// They belong to this device, so the future cloud sync (PLU-24) must leave
 /// this table out: a permission granted on one phone says nothing of another.
+/// The Android system backup, though, can still carry it to a new phone.
 @DataClassName('ReminderSettingsRow')
 class ReminderSettingsTable extends Table {
   @override
@@ -126,6 +127,21 @@ class ReminderSettingsTable extends Table {
 
   IntColumn get id => integer().check(id.equals(1))();
   BoolColumn get enabled => boolean()();
+  IntColumn get updatedAt => integer().map(const UtcMillisConverter())();
+
+  @override
+  Set<Column> get primaryKey => {id};
+}
+
+/// The choices about the app itself, in one row. [language] is null to follow
+/// the device.
+@DataClassName('AppSettingsRow')
+class AppSettingsTable extends Table {
+  @override
+  String get tableName => 'app_settings';
+
+  IntColumn get id => integer().check(id.equals(1))();
+  TextColumn get language => textEnum<AppLanguage>().nullable()();
   IntColumn get updatedAt => integer().map(const UtcMillisConverter())();
 
   @override

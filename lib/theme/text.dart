@@ -58,6 +58,13 @@ abstract final class AppText {
     fontWeight: FontWeight.w400,
   );
 
+  /// [caption] in bold: the action of a section header.
+  static const captionBold = TextStyle(
+    fontFamily: _family,
+    fontSize: 12,
+    fontWeight: FontWeight.w700,
+  );
+
   static const overline = TextStyle(
     fontFamily: _family,
     fontSize: 12,
@@ -113,6 +120,7 @@ abstract final class AppText {
     label,
     body,
     caption,
+    captionBold,
     overline,
     micro,
     statLabel,

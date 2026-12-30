@@ -513,7 +513,7 @@ class AppLocalizationsIt extends AppLocalizations {
         intl.NumberFormat.decimalPattern(localeName);
     final String levelString = levelNumberFormat.format(level);
 
-    return '$date · Lvl $levelString';
+    return '$date · Liv. $levelString';
   }
 
   @override
@@ -605,7 +605,7 @@ class AppLocalizationsIt extends AppLocalizations {
         intl.NumberFormat.decimalPattern(localeName);
     final String countString = countNumberFormat.format(count);
 
-    return '$countString lvl';
+    return 'Liv. $countString';
   }
 
   @override
@@ -753,9 +753,6 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get settingsRemindersLabel => 'Notifiche promemoria';
-
-  @override
-  String get settingsRemindersValue => '08:00, 20:00';
 
   @override
   String get creditsTitle => 'Crediti';
@@ -997,6 +994,18 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get reminderTurnOff => 'Disattiva i promemoria';
+
+  @override
+  String get settingsLanguageLabel => 'Lingua';
+
+  @override
+  String get languageDevice => 'Dispositivo';
+
+  @override
+  String get languageItalian => 'Italiano';
+
+  @override
+  String get languageEnglish => 'English';
 
   @override
   String get errorToastTitle => 'Non è andata';
