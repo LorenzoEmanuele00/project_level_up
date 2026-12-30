@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:levelup/data/sanitized_error.dart';
 import 'package:levelup/state/game_providers.dart';
+import 'package:levelup/state/language_providers.dart';
 import 'package:levelup/state/today_providers.dart';
 
 /// Builds the provider container and prepares the data the app needs before
@@ -20,6 +21,7 @@ Future<ProviderContainer> createAppContainer({
   final container = ProviderContainer(overrides: overrides);
   try {
     await _loadHero(container);
+    await _loadLanguage(container);
     await _refreshStreaks(container);
   } catch (_) {
     container.dispose();
@@ -37,6 +39,16 @@ Future<void> _loadHero(ProviderContainer container) async {
   final subscription = container.listen(heroProvider, (_, _) {});
   try {
     await container.read(heroProvider.future);
+  } finally {
+    subscription.close();
+  }
+}
+
+/// Waits for the saved language, as [_loadHero] does for the hero.
+Future<void> _loadLanguage(ProviderContainer container) async {
+  final subscription = container.listen(languageProvider, (_, _) {});
+  try {
+    await container.read(languageProvider.future);
   } finally {
     subscription.close();
   }

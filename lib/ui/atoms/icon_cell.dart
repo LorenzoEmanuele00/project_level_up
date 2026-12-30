@@ -1,8 +1,8 @@
-import 'package:material_ui/material_ui.dart';
 import 'package:levelup/theme/theme.dart';
 import 'package:levelup/theme/tokens.dart';
 import 'package:levelup/ui/atoms/app_icon.dart';
 import 'package:levelup/ui/motion/pressable.dart';
+import 'package:material_ui/material_ui.dart';
 
 const _side = 48.0;
 const _padding = 11.0;

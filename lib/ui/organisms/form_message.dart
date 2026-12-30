@@ -1,9 +1,9 @@
-import 'package:material_ui/material_ui.dart';
 import 'package:levelup/theme/text.dart';
 import 'package:levelup/theme/theme.dart';
 import 'package:levelup/theme/tokens.dart';
 import 'package:levelup/ui/atoms/app_button.dart';
 import 'package:levelup/ui/l10n/l10n.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Full-screen message of a form that cannot open (the thing to edit does not
 /// exist or did not load), with a button that calls [onClose].

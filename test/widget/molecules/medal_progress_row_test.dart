@@ -54,7 +54,7 @@ void main() {
 
     expect(find.byType(MedalBadge), findsOneWidget);
     expect(find.text('Oro'), findsOneWidget);
-    expect(find.text('31 lvl'), findsOneWidget);
+    expect(find.text('Liv. 31'), findsOneWidget);
     expect(find.text('Traguardo massimo raggiunto'), findsOneWidget);
     final bar = tester.widget<ProgressBar>(find.byType(ProgressBar));
     expect(bar.value, 1);

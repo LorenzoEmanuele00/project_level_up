@@ -1,6 +1,5 @@
 import 'dart:async';
 
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -21,6 +20,7 @@ import 'package:levelup/ui/molecules/redeemed_row.dart';
 import 'package:levelup/ui/molecules/reward_card.dart';
 import 'package:levelup/ui/organisms/sheet_header.dart';
 import 'package:levelup/ui/overlays/insufficient_toast.dart';
+import 'package:material_ui/material_ui.dart';
 
 enum _ShopTab { available, unlocked }
 

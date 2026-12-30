@@ -99,8 +99,8 @@ void main() {
     await db.into(db.completions).insert(_completion('c1', 'h1'));
   }
 
-  test('is at schema version 2', () {
-    expect(db.schemaVersion, 2);
+  test('is at schema version 3', () {
+    expect(db.schemaVersion, 3);
   });
 
   test('keeps a single row of reminder settings', () async {

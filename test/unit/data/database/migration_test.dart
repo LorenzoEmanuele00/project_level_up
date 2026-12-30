@@ -71,8 +71,8 @@ void main() {
 
   setUpAll(() => verifier = SchemaVerifier(GeneratedHelper()));
 
-  test('the schema declared in code matches the exported v2 schema', () async {
-    final exported = await verifier.schemaAt(2);
+  test('the schema declared in code matches the exported v3 schema', () async {
+    final exported = await verifier.schemaAt(3);
     addTearDown(exported.rawDatabase.close);
     final db = AppDatabase(NativeDatabase.memory());
     addTearDown(db.close);
@@ -114,12 +114,29 @@ void main() {
     final db = AppDatabase(schema.newConnection());
     addTearDown(db.close);
 
-    await verifier.migrateAndValidate(db, 2);
+    await verifier.migrateAndValidate(db, 3);
 
     final hero = await db.select(db.heroes).getSingle();
     expect((hero.id, hero.level, hero.exp), ('h', 3, 40));
     expect(await db.select(db.habits).get(), hasLength(1));
     expect(await db.select(db.completions).get(), hasLength(1));
     expect(await db.select(db.reminderSettingsTable).get(), isEmpty);
+  });
+
+  test('v2 to v3 adds the app settings and keeps the rows', () async {
+    final schema = await verifier.schemaAt(2);
+    addTearDown(schema.rawDatabase.close);
+    schema.rawDatabase.execute(
+      'INSERT INTO reminder_settings (id, enabled, updated_at) '
+      'VALUES (1, 1, 2)',
+    );
+    final db = AppDatabase(schema.newConnection());
+    addTearDown(db.close);
+
+    await verifier.migrateAndValidate(db, 3);
+
+    final reminders = await db.select(db.reminderSettingsTable).getSingle();
+    expect(reminders.enabled, isTrue);
+    expect(await db.select(db.appSettingsTable).get(), isEmpty);
   });
 }

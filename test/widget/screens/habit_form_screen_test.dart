@@ -1,6 +1,5 @@
 import 'dart:async';
 
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
@@ -11,6 +10,7 @@ import 'package:levelup/domain/models.dart';
 import 'package:levelup/state/habit_form.dart';
 import 'package:levelup/ui/screens/habit_form_screen.dart';
 import 'package:levelup/ui/screens/home_screen.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../helpers/app_fixture.dart';
 

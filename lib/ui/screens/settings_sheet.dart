@@ -5,6 +5,7 @@ import 'package:levelup/ui/l10n/l10n.dart';
 import 'package:levelup/ui/molecules/section_header.dart';
 import 'package:levelup/ui/molecules/settings_card.dart';
 import 'package:levelup/ui/molecules/settings_row.dart';
+import 'package:levelup/ui/organisms/language_row.dart';
 import 'package:levelup/ui/organisms/reminder_switch_row.dart';
 import 'package:levelup/ui/organisms/sheet_header.dart';
 import 'package:levelup/ui/organisms/theme_switch_row.dart';
@@ -67,6 +68,7 @@ class _SettingsRows extends StatelessWidget {
       child: Column(
         children: [
           const ThemeSwitchRow(),
+          const LanguageRow(),
           SettingsRow.status(
             label: l10n.settingsSyncLabel,
             status: l10n.settingsSyncOff,

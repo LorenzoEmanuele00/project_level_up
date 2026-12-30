@@ -1,6 +1,5 @@
 import 'dart:async';
 
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:levelup/app/router.dart';
@@ -16,6 +15,7 @@ import 'package:levelup/ui/molecules/empty_state.dart';
 import 'package:levelup/ui/motion/pressable.dart';
 import 'package:levelup/ui/organisms/sheet_header.dart';
 import 'package:levelup/ui/screens/habit_detail_sheet.dart';
+import 'package:material_ui/material_ui.dart';
 
 const _rowIconSize = 44.0;
 const _archivedOpacity = .6;

@@ -1,11 +1,12 @@
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:levelup/domain/enums.dart';
 import 'package:levelup/theme/colors.dart';
 import 'package:levelup/theme/tokens.dart';
+import 'package:levelup/ui/atoms/app_icon.dart';
 import 'package:levelup/ui/atoms/habit_check.dart';
 import 'package:levelup/ui/motion/pressable.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../helpers/widget_host.dart';
 
@@ -123,7 +124,6 @@ void main() {
           hasEnabledState: true,
           isEnabled: false,
           hasCheckedState: true,
-          isImage: true,
           isChecked: true,
         ),
       );
@@ -151,7 +151,6 @@ void main() {
           hasEnabledState: true,
           isEnabled: true,
           hasCheckedState: true,
-          isImage: true,
           hasTapAction: true,
         ),
       );
@@ -235,5 +234,29 @@ void main() {
       expect(find.byType(Pressable), findsOneWidget);
       handle.dispose();
     });
+  });
+
+  testWidgets('its tick is not announced as an image', (tester) async {
+    await tester.pumpWidget(
+      widgetHost(
+        HabitCheck(
+          hue: HabitHue.teal,
+          done: false,
+          onTap: () {},
+          semanticLabel: 'Completa',
+        ),
+      ),
+    );
+
+    expect(
+      find.ancestor(
+        of: find.byType(AppIcon),
+        matching: find.descendant(
+          of: find.byType(HabitCheck),
+          matching: find.byType(ExcludeSemantics),
+        ),
+      ),
+      findsOneWidget,
+    );
   });
 }

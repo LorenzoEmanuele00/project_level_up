@@ -1,4 +1,3 @@
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:levelup/domain/enums.dart';
@@ -9,6 +8,7 @@ import 'package:levelup/ui/atoms/habit_check.dart';
 import 'package:levelup/ui/atoms/icon_tile.dart';
 import 'package:levelup/ui/molecules/habit_tile.dart';
 import 'package:levelup/ui/motion/pressable.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../helpers/widget_host.dart';
 

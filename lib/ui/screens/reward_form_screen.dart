@@ -1,4 +1,3 @@
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:levelup/domain/enums.dart';
 import 'package:levelup/domain/game_config.dart';
@@ -17,6 +16,7 @@ import 'package:levelup/ui/molecules/tier_option.dart';
 import 'package:levelup/ui/organisms/confirm_dialog.dart';
 import 'package:levelup/ui/organisms/form_header.dart';
 import 'package:levelup/ui/organisms/form_message.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Form that creates a reward ([rewardId] null) or edits the reward
 /// [rewardId]: name, optional note and rarity, with the level ups the rarity
@@ -245,6 +245,7 @@ class _Fields extends StatelessWidget {
           controller: nameController,
           maxLength: maxRewardNameLength,
           onChanged: form.setName,
+          enabled: !state.saving,
         ),
         const SizedBox(height: Spacing.x2),
         FormTextField(
@@ -253,6 +254,7 @@ class _Fields extends StatelessWidget {
           controller: noteController,
           maxLength: maxRewardNoteLength,
           onChanged: form.setNote,
+          enabled: !state.saving,
         ),
         const SizedBox(height: Spacing.x2),
         FormSection(
