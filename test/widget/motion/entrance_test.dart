@@ -203,11 +203,16 @@ void main() {
       expect(_offsetY(tester), 0);
     });
 
-    testWidgets('keeps showing the child', (tester) async {
+    testWidgets('keeps the same child element while it animates', (
+      tester,
+    ) async {
       await tester.pumpWidget(_entrance());
+      final before = tester.element(find.byKey(const Key('content')));
 
-      expect(find.byKey(const Key('content')), findsOneWidget);
-      await tester.pump(const Duration(milliseconds: 600));
+      await tester.pump(const Duration(milliseconds: 300));
+
+      expect(tester.element(find.byKey(const Key('content'))), same(before));
+      await tester.pumpAndSettle();
     });
   });
 }

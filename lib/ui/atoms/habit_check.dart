@@ -53,10 +53,12 @@ class HabitCheck extends StatelessWidget {
             child: SizedBox.square(
               dimension: _diameter,
               child: Center(
-                child: AppIcon(
-                  _tickIcon,
-                  size: _tickSize,
-                  color: done ? colors.onAccent : ink,
+                child: ExcludeSemantics(
+                  child: AppIcon(
+                    _tickIcon,
+                    size: _tickSize,
+                    color: done ? colors.onAccent : ink,
+                  ),
                 ),
               ),
             ),

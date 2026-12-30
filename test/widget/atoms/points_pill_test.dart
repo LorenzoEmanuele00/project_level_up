@@ -133,4 +133,26 @@ void main() {
       expect(scale.scale, 1);
     });
   });
+
+  testWidgets('formats a locale with script and country', (tester) async {
+    await tester.pumpWidget(
+      widgetHost(
+        Builder(
+          builder: (context) => Localizations.override(
+            context: context,
+            locale: const Locale.fromSubtags(
+              languageCode: 'it',
+              scriptCode: 'Latn',
+              countryCode: 'IT',
+            ),
+            child: const PointsPill(value: 12500),
+          ),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(tester.takeException(), isNull);
+    expect(find.text('12.500'), findsOneWidget);
+  });
 }
