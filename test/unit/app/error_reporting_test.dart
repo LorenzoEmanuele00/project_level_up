@@ -57,16 +57,23 @@ void main() {
     expect(details.stack, stack);
   });
 
-  test('a report that is already sanitized is printed as it is', () {
+  test('a sanitized exception does not make the rest of a report safe', () {
     final printed = _install(sanitize: true);
-    final report = FlutterErrorDetails(
-      exception: sanitizedError(StateError(_secret)),
-      context: ErrorDescription('while doing something'),
+    final exception = sanitizedError(StateError(_secret));
+
+    FlutterError.reportError(
+      FlutterErrorDetails(
+        exception: exception,
+        library: 'app bootstrap',
+        context: ErrorDescription('while saving $_secret'),
+        informationCollector: () => [ErrorDescription(_secret)],
+      ),
     );
 
-    FlutterError.reportError(report);
-
-    expect(printed.single, same(report));
+    final details = printed.single;
+    expect(_everyPart(details), isNot(contains(_secret)));
+    expect(details.exception, same(exception));
+    expect(details.library, 'app bootstrap');
   });
 
   test('an uncaught error is reported without its data and handled', () {

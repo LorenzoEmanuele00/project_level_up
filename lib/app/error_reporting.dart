@@ -20,7 +20,6 @@ void installErrorReporting({bool sanitize = !kDebugMode}) {
         exception: sanitizedError(error),
         stack: stackTrace,
         library: 'platform dispatcher',
-        context: ErrorDescription('while running an uncaught task'),
       ),
     );
     // Handled: otherwise the engine prints the raw error.
@@ -28,15 +27,14 @@ void installErrorReporting({bool sanitize = !kDebugMode}) {
   };
 }
 
-/// [details] without its data. Our own reports are sanitized where they are
-/// made; of the others the context and the collected information are dropped,
-/// because they can describe widgets and their content.
-FlutterErrorDetails _withoutData(FlutterErrorDetails details) {
-  if (details.exception is SanitizedError) return details;
-  return FlutterErrorDetails(
-    exception: sanitizedError(details.exception),
-    stack: details.stack,
-    library: 'flutter framework',
-    silent: details.silent,
-  );
-}
+/// [details] without its data, whoever made the report: of it only the type
+/// of the error, the stack and the library are kept. The context and the
+/// collected information can describe widgets and their content, even when the
+/// exception is already sanitized.
+FlutterErrorDetails _withoutData(FlutterErrorDetails details) =>
+    FlutterErrorDetails(
+      exception: sanitizedError(details.exception),
+      stack: details.stack,
+      library: details.library,
+      silent: details.silent,
+    );
