@@ -72,7 +72,8 @@ void main() {
               'context',
               r"ErrorDescription\(\s*'[^']*'\s*,?\s*\)",
             ) &&
-            only(report, 'library', r"'[^'$]*'\s*(,|$)"),
+            // Or the one of the report being rebuilt without its data.
+            only(report, 'library', r"('[^'$]*'|details\.library)\s*(,|$)"),
       ),
       isEmpty,
     );
