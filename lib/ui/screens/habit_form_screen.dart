@@ -26,25 +26,41 @@ import 'package:levelup/ui/organisms/form_message.dart';
 ///
 /// An unknown id, or a habit that does not load, shows a message with a
 /// button to close instead of the form.
-class HabitFormScreen extends ConsumerWidget {
+class HabitFormScreen extends ConsumerStatefulWidget {
   const HabitFormScreen({required this.onClose, this.habitId, super.key});
 
   final String? habitId;
   final VoidCallback onClose;
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final id = habitId;
-    if (id == null) return _FormBody(onClose: onClose);
+  ConsumerState<HabitFormScreen> createState() => _HabitFormScreenState();
+}
+
+class _HabitFormScreenState extends ConsumerState<HabitFormScreen> {
+  /// Set once the habit loaded: from then on the form stays up, and what was
+  /// typed in it, even while the habit reloads. A habit that is gone makes
+  /// saving fail, which is told to the user.
+  bool _opened = false;
+
+  @override
+  Widget build(BuildContext context) {
+    final id = widget.habitId;
+    final onClose = widget.onClose;
+    if (id == null || _opened) return _FormBody(habitId: id, onClose: onClose);
     final l10n = context.l10n;
     return ref
         .watch(habitProvider(id))
         .when(
-          // A habit that reloads keeps the form, and what was typed in it.
-          skipLoadingOnReload: true,
-          data: (habit) => habit == null
-              ? FormMessage(text: l10n.habitFormNotFound, onClose: onClose)
-              : _FormBody(habitId: id, onClose: onClose),
+          data: (habit) {
+            if (habit == null) {
+              return FormMessage(
+                text: l10n.habitFormNotFound,
+                onClose: onClose,
+              );
+            }
+            _opened = true;
+            return _FormBody(habitId: id, onClose: onClose);
+          },
           error: (_, _) =>
               FormMessage(text: l10n.habitFormLoadError, onClose: onClose),
           loading: () => Scaffold(backgroundColor: context.colors.bg),
