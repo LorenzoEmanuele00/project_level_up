@@ -49,6 +49,10 @@ class Avatar extends StatelessWidget {
   }) : assert(
          size == AvatarSize.small || (expProgress == null && onTap == null),
          'the large avatar has no ring and no tap',
+       ),
+       assert(
+         onTap == null || semanticLabel != null,
+         'a tappable avatar needs a name for screen readers',
        );
 
   final AvatarSize size;

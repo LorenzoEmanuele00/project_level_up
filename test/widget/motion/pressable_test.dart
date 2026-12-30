@@ -26,6 +26,22 @@ Future<TestGesture> _press(WidgetTester tester) async {
 
 void main() {
   group('Pressable', () {
+    testWidgets('a press interrupted by losing onTap does not stick', (
+      tester,
+    ) async {
+      Widget build(VoidCallback? onTap) =>
+          widgetHost(Pressable(onTap: onTap, child: _box));
+      await tester.pumpWidget(build(() {}));
+      final gesture = await _press(tester);
+
+      await tester.pumpWidget(build(null));
+      await tester.pumpWidget(build(() {}));
+
+      expect(_scale(tester), 1);
+      await gesture.cancel();
+      await tester.pumpAndSettle();
+    });
+
     testWidgets('tap calls onTap', (tester) async {
       var taps = 0;
       await tester.pumpWidget(
