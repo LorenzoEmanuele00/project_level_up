@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:levelup/domain/enums.dart';
 import 'package:levelup/domain/game_config.dart';
+import 'package:levelup/domain/medals.dart';
 import 'package:levelup/domain/models.dart';
 import 'package:levelup/state/game_providers.dart';
 import 'package:levelup/state/medal_providers.dart';
@@ -14,13 +15,14 @@ import 'package:levelup/theme/tokens.dart';
 import 'package:levelup/ui/atoms/accent_swatch.dart';
 import 'package:levelup/ui/atoms/progress_bar.dart';
 import 'package:levelup/ui/atoms/progress_ring.dart';
-import 'package:levelup/ui/l10n/hero_labels.dart';
 import 'package:levelup/ui/l10n/accent_labels.dart';
+import 'package:levelup/ui/l10n/hero_labels.dart';
 import 'package:levelup/ui/l10n/l10n.dart';
 import 'package:levelup/ui/molecules/medal_progress_row.dart';
 import 'package:levelup/ui/molecules/section_header.dart';
 import 'package:levelup/ui/molecules/settings_card.dart';
 import 'package:levelup/ui/molecules/stat_card.dart';
+import 'package:levelup/ui/molecules/swatch_row.dart';
 import 'package:levelup/ui/molecules/two_column_grid.dart';
 import 'package:levelup/ui/organisms/sheet_header.dart';
 import 'package:levelup/ui/organisms/theme_switch_row.dart';
@@ -167,10 +169,7 @@ class _StatGrid extends ConsumerWidget {
     final metrics = ref.watch(medalMetricsProvider).value;
     final habits = ref.watch(activeHabitsProvider).value ?? const [];
     final medals = ref.watch(medalProgressProvider).value ?? const [];
-    final earned = medals.fold(
-      0,
-      (sum, m) => sum + (m.earned == null ? 0 : m.earned!.index + 1),
-    );
+    final earned = medalsEarned(medals);
     final cards = [
       StatCard(
         kind: StatKind.peach,
@@ -213,21 +212,18 @@ class _AccentPicker extends ConsumerWidget {
       children: [
         SectionHeader(title: l10n.profileAccentTitle),
         const SizedBox(height: Spacing.md),
-        Row(
+        SwatchRow(
+          gap: _swatchGap,
           children: [
-            for (final (index, accent) in AccentKey.values.indexed) ...[
-              if (index > 0) const SizedBox(width: _swatchGap),
-              Expanded(
-                child: AccentSwatch(
-                  accent: accent,
-                  label: accent.label(l10n),
-                  selected: accent == current,
-                  onTap: () => unawaited(
-                    ref.read(themeSettingsProvider.notifier).setAccent(accent),
-                  ),
+            for (final accent in AccentKey.values)
+              AccentSwatch(
+                accent: accent,
+                label: accent.label(l10n),
+                selected: accent == current,
+                onTap: () => unawaited(
+                  ref.read(themeSettingsProvider.notifier).setAccent(accent),
                 ),
               ),
-            ],
           ],
         ),
       ],

@@ -1,7 +1,7 @@
-import 'package:material_ui/material_ui.dart';
 import 'package:levelup/theme/text.dart';
 import 'package:levelup/theme/theme.dart';
 import 'package:levelup/theme/tokens.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// A group of controls of a form: the [label] above, then the [child].
 class FormSection extends StatelessWidget {

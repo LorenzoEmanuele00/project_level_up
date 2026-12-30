@@ -12,6 +12,7 @@ import 'package:levelup/ui/atoms/segmented_control.dart';
 import 'package:levelup/ui/l10n/accent_labels.dart';
 import 'package:levelup/ui/l10n/l10n.dart';
 import 'package:levelup/ui/molecules/form_section.dart';
+import 'package:levelup/ui/molecules/swatch_row.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Step 2: what the avatar shows and the colour of the character.
@@ -96,21 +97,18 @@ class _AccentPicker extends ConsumerWidget {
     final l10n = context.l10n;
     return FormSection(
       label: l10n.habitFormColorLabel,
-      child: Row(
+      child: SwatchRow(
+        gap: Spacing.md,
         children: [
-          for (final (index, accent) in AccentKey.values.indexed) ...[
-            if (index > 0) const SizedBox(width: Spacing.md),
-            Expanded(
-              child: AccentSwatch(
-                accent: accent,
-                label: accent.label(l10n),
-                selected: accent == current,
-                onTap: () => ref
-                    .read(registerControllerProvider.notifier)
-                    .chooseAccent(accent),
-              ),
+          for (final accent in AccentKey.values)
+            AccentSwatch(
+              accent: accent,
+              label: accent.label(l10n),
+              selected: accent == current,
+              onTap: () => ref
+                  .read(registerControllerProvider.notifier)
+                  .chooseAccent(accent),
             ),
-          ],
         ],
       ),
     );

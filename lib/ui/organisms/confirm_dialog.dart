@@ -1,8 +1,8 @@
-import 'package:material_ui/material_ui.dart';
 import 'package:levelup/theme/text.dart';
 import 'package:levelup/theme/theme.dart';
 import 'package:levelup/theme/tokens.dart';
 import 'package:levelup/ui/atoms/app_button.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Asks the user to confirm a destructive choice (discard the changes, delete
 /// something). Resolves to true when they confirm; false when they keep

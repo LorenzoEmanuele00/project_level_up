@@ -1,8 +1,8 @@
-import 'package:material_ui/material_ui.dart';
 import 'package:levelup/theme/text.dart';
 import 'package:levelup/theme/theme.dart';
 import 'package:levelup/theme/tokens.dart';
 import 'package:levelup/ui/atoms/app_icon.dart';
+import 'package:material_ui/material_ui.dart';
 
 const _iconSize = 18.0;
 const _verticalPadding = 14.0;
@@ -33,6 +33,8 @@ class InfoNote extends StatelessWidget {
           vertical: _verticalPadding,
         ),
         child: Row(
+          // Next to the first line when the text takes several.
+          crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             ExcludeSemantics(
               child: AppIcon(icon, size: _iconSize, color: colors.gold),

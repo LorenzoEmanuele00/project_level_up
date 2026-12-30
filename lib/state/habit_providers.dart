@@ -4,6 +4,7 @@ import 'package:levelup/data/game_repository.dart';
 import 'package:levelup/data/sanitized_error.dart';
 import 'package:levelup/domain/models.dart';
 import 'package:levelup/domain/schedule.dart';
+import 'package:levelup/state/error_notice.dart';
 import 'package:levelup/state/game_providers.dart';
 import 'package:levelup/state/today_providers.dart';
 
@@ -34,7 +35,8 @@ final habitDoneTodayProvider = Provider.family<bool?, String>((ref, id) {
 });
 
 /// Archives and restores habits. A failure is reported to [FlutterError] and
-/// not thrown, so a button handler never leaves an unhandled error behind.
+/// not thrown, so a button handler never leaves an unhandled error behind; the
+/// user is told with a toast.
 class HabitActions {
   const HabitActions(this._ref);
 
@@ -44,6 +46,7 @@ class HabitActions {
   Future<bool> archive(String habitId) => _run(
     habitId,
     'archiving',
+    ErrorNotice.archive,
     (repo, now) => repo.archiveHabit(habitId, now),
   );
 
@@ -51,12 +54,14 @@ class HabitActions {
   Future<bool> restore(String habitId) => _run(
     habitId,
     'restoring',
+    ErrorNotice.restore,
     (repo, now) => repo.unarchiveHabit(habitId, now),
   );
 
   Future<bool> _run(
     String habitId,
     String what,
+    ErrorNotice notice,
     Future<void> Function(GameRepository repo, DateTime now) action,
   ) async {
     try {
@@ -74,6 +79,7 @@ class HabitActions {
           context: ErrorDescription('while $what a habit'),
         ),
       );
+      _ref.read(errorNoticeProvider.notifier).show(notice);
       return false;
     }
   }

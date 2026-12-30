@@ -1,10 +1,10 @@
 import 'package:levelup/app/localization_delegates.dart';
+import 'package:levelup/domain/enums.dart';
 import 'package:levelup/l10n/app_localizations.dart';
 import 'package:levelup/theme/theme.dart';
 import 'package:levelup/theme/tokens.dart';
 import 'package:levelup/ui/atoms/app_button.dart';
 import 'package:levelup/ui/molecules/empty_state.dart';
-import 'package:levelup/domain/enums.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Shown instead of the app when it cannot start. The saved theme and accent

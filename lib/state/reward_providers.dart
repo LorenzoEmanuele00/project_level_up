@@ -4,6 +4,7 @@ import 'package:levelup/data/game_repository.dart';
 import 'package:levelup/data/sanitized_error.dart';
 import 'package:levelup/domain/models.dart';
 import 'package:levelup/domain/results.dart';
+import 'package:levelup/state/error_notice.dart';
 import 'package:levelup/state/game_providers.dart';
 
 /// The rewards not redeemed yet, by ascending cost.
@@ -63,6 +64,7 @@ class RewardRedeemController extends Notifier<Redeemed?> {
           context: ErrorDescription('while redeeming a reward'),
         ),
       );
+      ref.read(errorNoticeProvider.notifier).show(ErrorNotice.redeem);
       return null;
     } finally {
       _saving = false;

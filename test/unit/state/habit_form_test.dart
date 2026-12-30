@@ -5,6 +5,7 @@ import 'package:levelup/data/in_memory_game_repository.dart';
 import 'package:levelup/domain/enums.dart';
 import 'package:levelup/domain/habit_name.dart';
 import 'package:levelup/domain/models.dart';
+import 'package:levelup/state/error_notice.dart';
 import 'package:levelup/state/game_providers.dart';
 import 'package:levelup/state/habit_form.dart';
 import 'package:levelup/state/habit_providers.dart';
@@ -257,6 +258,10 @@ void main() {
       expect(reported, hasLength(1));
       expect(h.stateOf().saving, isFalse);
       expect(await h.savedHabits(), isEmpty);
+      expect(
+        h.container.read(errorNoticeProvider)?.notice,
+        ErrorNotice.habitSave,
+      );
     });
   });
 

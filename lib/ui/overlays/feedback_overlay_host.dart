@@ -4,15 +4,18 @@ import 'package:levelup/app/router.dart';
 import 'package:levelup/domain/game_config.dart';
 import 'package:levelup/domain/results.dart';
 import 'package:levelup/state/completion_controller.dart';
+import 'package:levelup/state/error_notice.dart';
 import 'package:levelup/state/onboarding_controller.dart';
 import 'package:levelup/state/reward_providers.dart';
+import 'package:levelup/ui/overlays/error_toast.dart';
 import 'package:levelup/ui/overlays/exp_overlay.dart';
 import 'package:levelup/ui/overlays/level_up_overlay.dart';
 import 'package:levelup/ui/overlays/onboarding_overlay.dart';
 import 'package:levelup/ui/overlays/reward_unlocked_overlay.dart';
 
-/// Puts the overlays above the whole app: the onboarding of the first launch
-/// and the celebration of the latest completion or redeemed reward.
+/// Puts the overlays above the whole app: the onboarding of the first launch,
+/// the celebration of the latest completion or redeemed reward, and the toast
+/// of a failed save.
 ///
 /// It goes in `MaterialApp.router(builder:)`, so the overlay covers the
 /// current page and any sheet on top of it. The state lives in
@@ -30,6 +33,7 @@ class FeedbackOverlayHost extends ConsumerWidget {
     final completed = ref.watch(completionControllerProvider);
     final redeemed = ref.watch(rewardRedeemControllerProvider);
     final onboarding = ref.watch(onboardingControllerProvider);
+    final failure = ref.watch(errorNoticeProvider);
     return Stack(
       fit: StackFit.expand,
       children: [
@@ -64,6 +68,12 @@ class FeedbackOverlayHost extends ConsumerWidget {
                     ref.read(rewardRedeemControllerProvider.notifier).dismiss(),
               ),
             ),
+          ),
+        if (failure != null)
+          ErrorToast(
+            key: ObjectKey(failure),
+            notice: failure.notice,
+            onClose: ref.read(errorNoticeProvider.notifier).dismiss,
           ),
       ],
     );

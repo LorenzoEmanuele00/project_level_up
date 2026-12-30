@@ -51,8 +51,9 @@ void main() {
     expect(MedalTrack.streak.valueLabel(it, 12), '12 giorni');
     expect(MedalTrack.streak.valueLabel(it, 1), '1 giorno');
     expect(MedalTrack.total.valueLabel(it, 30), '30 totali');
-    expect(MedalTrack.level.valueLabel(it, 31), '31 lvl');
+    expect(MedalTrack.level.valueLabel(it, 31), 'Liv. 31');
     expect(MedalTrack.reward.valueLabel(it, 1), '1 riscattata');
+    expect(MedalTrack.level.valueLabel(en, 31), 'Lvl 31');
     expect(MedalTrack.reward.valueLabel(en, 5), '5 redeemed');
   });
 

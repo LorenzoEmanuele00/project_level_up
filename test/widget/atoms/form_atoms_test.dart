@@ -1,4 +1,3 @@
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:levelup/domain/enums.dart';
 import 'package:levelup/theme/colors.dart';
@@ -8,6 +7,7 @@ import 'package:levelup/ui/atoms/form_text_field.dart';
 import 'package:levelup/ui/atoms/hue_swatch.dart';
 import 'package:levelup/ui/atoms/icon_cell.dart';
 import 'package:levelup/ui/atoms/option_chip.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../helpers/widget_host.dart';
 
@@ -221,6 +221,28 @@ void main() {
   });
 
   group('FormTextField', () {
+    testWidgets('disabled, it cannot be typed in, not even by a keyboard', (
+      tester,
+    ) async {
+      final controller = TextEditingController();
+      addTearDown(controller.dispose);
+      await tester.pumpWidget(
+        widgetHost(
+          FormTextField(
+            label: 'NOME',
+            controller: controller,
+            maxLength: 24,
+            enabled: false,
+          ),
+        ),
+      );
+
+      expect(
+        tester.widget<EditableText>(find.byType(EditableText)).readOnly,
+        isTrue,
+      );
+    });
+
     Widget field(TextEditingController controller, {int maxLength = 40}) =>
         widgetHost(
           SizedBox(
