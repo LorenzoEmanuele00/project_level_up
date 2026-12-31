@@ -58,14 +58,11 @@ class AvatarPicker extends StatelessWidget {
             spacing: Spacing.sm,
             runSpacing: Spacing.sm,
             children: [
-              for (final (index, key) in AppIcons.picker.indexed)
+              for (final key in AppIcons.picker)
                 IconCell(
                   icon: key,
                   selected: icon == key,
-                  semanticLabel: l10n.habitFormIconOption(
-                    index + 1,
-                    AppIcons.picker.length,
-                  ),
+                  semanticLabel: l10n.iconName(key),
                   onTap: () => onIconChanged(key),
                 ),
             ],

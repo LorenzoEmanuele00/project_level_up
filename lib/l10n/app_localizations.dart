@@ -554,12 +554,6 @@ abstract class AppLocalizations {
   /// **'FREQUENZA'**
   String get habitFormFrequencyLabel;
 
-  /// Etichetta di accessibilità di una cella del selettore icone: la sua posizione nell'elenco.
-  ///
-  /// In it, this message translates to:
-  /// **'Icona {position} di {total}'**
-  String habitFormIconOption(int position, int total);
-
   /// EXP guadagnata con una difficoltà, mostrata sull'opzione (es. "+20").
   ///
   /// In it, this message translates to:

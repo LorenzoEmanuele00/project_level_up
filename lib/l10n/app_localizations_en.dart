@@ -303,11 +303,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get habitFormFrequencyLabel => 'FREQUENCY';
 
   @override
-  String habitFormIconOption(int position, int total) {
-    return 'Icon $position of $total';
-  }
-
-  @override
   String habitFormExpValue(int exp) {
     final intl.NumberFormat expNumberFormat = intl.NumberFormat.decimalPattern(
       localeName,
