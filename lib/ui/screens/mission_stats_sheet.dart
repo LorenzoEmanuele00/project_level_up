@@ -19,7 +19,6 @@ import 'package:levelup/ui/organisms/weekly_bar_chart.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Above this text scale the metrics take one column.
-const _maxTwoColumnScale = 1.3;
 const _ringSize = 132.0;
 const _sectionGap = Spacing.x2;
 const _ringTextPadding = EdgeInsets.all(Spacing.lg);
@@ -163,7 +162,7 @@ class _MetricGrid extends StatelessWidget {
       ),
     ];
     // With large text half a screen is too narrow: words would break apart.
-    if (MediaQuery.textScalerOf(context).scale(1) > _maxTwoColumnScale) {
+    if (MediaQuery.textScalerOf(context).scale(1) > AppSizes.largeTextScale) {
       return Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         spacing: Spacing.gridGap,

@@ -199,9 +199,7 @@ void main() {
     expect(find.byType(IconCell), findsNWidgets(AppIcons.picker.length));
     expect((preview().mode, preview().icon), (AvatarMode.icon, 'target'));
 
-    await tester.tap(
-      find.bySemanticsLabel('Icona 1 di ${AppIcons.picker.length}'),
-    );
+    await tester.tap(find.bySemanticsLabel('Palestra'));
     await tester.pumpAndSettle();
     expect(preview().icon, 'gym');
 

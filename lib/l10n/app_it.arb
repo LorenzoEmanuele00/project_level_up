@@ -396,18 +396,6 @@
   "@habitFormFrequencyLabel": {
     "description": "Etichetta del selettore della frequenza, in maiuscolo."
   },
-  "habitFormIconOption": "Icona {position} di {total}",
-  "@habitFormIconOption": {
-    "description": "Etichetta di accessibilità di una cella del selettore icone: la sua posizione nell'elenco.",
-    "placeholders": {
-      "position": {
-        "type": "int"
-      },
-      "total": {
-        "type": "int"
-      }
-    }
-  },
   "habitFormExpValue": "+{exp}",
   "@habitFormExpValue": {
     "description": "EXP guadagnata con una difficoltà, mostrata sull'opzione (es. \"+20\").",
