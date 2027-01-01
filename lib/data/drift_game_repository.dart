@@ -330,10 +330,39 @@ class DriftGameRepository implements GameRepository {
   });
 
   @override
-  Future<void> deleteReward(String rewardId) => _db.transaction(() async {
-    await _availableRewardRow(rewardId);
-    await (_db.delete(_db.rewards)..where((r) => r.id.equals(rewardId))).go();
-  });
+  Future<void> deleteReward(String rewardId, DateTime now) => _db.transaction(
+    () async {
+      await _availableRewardRow(rewardId);
+      await (_db.delete(_db.rewards)..where((r) => r.id.equals(rewardId))).go();
+      await _db
+          .into(_db.deletions)
+          .insert(
+            DeletionsCompanion.insert(
+              entity: DeletedEntity.reward,
+              entityId: rewardId,
+              deletedAt: normalizeInstant(now),
+            ),
+          );
+    },
+  );
+
+  @override
+  Future<List<Deletion>> deletions() async {
+    final rows =
+        await (_db.select(_db.deletions)..orderBy([
+              (d) => OrderingTerm.asc(d.deletedAt),
+              (d) => OrderingTerm.asc(d.entityId),
+            ]))
+            .get();
+    return [
+      for (final row in rows)
+        Deletion(
+          entity: row.entity,
+          entityId: row.entityId,
+          deletedAt: row.deletedAt,
+        ),
+    ];
+  }
 
   @override
   Future<Habit> updateHabit({

@@ -7,7 +7,8 @@ import 'package:levelup/data/database/utc_millis_converter.dart';
 import 'package:levelup/domain/enums.dart';
 
 // Every table has a text UUID primary key and an `updated_at` instant that
-// the future cloud sync (PLU-24) will use. There are no tombstones yet.
+// the future cloud sync will use. Rows removed for good leave a trace in
+// `deletions`.
 // Enums are stored by name as text: renaming one needs a migration.
 // Foreign keys are ON DELETE RESTRICT: nothing is deleted behind the back of
 // its children. Numeric CHECKs mirror what the game rules can produce.
@@ -87,6 +88,9 @@ class Redemptions extends Table {
   TextColumn get heroId =>
       text().references(Heroes, #id, onDelete: KeyAction.restrict)();
   TextColumn get rewardName => text()();
+
+  /// Not a foreign key: a sync may bring the receipt before the reward.
+  TextColumn get rewardId => text().nullable()();
   IntColumn get cost => integer().check(cost.isBiggerOrEqualValue(0))();
   IntColumn get levelAt => integer().check(levelAt.isBiggerOrEqualValue(1))();
   IntColumn get at => integer().map(const UtcMillisConverter())();
@@ -95,6 +99,17 @@ class Redemptions extends Table {
 
   @override
   Set<Column> get primaryKey => {id};
+}
+
+/// What was removed for good, for the sync to remove elsewhere too.
+@DataClassName('DeletionRow')
+class Deletions extends Table {
+  TextColumn get entity => textEnum<DeletedEntity>()();
+  TextColumn get entityId => text()();
+  IntColumn get deletedAt => integer().map(const UtcMillisConverter())();
+
+  @override
+  Set<Column> get primaryKey => {entity, entityId};
 }
 
 /// The full history of completions. The calendar day is never stored: it is

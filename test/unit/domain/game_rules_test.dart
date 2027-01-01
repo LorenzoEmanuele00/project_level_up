@@ -766,6 +766,7 @@ void main() {
           cost: 10,
           levelAt: 7,
           at: at,
+          rewardId: 'r1',
         ),
       );
     });

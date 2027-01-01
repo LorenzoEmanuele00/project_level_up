@@ -115,6 +115,7 @@ Redemption redemptionFromRow(RedemptionRow row) => Redemption(
   cost: row.cost,
   levelAt: row.levelAt,
   at: row.at,
+  rewardId: row.rewardId,
 );
 
 RedemptionsCompanion redemptionToCompanion(
@@ -126,6 +127,7 @@ RedemptionsCompanion redemptionToCompanion(
   id: redemption.id,
   heroId: heroId,
   rewardName: redemption.rewardName,
+  rewardId: Value(redemption.rewardId),
   cost: redemption.cost,
   levelAt: redemption.levelAt,
   at: normalizeInstant(redemption.at),

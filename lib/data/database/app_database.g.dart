@@ -2102,6 +2102,17 @@ class $RedemptionsTable extends Redemptions
     type: DriftSqlType.string,
     requiredDuringInsert: true,
   );
+  static const VerificationMeta _rewardIdMeta = const VerificationMeta(
+    'rewardId',
+  );
+  @override
+  late final GeneratedColumn<String> rewardId = GeneratedColumn<String>(
+    'reward_id',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
   static const VerificationMeta _costMeta = const VerificationMeta('cost');
   @override
   late final GeneratedColumn<int> cost = GeneratedColumn<int>(
@@ -2156,6 +2167,7 @@ class $RedemptionsTable extends Redemptions
     id,
     heroId,
     rewardName,
+    rewardId,
     cost,
     levelAt,
     at,
@@ -2195,6 +2207,12 @@ class $RedemptionsTable extends Redemptions
     } else if (isInserting) {
       context.missing(_rewardNameMeta);
     }
+    if (data.containsKey('reward_id')) {
+      context.handle(
+        _rewardIdMeta,
+        rewardId.isAcceptableOrUnknown(data['reward_id']!, _rewardIdMeta),
+      );
+    }
     if (data.containsKey('cost')) {
       context.handle(
         _costMeta,
@@ -2232,6 +2250,10 @@ class $RedemptionsTable extends Redemptions
         DriftSqlType.string,
         data['${effectivePrefix}reward_name'],
       )!,
+      rewardId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}reward_id'],
+      ),
       cost: attachedDatabase.typeMapping.read(
         DriftSqlType.int,
         data['${effectivePrefix}cost'],
@@ -2277,6 +2299,9 @@ class RedemptionRow extends DataClass implements Insertable<RedemptionRow> {
   final String id;
   final String heroId;
   final String rewardName;
+
+  /// Not a foreign key: a sync may bring the receipt before the reward.
+  final String? rewardId;
   final int cost;
   final int levelAt;
   final DateTime at;
@@ -2286,6 +2311,7 @@ class RedemptionRow extends DataClass implements Insertable<RedemptionRow> {
     required this.id,
     required this.heroId,
     required this.rewardName,
+    this.rewardId,
     required this.cost,
     required this.levelAt,
     required this.at,
@@ -2298,6 +2324,9 @@ class RedemptionRow extends DataClass implements Insertable<RedemptionRow> {
     map['id'] = Variable<String>(id);
     map['hero_id'] = Variable<String>(heroId);
     map['reward_name'] = Variable<String>(rewardName);
+    if (!nullToAbsent || rewardId != null) {
+      map['reward_id'] = Variable<String>(rewardId);
+    }
     map['cost'] = Variable<int>(cost);
     map['level_at'] = Variable<int>(levelAt);
     {
@@ -2321,6 +2350,9 @@ class RedemptionRow extends DataClass implements Insertable<RedemptionRow> {
       id: Value(id),
       heroId: Value(heroId),
       rewardName: Value(rewardName),
+      rewardId: rewardId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(rewardId),
       cost: Value(cost),
       levelAt: Value(levelAt),
       at: Value(at),
@@ -2338,6 +2370,7 @@ class RedemptionRow extends DataClass implements Insertable<RedemptionRow> {
       id: serializer.fromJson<String>(json['id']),
       heroId: serializer.fromJson<String>(json['heroId']),
       rewardName: serializer.fromJson<String>(json['rewardName']),
+      rewardId: serializer.fromJson<String?>(json['rewardId']),
       cost: serializer.fromJson<int>(json['cost']),
       levelAt: serializer.fromJson<int>(json['levelAt']),
       at: serializer.fromJson<DateTime>(json['at']),
@@ -2352,6 +2385,7 @@ class RedemptionRow extends DataClass implements Insertable<RedemptionRow> {
       'id': serializer.toJson<String>(id),
       'heroId': serializer.toJson<String>(heroId),
       'rewardName': serializer.toJson<String>(rewardName),
+      'rewardId': serializer.toJson<String?>(rewardId),
       'cost': serializer.toJson<int>(cost),
       'levelAt': serializer.toJson<int>(levelAt),
       'at': serializer.toJson<DateTime>(at),
@@ -2364,6 +2398,7 @@ class RedemptionRow extends DataClass implements Insertable<RedemptionRow> {
     String? id,
     String? heroId,
     String? rewardName,
+    Value<String?> rewardId = const Value.absent(),
     int? cost,
     int? levelAt,
     DateTime? at,
@@ -2373,6 +2408,7 @@ class RedemptionRow extends DataClass implements Insertable<RedemptionRow> {
     id: id ?? this.id,
     heroId: heroId ?? this.heroId,
     rewardName: rewardName ?? this.rewardName,
+    rewardId: rewardId.present ? rewardId.value : this.rewardId,
     cost: cost ?? this.cost,
     levelAt: levelAt ?? this.levelAt,
     at: at ?? this.at,
@@ -2386,6 +2422,7 @@ class RedemptionRow extends DataClass implements Insertable<RedemptionRow> {
       rewardName: data.rewardName.present
           ? data.rewardName.value
           : this.rewardName,
+      rewardId: data.rewardId.present ? data.rewardId.value : this.rewardId,
       cost: data.cost.present ? data.cost.value : this.cost,
       levelAt: data.levelAt.present ? data.levelAt.value : this.levelAt,
       at: data.at.present ? data.at.value : this.at,
@@ -2400,6 +2437,7 @@ class RedemptionRow extends DataClass implements Insertable<RedemptionRow> {
           ..write('id: $id, ')
           ..write('heroId: $heroId, ')
           ..write('rewardName: $rewardName, ')
+          ..write('rewardId: $rewardId, ')
           ..write('cost: $cost, ')
           ..write('levelAt: $levelAt, ')
           ..write('at: $at, ')
@@ -2414,6 +2452,7 @@ class RedemptionRow extends DataClass implements Insertable<RedemptionRow> {
     id,
     heroId,
     rewardName,
+    rewardId,
     cost,
     levelAt,
     at,
@@ -2427,6 +2466,7 @@ class RedemptionRow extends DataClass implements Insertable<RedemptionRow> {
           other.id == this.id &&
           other.heroId == this.heroId &&
           other.rewardName == this.rewardName &&
+          other.rewardId == this.rewardId &&
           other.cost == this.cost &&
           other.levelAt == this.levelAt &&
           other.at == this.at &&
@@ -2438,6 +2478,7 @@ class RedemptionsCompanion extends UpdateCompanion<RedemptionRow> {
   final Value<String> id;
   final Value<String> heroId;
   final Value<String> rewardName;
+  final Value<String?> rewardId;
   final Value<int> cost;
   final Value<int> levelAt;
   final Value<DateTime> at;
@@ -2448,6 +2489,7 @@ class RedemptionsCompanion extends UpdateCompanion<RedemptionRow> {
     this.id = const Value.absent(),
     this.heroId = const Value.absent(),
     this.rewardName = const Value.absent(),
+    this.rewardId = const Value.absent(),
     this.cost = const Value.absent(),
     this.levelAt = const Value.absent(),
     this.at = const Value.absent(),
@@ -2459,6 +2501,7 @@ class RedemptionsCompanion extends UpdateCompanion<RedemptionRow> {
     required String id,
     required String heroId,
     required String rewardName,
+    this.rewardId = const Value.absent(),
     required int cost,
     required int levelAt,
     required DateTime at,
@@ -2477,6 +2520,7 @@ class RedemptionsCompanion extends UpdateCompanion<RedemptionRow> {
     Expression<String>? id,
     Expression<String>? heroId,
     Expression<String>? rewardName,
+    Expression<String>? rewardId,
     Expression<int>? cost,
     Expression<int>? levelAt,
     Expression<int>? at,
@@ -2488,6 +2532,7 @@ class RedemptionsCompanion extends UpdateCompanion<RedemptionRow> {
       if (id != null) 'id': id,
       if (heroId != null) 'hero_id': heroId,
       if (rewardName != null) 'reward_name': rewardName,
+      if (rewardId != null) 'reward_id': rewardId,
       if (cost != null) 'cost': cost,
       if (levelAt != null) 'level_at': levelAt,
       if (at != null) 'at': at,
@@ -2501,6 +2546,7 @@ class RedemptionsCompanion extends UpdateCompanion<RedemptionRow> {
     Value<String>? id,
     Value<String>? heroId,
     Value<String>? rewardName,
+    Value<String?>? rewardId,
     Value<int>? cost,
     Value<int>? levelAt,
     Value<DateTime>? at,
@@ -2512,6 +2558,7 @@ class RedemptionsCompanion extends UpdateCompanion<RedemptionRow> {
       id: id ?? this.id,
       heroId: heroId ?? this.heroId,
       rewardName: rewardName ?? this.rewardName,
+      rewardId: rewardId ?? this.rewardId,
       cost: cost ?? this.cost,
       levelAt: levelAt ?? this.levelAt,
       at: at ?? this.at,
@@ -2532,6 +2579,9 @@ class RedemptionsCompanion extends UpdateCompanion<RedemptionRow> {
     }
     if (rewardName.present) {
       map['reward_name'] = Variable<String>(rewardName.value);
+    }
+    if (rewardId.present) {
+      map['reward_id'] = Variable<String>(rewardId.value);
     }
     if (cost.present) {
       map['cost'] = Variable<int>(cost.value);
@@ -2564,6 +2614,7 @@ class RedemptionsCompanion extends UpdateCompanion<RedemptionRow> {
           ..write('id: $id, ')
           ..write('heroId: $heroId, ')
           ..write('rewardName: $rewardName, ')
+          ..write('rewardId: $rewardId, ')
           ..write('cost: $cost, ')
           ..write('levelAt: $levelAt, ')
           ..write('at: $at, ')
@@ -3501,6 +3552,280 @@ class AppSettingsTableCompanion extends UpdateCompanion<AppSettingsRow> {
   }
 }
 
+class $DeletionsTable extends Deletions
+    with TableInfo<$DeletionsTable, DeletionRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $DeletionsTable(this.attachedDatabase, [this._alias]);
+  @override
+  late final GeneratedColumnWithTypeConverter<DeletedEntity, String> entity =
+      GeneratedColumn<String>(
+        'entity',
+        aliasedName,
+        false,
+        type: DriftSqlType.string,
+        requiredDuringInsert: true,
+      ).withConverter<DeletedEntity>($DeletionsTable.$converterentity);
+  static const VerificationMeta _entityIdMeta = const VerificationMeta(
+    'entityId',
+  );
+  @override
+  late final GeneratedColumn<String> entityId = GeneratedColumn<String>(
+    'entity_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  @override
+  late final GeneratedColumnWithTypeConverter<DateTime, int> deletedAt =
+      GeneratedColumn<int>(
+        'deleted_at',
+        aliasedName,
+        false,
+        type: DriftSqlType.int,
+        requiredDuringInsert: true,
+      ).withConverter<DateTime>($DeletionsTable.$converterdeletedAt);
+  @override
+  List<GeneratedColumn> get $columns => [entity, entityId, deletedAt];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'deletions';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<DeletionRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('entity_id')) {
+      context.handle(
+        _entityIdMeta,
+        entityId.isAcceptableOrUnknown(data['entity_id']!, _entityIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_entityIdMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {entity, entityId};
+  @override
+  DeletionRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return DeletionRow(
+      entity: $DeletionsTable.$converterentity.fromSql(
+        attachedDatabase.typeMapping.read(
+          DriftSqlType.string,
+          data['${effectivePrefix}entity'],
+        )!,
+      ),
+      entityId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}entity_id'],
+      )!,
+      deletedAt: $DeletionsTable.$converterdeletedAt.fromSql(
+        attachedDatabase.typeMapping.read(
+          DriftSqlType.int,
+          data['${effectivePrefix}deleted_at'],
+        )!,
+      ),
+    );
+  }
+
+  @override
+  $DeletionsTable createAlias(String alias) {
+    return $DeletionsTable(attachedDatabase, alias);
+  }
+
+  static JsonTypeConverter2<DeletedEntity, String, String> $converterentity =
+      const EnumNameConverter<DeletedEntity>(DeletedEntity.values);
+  static TypeConverter<DateTime, int> $converterdeletedAt =
+      const UtcMillisConverter();
+}
+
+class DeletionRow extends DataClass implements Insertable<DeletionRow> {
+  final DeletedEntity entity;
+  final String entityId;
+  final DateTime deletedAt;
+  const DeletionRow({
+    required this.entity,
+    required this.entityId,
+    required this.deletedAt,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    {
+      map['entity'] = Variable<String>(
+        $DeletionsTable.$converterentity.toSql(entity),
+      );
+    }
+    map['entity_id'] = Variable<String>(entityId);
+    {
+      map['deleted_at'] = Variable<int>(
+        $DeletionsTable.$converterdeletedAt.toSql(deletedAt),
+      );
+    }
+    return map;
+  }
+
+  DeletionsCompanion toCompanion(bool nullToAbsent) {
+    return DeletionsCompanion(
+      entity: Value(entity),
+      entityId: Value(entityId),
+      deletedAt: Value(deletedAt),
+    );
+  }
+
+  factory DeletionRow.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return DeletionRow(
+      entity: $DeletionsTable.$converterentity.fromJson(
+        serializer.fromJson<String>(json['entity']),
+      ),
+      entityId: serializer.fromJson<String>(json['entityId']),
+      deletedAt: serializer.fromJson<DateTime>(json['deletedAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'entity': serializer.toJson<String>(
+        $DeletionsTable.$converterentity.toJson(entity),
+      ),
+      'entityId': serializer.toJson<String>(entityId),
+      'deletedAt': serializer.toJson<DateTime>(deletedAt),
+    };
+  }
+
+  DeletionRow copyWith({
+    DeletedEntity? entity,
+    String? entityId,
+    DateTime? deletedAt,
+  }) => DeletionRow(
+    entity: entity ?? this.entity,
+    entityId: entityId ?? this.entityId,
+    deletedAt: deletedAt ?? this.deletedAt,
+  );
+  DeletionRow copyWithCompanion(DeletionsCompanion data) {
+    return DeletionRow(
+      entity: data.entity.present ? data.entity.value : this.entity,
+      entityId: data.entityId.present ? data.entityId.value : this.entityId,
+      deletedAt: data.deletedAt.present ? data.deletedAt.value : this.deletedAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('DeletionRow(')
+          ..write('entity: $entity, ')
+          ..write('entityId: $entityId, ')
+          ..write('deletedAt: $deletedAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(entity, entityId, deletedAt);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is DeletionRow &&
+          other.entity == this.entity &&
+          other.entityId == this.entityId &&
+          other.deletedAt == this.deletedAt);
+}
+
+class DeletionsCompanion extends UpdateCompanion<DeletionRow> {
+  final Value<DeletedEntity> entity;
+  final Value<String> entityId;
+  final Value<DateTime> deletedAt;
+  final Value<int> rowid;
+  const DeletionsCompanion({
+    this.entity = const Value.absent(),
+    this.entityId = const Value.absent(),
+    this.deletedAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  DeletionsCompanion.insert({
+    required DeletedEntity entity,
+    required String entityId,
+    required DateTime deletedAt,
+    this.rowid = const Value.absent(),
+  }) : entity = Value(entity),
+       entityId = Value(entityId),
+       deletedAt = Value(deletedAt);
+  static Insertable<DeletionRow> custom({
+    Expression<String>? entity,
+    Expression<String>? entityId,
+    Expression<int>? deletedAt,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (entity != null) 'entity': entity,
+      if (entityId != null) 'entity_id': entityId,
+      if (deletedAt != null) 'deleted_at': deletedAt,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  DeletionsCompanion copyWith({
+    Value<DeletedEntity>? entity,
+    Value<String>? entityId,
+    Value<DateTime>? deletedAt,
+    Value<int>? rowid,
+  }) {
+    return DeletionsCompanion(
+      entity: entity ?? this.entity,
+      entityId: entityId ?? this.entityId,
+      deletedAt: deletedAt ?? this.deletedAt,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (entity.present) {
+      map['entity'] = Variable<String>(
+        $DeletionsTable.$converterentity.toSql(entity.value),
+      );
+    }
+    if (entityId.present) {
+      map['entity_id'] = Variable<String>(entityId.value);
+    }
+    if (deletedAt.present) {
+      map['deleted_at'] = Variable<int>(
+        $DeletionsTable.$converterdeletedAt.toSql(deletedAt.value),
+      );
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('DeletionsCompanion(')
+          ..write('entity: $entity, ')
+          ..write('entityId: $entityId, ')
+          ..write('deletedAt: $deletedAt, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
 abstract class _$AppDatabase extends GeneratedDatabase {
   _$AppDatabase(QueryExecutor e) : super(e);
   $AppDatabaseManager get managers => $AppDatabaseManager(this);
@@ -3514,6 +3839,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
   late final $AppSettingsTableTable appSettingsTable = $AppSettingsTableTable(
     this,
   );
+  late final $DeletionsTable deletions = $DeletionsTable(this);
   late final Index heroesUser = Index(
     'heroes_user',
     'CREATE INDEX heroes_user ON heroes (user_id)',
@@ -3550,6 +3876,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     completions,
     reminderSettingsTable,
     appSettingsTable,
+    deletions,
     heroesUser,
     habitsHeroArchived,
     rewardsHero,
@@ -5164,6 +5491,7 @@ typedef $$RedemptionsTableCreateCompanionBuilder =
       required String id,
       required String heroId,
       required String rewardName,
+      Value<String?> rewardId,
       required int cost,
       required int levelAt,
       required DateTime at,
@@ -5176,6 +5504,7 @@ typedef $$RedemptionsTableUpdateCompanionBuilder =
       Value<String> id,
       Value<String> heroId,
       Value<String> rewardName,
+      Value<String?> rewardId,
       Value<int> cost,
       Value<int> levelAt,
       Value<DateTime> at,
@@ -5222,6 +5551,11 @@ class $$RedemptionsTableFilterComposer
 
   ColumnFilters<String> get rewardName => $composableBuilder(
     column: $table.rewardName,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get rewardId => $composableBuilder(
+    column: $table.rewardId,
     builder: (column) => ColumnFilters(column),
   );
 
@@ -5296,6 +5630,11 @@ class $$RedemptionsTableOrderingComposer
     builder: (column) => ColumnOrderings(column),
   );
 
+  ColumnOrderings<String> get rewardId => $composableBuilder(
+    column: $table.rewardId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
   ColumnOrderings<int> get cost => $composableBuilder(
     column: $table.cost,
     builder: (column) => ColumnOrderings(column),
@@ -5361,6 +5700,9 @@ class $$RedemptionsTableAnnotationComposer
     column: $table.rewardName,
     builder: (column) => column,
   );
+
+  GeneratedColumn<String> get rewardId =>
+      $composableBuilder(column: $table.rewardId, builder: (column) => column);
 
   GeneratedColumn<int> get cost =>
       $composableBuilder(column: $table.cost, builder: (column) => column);
@@ -5432,6 +5774,7 @@ class $$RedemptionsTableTableManager
                 Value<String> id = const Value.absent(),
                 Value<String> heroId = const Value.absent(),
                 Value<String> rewardName = const Value.absent(),
+                Value<String?> rewardId = const Value.absent(),
                 Value<int> cost = const Value.absent(),
                 Value<int> levelAt = const Value.absent(),
                 Value<DateTime> at = const Value.absent(),
@@ -5442,6 +5785,7 @@ class $$RedemptionsTableTableManager
                 id: id,
                 heroId: heroId,
                 rewardName: rewardName,
+                rewardId: rewardId,
                 cost: cost,
                 levelAt: levelAt,
                 at: at,
@@ -5454,6 +5798,7 @@ class $$RedemptionsTableTableManager
                 required String id,
                 required String heroId,
                 required String rewardName,
+                Value<String?> rewardId = const Value.absent(),
                 required int cost,
                 required int levelAt,
                 required DateTime at,
@@ -5464,6 +5809,7 @@ class $$RedemptionsTableTableManager
                 id: id,
                 heroId: heroId,
                 rewardName: rewardName,
+                rewardId: rewardId,
                 cost: cost,
                 levelAt: levelAt,
                 at: at,
@@ -6233,6 +6579,177 @@ typedef $$AppSettingsTableTableProcessedTableManager =
       AppSettingsRow,
       PrefetchHooks Function()
     >;
+typedef $$DeletionsTableCreateCompanionBuilder = DeletionsCompanion Function({
+  required DeletedEntity entity,
+  required String entityId,
+  required DateTime deletedAt,
+  Value<int> rowid,
+});
+typedef $$DeletionsTableUpdateCompanionBuilder = DeletionsCompanion Function({
+  Value<DeletedEntity> entity,
+  Value<String> entityId,
+  Value<DateTime> deletedAt,
+  Value<int> rowid,
+});
+
+class $$DeletionsTableFilterComposer
+    extends Composer<_$AppDatabase, $DeletionsTable> {
+  $$DeletionsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnWithTypeConverterFilters<DeletedEntity, DeletedEntity, String>
+  get entity => $composableBuilder(
+    column: $table.entity,
+    builder: (column) => ColumnWithTypeConverterFilters(column),
+  );
+
+  ColumnFilters<String> get entityId => $composableBuilder(
+    column: $table.entityId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnWithTypeConverterFilters<DateTime, DateTime, int> get deletedAt =>
+      $composableBuilder(
+        column: $table.deletedAt,
+        builder: (column) => ColumnWithTypeConverterFilters(column),
+      );
+}
+
+class $$DeletionsTableOrderingComposer
+    extends Composer<_$AppDatabase, $DeletionsTable> {
+  $$DeletionsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get entity => $composableBuilder(
+    column: $table.entity,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get entityId => $composableBuilder(
+    column: $table.entityId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get deletedAt => $composableBuilder(
+    column: $table.deletedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$DeletionsTableAnnotationComposer
+    extends Composer<_$AppDatabase, $DeletionsTable> {
+  $$DeletionsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumnWithTypeConverter<DeletedEntity, String> get entity =>
+      $composableBuilder(column: $table.entity, builder: (column) => column);
+
+  GeneratedColumn<String> get entityId =>
+      $composableBuilder(column: $table.entityId, builder: (column) => column);
+
+  GeneratedColumnWithTypeConverter<DateTime, int> get deletedAt =>
+      $composableBuilder(column: $table.deletedAt, builder: (column) => column);
+}
+
+class $$DeletionsTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $DeletionsTable,
+          DeletionRow,
+          $$DeletionsTableFilterComposer,
+          $$DeletionsTableOrderingComposer,
+          $$DeletionsTableAnnotationComposer,
+          $$DeletionsTableCreateCompanionBuilder,
+          $$DeletionsTableUpdateCompanionBuilder,
+          (
+            DeletionRow,
+            BaseReferences<_$AppDatabase, $DeletionsTable, DeletionRow>,
+          ),
+          DeletionRow,
+          PrefetchHooks Function()
+        > {
+  $$DeletionsTableTableManager(_$AppDatabase db, $DeletionsTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$DeletionsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$DeletionsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$DeletionsTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<DeletedEntity> entity = const Value.absent(),
+                Value<String> entityId = const Value.absent(),
+                Value<DateTime> deletedAt = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => DeletionsCompanion(
+                entity: entity,
+                entityId: entityId,
+                deletedAt: deletedAt,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required DeletedEntity entity,
+                required String entityId,
+                required DateTime deletedAt,
+                Value<int> rowid = const Value.absent(),
+              }) => DeletionsCompanion.insert(
+                entity: entity,
+                entityId: entityId,
+                deletedAt: deletedAt,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$DeletionsTable, DeletionRow>(table),
+                  BaseReferences<_$AppDatabase, $DeletionsTable, DeletionRow>(
+                    db,
+                    table,
+                    e,
+                  ),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$DeletionsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $DeletionsTable,
+      DeletionRow,
+      $$DeletionsTableFilterComposer,
+      $$DeletionsTableOrderingComposer,
+      $$DeletionsTableAnnotationComposer,
+      $$DeletionsTableCreateCompanionBuilder,
+      $$DeletionsTableUpdateCompanionBuilder,
+      (
+        DeletionRow,
+        BaseReferences<_$AppDatabase, $DeletionsTable, DeletionRow>,
+      ),
+      DeletionRow,
+      PrefetchHooks Function()
+    >;
 
 class $AppDatabaseManager {
   final _$AppDatabase _db;
@@ -6251,4 +6768,6 @@ class $AppDatabaseManager {
       $$ReminderSettingsTableTableTableManager(_db, _db.reminderSettingsTable);
   $$AppSettingsTableTableTableManager get appSettingsTable =>
       $$AppSettingsTableTableTableManager(_db, _db.appSettingsTable);
+  $$DeletionsTableTableManager get deletions =>
+      $$DeletionsTableTableManager(_db, _db.deletions);
 }

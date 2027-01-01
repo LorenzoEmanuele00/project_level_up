@@ -31,6 +31,7 @@ class InMemoryGameRepository implements GameRepository {
   List<_StoredReward> _rewards = const [];
   List<_StoredRedemption> _redemptions = const [];
   List<Completion> _completions = const [];
+  List<Deletion> _deletions = const [];
   ReminderSettings _reminderSettings = ReminderSettings.off;
   AppLanguage? _language;
 
@@ -111,6 +112,13 @@ class InMemoryGameRepository implements GameRepository {
     _reminderSettings = ReminderSettings(enabled: enabled);
     _notify();
   }
+
+  @override
+  Future<List<Deletion>> deletions() async => List.of(_deletions)
+    ..sort((a, b) {
+      final byInstant = a.deletedAt.compareTo(b.deletedAt);
+      return byInstant != 0 ? byInstant : a.entityId.compareTo(b.entityId);
+    });
 
   @override
   Stream<int> watchCompletionCount() => _watch(() => _completions.length);
@@ -347,11 +355,19 @@ class InMemoryGameRepository implements GameRepository {
   }
 
   @override
-  Future<void> deleteReward(String rewardId) async {
+  Future<void> deleteReward(String rewardId, DateTime now) async {
     _requireAvailableReward(rewardId);
     _rewards = [
       for (final r in _rewards)
         if (r.reward.id != rewardId) r,
+    ];
+    _deletions = [
+      ..._deletions,
+      Deletion(
+        entity: DeletedEntity.reward,
+        entityId: rewardId,
+        deletedAt: normalizeInstant(now),
+      ),
     ];
     _notify();
   }

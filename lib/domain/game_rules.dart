@@ -224,6 +224,7 @@ RedeemResult redeem({
       cost: cost,
       levelAt: hero.level,
       at: at,
+      rewardId: reward.id,
     ),
   );
 }
