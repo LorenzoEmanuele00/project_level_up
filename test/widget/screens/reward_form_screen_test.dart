@@ -343,7 +343,9 @@ void main() {
   group('when the reward disappears under the open form', () {
     testWidgets('saving says so and keeps what the user typed', (tester) async {
       final (f, reward) = await _openEdit(tester);
-      await tester.runAsync(() => f.repo.deleteReward(reward.id));
+      await tester.runAsync(
+        () => f.repo.deleteReward(reward.id, DateTime(2026, 3, 2)),
+      );
       await tester.pump();
       await tester.enterText(_nameField, 'Teatro');
       await tester.pump();
@@ -367,7 +369,9 @@ void main() {
 
     testWidgets('deleting says so and keeps the form open', (tester) async {
       final (f, reward) = await _openEdit(tester);
-      await tester.runAsync(() => f.repo.deleteReward(reward.id));
+      await tester.runAsync(
+        () => f.repo.deleteReward(reward.id, DateTime(2026, 3, 2)),
+      );
       await tester.pump();
 
       await tester.ensureVisible(find.text('Elimina reward'));
@@ -390,7 +394,9 @@ void main() {
 
     testWidgets('the message goes away with the next edit', (tester) async {
       final (f, reward) = await _openEdit(tester);
-      await tester.runAsync(() => f.repo.deleteReward(reward.id));
+      await tester.runAsync(
+        () => f.repo.deleteReward(reward.id, DateTime(2026, 3, 2)),
+      );
       await tester.pump();
       await tester.enterText(_nameField, 'Teatro');
       await tester.tap(find.text('Salva'));

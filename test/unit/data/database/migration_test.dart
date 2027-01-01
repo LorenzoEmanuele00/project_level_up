@@ -71,8 +71,8 @@ void main() {
 
   setUpAll(() => verifier = SchemaVerifier(GeneratedHelper()));
 
-  test('the schema declared in code matches the exported v3 schema', () async {
-    final exported = await verifier.schemaAt(3);
+  test('the schema declared in code matches the exported v4 schema', () async {
+    final exported = await verifier.schemaAt(4);
     addTearDown(exported.rawDatabase.close);
     final db = AppDatabase(NativeDatabase.memory());
     addTearDown(db.close);
@@ -114,7 +114,7 @@ void main() {
     final db = AppDatabase(schema.newConnection());
     addTearDown(db.close);
 
-    await verifier.migrateAndValidate(db, 3);
+    await verifier.migrateAndValidate(db, 4);
 
     final hero = await db.select(db.heroes).getSingle();
     expect((hero.id, hero.level, hero.exp), ('h', 3, 40));
@@ -133,10 +133,62 @@ void main() {
     final db = AppDatabase(schema.newConnection());
     addTearDown(db.close);
 
-    await verifier.migrateAndValidate(db, 3);
+    await verifier.migrateAndValidate(db, 4);
 
     final reminders = await db.select(db.reminderSettingsTable).getSingle();
     expect(reminders.enabled, isTrue);
     expect(await db.select(db.appSettingsTable).get(), isEmpty);
+  });
+
+  test('v3 to v4 adds the deletions and links receipts to rewards', () async {
+    final schema = await verifier.schemaAt(3);
+    addTearDown(schema.rawDatabase.close);
+    schema.rawDatabase
+      ..execute(
+        'INSERT INTO heroes (id, avatar_mode, accent, level, exp, '
+        'reward_points, theme, created_at, updated_at) VALUES '
+        "('h', 'initial', 'sage', 3, 40, 10, 'dark', 1, 2)",
+      )
+      ..execute(
+        'INSERT INTO rewards (id, hero_id, name, tier, redeemed_at, '
+        'created_at, updated_at) VALUES '
+        "('pizza', 'h', 'Pizza', 'small', 500, 1, 2), "
+        "('again', 'h', 'Pizza', 'small', NULL, 1, 2)",
+      )
+      ..execute(
+        'INSERT INTO redemptions (id, hero_id, reward_name, cost, level_at, '
+        'at, created_at, updated_at) VALUES '
+        "('r', 'h', 'Pizza', 25, 3, 500, 500, 500), "
+        "('orphan', 'h', 'Gone', 25, 3, 600, 600, 600)",
+      );
+    final db = AppDatabase(schema.newConnection());
+    addTearDown(db.close);
+
+    await verifier.migrateAndValidate(db, 4);
+
+    final receipts = {
+      for (final r in await db.select(db.redemptions).get()) r.id: r.rewardId,
+    };
+    expect(receipts, {'r': 'pizza', 'orphan': null});
+    expect(await db.select(db.deletions).get(), isEmpty);
+    expect(await db.select(db.rewards).get(), hasLength(2));
+  });
+
+  test('v3 to v4 can run again after being interrupted', () async {
+    final schema = await verifier.schemaAt(3);
+    addTearDown(schema.rawDatabase.close);
+    // The app was killed after these steps, before the version was saved.
+    schema.rawDatabase
+      ..execute('ALTER TABLE redemptions ADD COLUMN reward_id TEXT NULL')
+      ..execute(
+        'CREATE TABLE deletions (entity TEXT NOT NULL, entity_id TEXT NOT '
+        'NULL, deleted_at INTEGER NOT NULL, PRIMARY KEY (entity, entity_id))',
+      );
+    final db = AppDatabase(schema.newConnection());
+    addTearDown(db.close);
+
+    await verifier.migrateAndValidate(db, 4);
+
+    expect(await db.select(db.redemptions).get(), isEmpty);
   });
 }

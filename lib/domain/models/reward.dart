@@ -48,6 +48,7 @@ class Redemption {
     required this.cost,
     required this.levelAt,
     required this.at,
+    this.rewardId,
   });
 
   final String id;
@@ -58,18 +59,24 @@ class Redemption {
   final int levelAt;
   final DateTime at;
 
+  /// The reward that was redeemed. Missing only on old receipts whose reward
+  /// could not be told apart.
+  final String? rewardId;
+
   Redemption copyWith({
     String? id,
     String? rewardName,
     int? cost,
     int? levelAt,
     DateTime? at,
+    String? rewardId,
   }) => Redemption(
     id: id ?? this.id,
     rewardName: rewardName ?? this.rewardName,
     cost: cost ?? this.cost,
     levelAt: levelAt ?? this.levelAt,
     at: at ?? this.at,
+    rewardId: rewardId ?? this.rewardId,
   );
 
   @override
@@ -79,8 +86,9 @@ class Redemption {
       other.rewardName == rewardName &&
       other.cost == cost &&
       other.levelAt == levelAt &&
-      other.at == at;
+      other.at == at &&
+      other.rewardId == rewardId;
 
   @override
-  int get hashCode => Object.hash(id, rewardName, cost, levelAt, at);
+  int get hashCode => Object.hash(id, rewardName, cost, levelAt, at, rewardId);
 }

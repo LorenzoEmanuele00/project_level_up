@@ -64,3 +64,6 @@ enum DayPhase { past, today, future }
 /// A language the user can force on the app; without a choice it follows the
 /// device. The names are the language codes.
 enum AppLanguage { it, en }
+
+/// What a recorded deletion removed. The names are stored.
+enum DeletedEntity { reward }

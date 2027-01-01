@@ -195,7 +195,9 @@ class RewardFormController extends Notifier<RewardFormState> {
     if (id == null) return Future.value(false);
     return _run(
       'deleting',
-      () => ref.read(gameRepositoryProvider).deleteReward(id),
+      () => ref
+          .read(gameRepositoryProvider)
+          .deleteReward(id, ref.read(clockProvider)()),
     );
   }
 

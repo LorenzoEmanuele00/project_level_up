@@ -147,6 +147,8 @@ Costanti configurabili: `expPerLevel = 100`, `rpPerLevel = 5` (range 3–10).
 | Missione giornaliera | `questPct = doneToday / dueToday`; completata = tutte le dovute fatte |
 | Medaglie | 4 tracce × 3 tier (tabella `#regole`): streak 10/50/100, completamenti 25/100/250, livello 5/15/30, riscatti 1/5/12 |
 
+**Ricalcolo dallo storico** (`domain/progress_replay.dart`, per il futuro sync, non ancora usato dall’app): EXP, livello, punti e streak si ricostruiscono da completamenti e riscatti. Una habit completata su due dispositivi lo stesso giorno e una reward riscattata due volte contano una volta sola. Se i punti non bastano per due reward diverse, restano riscattate entrambe e i punti vanno a 0, senza debito. Le reward eliminate lasciano traccia nella tabella `deletions`.
+
 **Pseudocodice completamento**
 ```dart
 // Pseudocodice di riferimento: l'implementazione reale (lib/domain/game_rules.dart)

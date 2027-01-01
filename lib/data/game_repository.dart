@@ -207,8 +207,12 @@ abstract interface class GameRepository {
   /// Deletes a reward that was not redeemed yet. Throws
   /// [EntityNotFoundException] for an unknown reward and
   /// [RewardAlreadyRedeemedException] for one already redeemed: the
-  /// redemptions are history and stay.
-  Future<void> deleteReward(String rewardId);
+  /// redemptions are history and stay. The deletion is recorded at [now] (see
+  /// [deletions]).
+  Future<void> deleteReward(String rewardId, DateTime now);
+
+  /// Everything removed for good, oldest first.
+  Future<List<Deletion>> deletions();
 
   /// Marks a habit as archived. Throws [EntityNotFoundException] for an
   /// unknown habit.

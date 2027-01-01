@@ -1243,14 +1243,14 @@ void runGameRepositoryContract(Future<GameRepository> Function() create) {
           now: _monday,
         );
 
-        await repo.deleteReward(reward.id);
+        await repo.deleteReward(reward.id, _monday);
 
         expect(await repo.watchRewards().first, [other]);
       });
 
       test('deleteReward fails for an unknown reward', () async {
         await expectLater(
-          repo.deleteReward('nope'),
+          repo.deleteReward('nope', _monday),
           throwsA(isA<EntityNotFoundException>()),
         );
       });
@@ -1263,12 +1263,78 @@ void runGameRepositoryContract(Future<GameRepository> Function() create) {
           await redeemOnePizza(hero, reward);
 
           await expectLater(
-            repo.deleteReward(reward.id),
+            repo.deleteReward(reward.id, _monday),
             throwsA(isA<RewardAlreadyRedeemedException>()),
           );
           expect(await repo.watchRedemptions().first, hasLength(1));
         },
       );
+    });
+
+    group('what the sync needs to know', () {
+      Future<Reward> newPizza(GameHero hero) => repo.createReward(
+        heroId: hero.id,
+        name: 'Pizza',
+        tier: RewardTier.small,
+        now: _monday,
+      );
+
+      test('nothing is recorded as deleted at first', () async {
+        expect(await repo.deletions(), isEmpty);
+      });
+
+      test('deleteReward records what was deleted and when', () async {
+        final reward = await newPizza(await newHero());
+        final at = _monday.add(const Duration(hours: 2));
+
+        await repo.deleteReward(reward.id, at);
+
+        expect(await repo.deletions(), [
+          Deletion(
+            entity: DeletedEntity.reward,
+            entityId: reward.id,
+            deletedAt: at.toUtc(),
+          ),
+        ]);
+      });
+
+      test('lists deletions oldest first, even if the clock moved', () async {
+        final hero = await newHero();
+        final first = await newPizza(hero);
+        final second = await newPizza(hero);
+
+        await repo.deleteReward(first.id, _monday.add(const Duration(days: 1)));
+        await repo.deleteReward(second.id, _monday);
+
+        final deleted = await repo.deletions();
+        expect(deleted.map((d) => d.entityId), [second.id, first.id]);
+      });
+
+      test('a refused deletion records nothing', () async {
+        await expectLater(
+          repo.deleteReward('nope', _monday),
+          throwsA(isA<EntityNotFoundException>()),
+        );
+
+        expect(await repo.deletions(), isEmpty);
+      });
+
+      test('a receipt knows which reward was redeemed', () async {
+        final hero = await newHero();
+        final habit = await newHabit(hero, difficulty: Difficulty.hard);
+        for (var day = 0; day < 5; day++) {
+          await complete(habit, _monday.add(Duration(days: day)));
+        }
+        final reward = await newPizza(hero);
+
+        await repo.redeemReward(
+          reward.id,
+          _monday.add(const Duration(days: 6)),
+        );
+
+        final receipts = await repo.watchRedemptions().first;
+        expect(receipts.single.rewardId, reward.id);
+      });
     });
 
     group('reward streams', () {

@@ -313,7 +313,7 @@ void main() {
       final reward = await h.addReward();
       await h.settle();
       final form = h.form(reward.id);
-      await h.repo.deleteReward(reward.id);
+      await h.repo.deleteReward(reward.id, DateTime(2026, 3, 2));
       var done = true;
 
       final reported = await _reported(() async {
@@ -333,7 +333,7 @@ void main() {
         final reward = await h.addReward();
         await h.settle();
         final form = h.form(reward.id);
-        await h.repo.deleteReward(reward.id);
+        await h.repo.deleteReward(reward.id, DateTime(2026, 3, 2));
         form.setName('x');
         var done = true;
 
@@ -371,7 +371,7 @@ void main() {
       final reward = await h.addReward();
       await h.settle();
       final form = h.form(reward.id);
-      await h.repo.deleteReward(reward.id);
+      await h.repo.deleteReward(reward.id, DateTime(2026, 3, 2));
       form.setName('x');
 
       await _reported(() async {
@@ -387,7 +387,7 @@ void main() {
       final reward = await h.addReward();
       await h.settle();
       final form = h.form(reward.id);
-      await h.repo.deleteReward(reward.id);
+      await h.repo.deleteReward(reward.id, DateTime(2026, 3, 2));
 
       await _reported(() async {
         await form.delete();
