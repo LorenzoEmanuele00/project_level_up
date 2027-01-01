@@ -58,6 +58,7 @@ Vedi `docs/design/design.md` §2 per l'albero completo (`app/`, `theme/`, `domai
 |---|---|
 | `main` | Stabile. Riceve `develop` solo a fine macro funzionalità. |
 | `develop` | Integrazione. Ogni sviluppo parte da qui e torna qui. |
+| `epic/money` | Sync e abbonamento (PLU-56…PLU-64), parallelo a `develop`. Le card di questo gruppo partono da qui e tornano qui; va in `develop` solo a epic finita, su richiesta di Lorenzo. |
 | `<tipo>/PLU-n-descrizione` | Un branch per card, da `develop` a `develop` (es. `feat/PLU-9-game-rules`). |
 
 Mai commit diretti su `main` o `develop`. Commit in conventional format (`feat:`, `fix:`, `chore:`…). "Master" detto a voce indica `main`.
