@@ -27,11 +27,14 @@ dart run build_runner build --delete-conflicting-outputs   # rigenera i *.g.dart
 dart run drift_dev schema dump lib/data/database/app_database.dart drift_schemas/   # dopo ogni cambio di schema (con bump di schemaVersion)
 dart run drift_dev schema generate drift_schemas/ test/generated_migrations/        # helper per i test di migrazione
 dart format --set-exit-if-changed .   # formatter: deve restare pulito
+supabase db start && supabase test db   # test delle regole di accesso (serve OrbStack)
 ```
 
 (`build_runner` 2.16 ignora `--delete-conflicting-outputs` con un avviso: è il comportamento di default, il flag resta per compatibilità con le versioni precedenti.)
 
 **File generati committati**: `lib/l10n/*` e i `*.g.dart` di drift (`lib/data/database/app_database.g.dart`) stanno in git, così un clone compila senza rigenerare. Dopo aver modificato tabelle o ARB si rigenera e si committa il risultato insieme alla modifica. Anche `drift_schemas/` (uno JSON per versione di schema) e `test/generated_migrations/` sono committati: lo schema esportato non si modifica mai a mano, una versione già rilasciata non si riscrive (si aggiunge `schemaVersion + 1`, il dump e uno step di migrazione con test).
+
+**Supabase** (`supabase/`): lo schema cloud cambia solo con una nuova migrazione (`supabase migration new`), mai modificando una già applicata, e con un test in `supabase/tests/database/`. `supabase db push --linked` la applica al progetto vero, dopo i test in locale. Non lanciare `supabase config push`: `config.jsonc` descrive l'ambiente locale e sovrascriverebbe le impostazioni fatte dalla dashboard.
 
 Nessun comando di build/release è ancora definito (si aggiungerà quando serve).
 
