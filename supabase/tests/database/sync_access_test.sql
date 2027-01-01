@@ -1,7 +1,7 @@
 -- Who can read and write the cloud copy of the game.
 begin;
 create extension if not exists pgtap with schema extensions;
-select plan(36);
+select plan(38);
 
 -- Fixtures -------------------------------------------------------------------
 
@@ -104,6 +104,17 @@ select lives_ok($$
   insert into public.deletions (entity, entity_id, deleted_at)
   values ('reward', 'a0000000-0000-0000-0000-000000000009', now())
 $$, 'and a deletion');
+
+select throws_ok($$
+  update public.deletions
+    set entity_id = 'a0000000-0000-0000-0000-00000000000d'
+$$, '42501', null, 'a recorded deletion cannot be rewritten');
+
+select lives_ok($$
+  insert into public.deletions (entity, entity_id, deleted_at)
+  values ('reward', 'a0000000-0000-0000-0000-000000000009', now())
+  on conflict do nothing
+$$, 'but sending it again is harmless');
 
 select results_eq(
   'select count(*)::int from public.heroes', array[1],
